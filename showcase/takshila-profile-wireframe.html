@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile wireframe, two sides</title>
+<meta name="claude:search" content="A lo-fi greyscale wireframe of a member profile drawn as an open book with two pages: the left page is what visitors see, the right page is private to the owner. Switch between buyer, designer and maker profiles to see how the public face, store, collections, wishlist and role-specific insights change. Includes a working post box and margin notes, like a paper wireframe or a Balsamiq sketch.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ececea,#151515);--pg:light-dark(#fff,#1f1f1f);--ink:light-dark(#1a1a1a,#ececec);--mid:light-dark(#8a8a8a,#8f8f8f);--fill:light-dark(#e2e2e0,#2e2e2e);--line:light-dark(#c9c9c6,#3c3c3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 48px}
+.head{display:flex;flex-wrap:wrap;align-items:end;gap:16px 28px;margin-bottom:22px}
+.head h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.02em}
+.head p{margin:6px 0 0;color:var(--mid);max-width:60ch}
+.grow{flex:1}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--pg)}
+/* book */
+.book{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--pg);border:2px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--line)}
+.book::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--line)}
+.page{padding:22px clamp(16px,2.6vw,34px) 30px}
+.tag{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:700}
+.tag i{width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px}
+.tag span{color:var(--mid);font-weight:400;font-size:14px}
+.flip{display:none}
+@media(max-width:860px){
+.book{grid-template-columns:minmax(0,1fr)}.book::before{display:none}
+.flip{display:flex;margin-bottom:14px}
+.book[data-side=pub] .priv,.book[data-side=priv] .pub{display:none}
+}
+/* primitives */
+.box{border:2px solid var(--ink);border-radius:4px;padding:14px;margin-bottom:14px}
+.box.soft{border-color:var(--line)}
+.box h3{font-size:15px;text-transform:none;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.box h3 small{font-weight:400;color:var(--mid);font-size:13px}
+.img{position:relative;background:var(--fill);border:1.5px solid var(--line);border-radius:3px;aspect-ratio:1;overflow:hidden}
+.img::before,.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px))}
+.img::after{transform:scaleX(-1)}
+.img b{position:absolute;left:6px;bottom:4px;z-index:1;font-size:12px;font-weight:600;color:var(--mid);background:var(--pg);padding:0 4px;border-radius:2px}
+.ln{height:9px;border-radius:5px;background:var(--fill);margin:7px 0}
+.ln.d{background:var(--mid);height:11px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:var(--pg);cursor:pointer;font-weight:600}
+.btn.k{background:var(--ink);color:var(--pg)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600}
+.pill.o{border-style:dashed;color:var(--mid);border-color:var(--mid)}
+/* identity */
+.id{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.id .img{border-radius:50%;border:2px solid var(--ink)}
+.id .img b{display:none}
+.nm{font-size:22px;font-weight:700}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 14px;font-size:14px;color:var(--mid)}
+.stat b{display:block;font-size:22px;color:var(--ink)}
+/* posts */
+.post{border-top:1.5px solid var(--line);padding:12px 0}
+.post:first-child{border-top:0;padding-top:0}
+.post p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .meta{font-size:13px;color:var(--mid);margin-bottom:6px}
+.new{background:light-dark(#f6f6f4,#262626);margin-inline:-14px;padding-inline:14px}
+/* composer */
+textarea{width:100%;min-height:70px;resize:vertical;border:1.5px dashed var(--mid);border-radius:4px;background:transparent;padding:10px}
+.cbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.cbar label.btn{display:inline-flex;align-items:center}
+select{min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--pg);padding:0 8px}
+.cnt{font-size:13px;color:var(--mid)}
+/* list */
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1.5px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .img b{display:none}
+.li .t{font-weight:600;font-size:15px}
+.li .s{font-size:13px;color:var(--mid)}
+/* insights */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.kpi div{border:1.5px solid var(--ink);border-radius:4px;padding:8px 10px;font-size:13px;color:var(--mid)}
+.kpi b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+.bars{display:grid;gap:6px;font-size:13px}
+.bars div{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.bars i{display:block;height:14px;background:repeating-linear-gradient(45deg,var(--mid) 0 2px,transparent 2px 6px);border:1.5px solid var(--ink);border-radius:2px}
+.lock{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mid);margin-bottom:10px}
+.none{border:2px dashed var(--line);border-radius:4px;padding:18px;text-align:center;color:var(--mid);font-size:15px}
+/* notes */
+.note{position:relative;margin:4px 0 14px;padding:8px 12px 8px 30px;font-size:13.5px;color:var(--mid);border-left:2px solid var(--mid)}
+.note::before{content:"✎";position:absolute;left:9px;top:7px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14px;color:var(--mid)}
+.matrix{margin-top:34px}
+.matrix h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--pg);border:2px solid var(--ink);font-size:15px}
+th,td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--fill)}
+td.y{font-weight:600}td.n{color:var(--mid)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--ink)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+<div>
+<h1>One profile, two sides</h1>
+<p>The profile is an open book. The left page is the face anyone can see. The right page is the desk only you can see: store, collections, wishlist and your insights. Switch the role to see each version.</p>
+</div>
+<span class="grow"></span>
+<div class="seg" role="group" aria-label="Profile type" id="roles">
+<button type="button" data-r="buyer" aria-pressed="false">Buyer</button>
+<button type="button" data-r="designer" aria-pressed="true">Designer</button>
+<button type="button" data-r="maker" aria-pressed="false">Maker</button>
+</div>
+</div>
+
+<div class="seg flip" role="group" aria-label="Page" id="flip">
+<button type="button" data-s="pub" aria-pressed="true">What others see</button>
+<button type="button" data-s="priv" aria-pressed="false">Only you</button>
+</div>
+
+<div class="book" id="book" data-side="pub">
+<section class="page pub" aria-label="Public page">
+<div class="tag"><i>◐</i>What others see <span>public</span></div>
+<div id="pub"></div>
+</section>
+<section class="page priv" aria-label="Private page">
+<div class="tag"><i>●</i>Only you <span>private</span></div>
+<div id="priv"></div>
+</section>
+</div>
+
+<div class="legend">
+<span>▢ with a cross = image placeholder</span><span>grey bars = text</span><span>hatched bars = chart</span><span>✎ = design note</span>
+</div>
+
+<section class="matrix">
+<h2>What each profile type gets</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Section</th><th>Seen by</th><th>Buyer</th><th>Designer</th><th>Maker</th></tr></thead>
+<tbody id="mx"></tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(l='')=>`<div class="img">${l?`<b>${l}</b>`:''}</div>`;
+const ln=(w,d)=>`<div class="ln${d?' d':''}" style="width:${w}%"></div>`;
+const note=t=>`<div class="note">${t}</div>`;
+const li=(t,s,r)=>`<div class="li">${img()}<div><div class="t">${t}</div><div class="s">${s}</div></div><div class="s">${r||''}</div></div>`;
+
+const R={
+buyer:{name:'Buyer name',badge:'Buyer',stats:[['Posts',null],['Collections','3'],['Followers','86']],
+ pubBox:['Collections','public ones only',`<div class="g3">${img('Collection')}${img('Collection')}${img('Collection')}</div>`],
+ pubNote:'A buyer\'s public face is light: posts and the collections they chose to make public. Nothing about what they spent.',
+ store:['My store','pieces I own and orders',li('Vine bracelet','Delivered · certificate inside','View')+li('Lotus pendant','Hand-crafted · step 4 of 6','Track')],
+ storeNote:'For a buyer, "store" is their own shelf: what they own and what is being made.',
+ ins:null},
+designer:{name:'Designer name',badge:'Designer',stats:[['Posts',null],['Published','24'],['Followers','1.2k']],
+ pubBox:['Published designs','anyone can buy or remix',`<div class="g3">${img('Design')}${img('Design')}${img('Design')}${img('Design')}${img('Design')}${img('Design')}</div>`],
+ pubNote:'Published designs are the designer\'s portfolio. Each tile opens a design page with "Make this".',
+ store:['My store','designs for sale',li('Jhumka, light','Published · ₹ price','Edit')+li('Marquise vine','Draft · not public','Publish')],
+ storeNote:'Drafts live here and only move to the left page when published.',
+ ins:{kpi:[['Created','31'],['Published','24'],['Bought','58']],bars:[['Vine','90'],['Jhumka','62'],['Lotus','40'],['Halo','18']],unit:'buys',
+  note:'Designer insights: designs created, published and bought. Bars show which designs were bought most.'}},
+maker:{name:'Maker / workshop',badge:'Maker',stats:[['Posts',null],['Pieces made','140'],['Rating','4.8']],
+ pubBox:['Shop','pieces and services',`<div class="g3">${img('Listing')}${img('Listing')}${img('Listing')}</div><div class="row" style="margin-top:10px"><span class="pill">Casting</span><span class="pill">Stone setting</span><span class="pill">Engraving</span></div>`],
+ pubNote:'Makers show their shop and the crafts they offer. Ratings are public, sales numbers are not.',
+ store:['My store','listings and orders to make',li('Order · vine bracelet','Due in 6 days','Open')+li('Listing · emerald studs','Live · 3 in stock','Edit')],
+ storeNote:'The maker\'s store doubles as a work queue.',
+ ins:{kpi:[['Sales','₹ 4.2L'],['Orders','37'],['Avg. order','₹ 11k']],bars:[['Jul','45'],['Aug','60'],['Sep','52'],['Oct','78'],['Nov','95']],unit:'',
+  note:'Maker insights: sales, orders and order value by month. Private, never on the left page.'}}
+};
+
+let role='designer',posts=[];
+try{const s=JSON.parse(localStorage.getItem('tk-wf-posts'));if(Array.isArray(s))posts=s}catch(e){}
+
+function pub(){
+const r=R[role];
+const seed=`<div class="post"><div class="meta">2 days ago · Piece</div>${ln(92,1)}${ln(70)}<div class="g2" style="margin-top:8px">${img('Photo')}${img('Photo')}</div></div><div class="post"><div class="meta">1 week ago · Idea</div>${ln(84,1)}${ln(55)}</div>`;
+const mine=posts.filter(p=>p.vis!=='me').map(p=>`<div class="post new"><div class="meta">Just now · ${esc(p.kind)}${p.vis==='followers'?' · followers only':''}</div><p>${esc(p.t)}</p></div>`).join('');
+return `<div class="id">${img()}<div><div class="nm">${r.name}</div>${ln(40)}<div class="row" style="margin-top:6px"><span class="pill">${r.badge}</span><span class="pill o">Location</span></div></div></div>
+${ln(88)}${ln(64)}
+<div class="stat">${r.stats.map(([k,v])=>`<div><b>${v??2+posts.filter(p=>p.vis!=='me').length}</b>${k}</div>`).join('')}</div>
+<div class="row" style="margin-bottom:16px"><button class="btn k" type="button">Follow</button><button class="btn" type="button">Message</button>${role!=='buyer'?'<button class="btn" type="button">Commission</button>':''}</div>
+${note(r.pubNote)}
+<div class="box"><h3>${r.pubBox[0]}<small>${r.pubBox[1]}</small></h3>${r.pubBox[2]}</div>
+<div class="box"><h3>Posts<small>newest first</small></h3>${mine}${seed}</div>`;
+}
+
+function priv(){
+const r=R[role];
+const ins=r.ins?`<div class="box"><h3>My insights<small>${r.badge.toLowerCase()} only</small></h3>
+<div class="lock">🔒 Only you can see this</div>
+<div class="kpi">${r.ins.kpi.map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('')}</div>
+<div class="bars">${r.ins.bars.map(([k,v])=>`<div><span>${k}</span><i style="width:${v}%"></i><span>${r.ins.unit?Math.round(v*.64)+'':''}</span></div>`).join('')}</div></div>${note(r.ins.note)}`
+:`<div class="box soft"><h3>My insights</h3><div class="none">Buyers have no insights panel. This space goes to orders in progress instead.</div></div>`;
+return `<div class="box"><h3>New post<small>you choose who sees it</small></h3>
+<form id="comp" autocomplete="off">
+<label for="txt" class="sr">Write a post</label>
+<textarea id="txt" placeholder="Share a piece, an idea or a sketch…" maxlength="600"></textarea>
+<div class="cbar">
+<label class="btn" for="file">+ Photo<input id="file" type="file" accept="image/*" hidden></label>
+<label for="kind" class="sr">Post type</label>
+<select id="kind"><option>Piece</option><option>Idea</option><option>Sketch</option>${role==='maker'?'<option>Workshop</option>':''}${role==='designer'?'<option>Design</option>':''}</select>
+<label for="vis" class="sr">Who can see it</label>
+<select id="vis"><option value="all">Everyone</option><option value="followers">Followers</option><option value="me">Only me (draft)</option></select>
+<span class="grow"></span><span class="cnt" id="cnt">500</span>
+<button class="btn k" id="go" type="submit" disabled>Post</button>
+</div></form></div>
+${note('Posting lives on the private page: you write at your desk and it appears on the left page. "Only me" keeps it as a draft.')}
+<div class="box"><h3>${r.store[0]}<small>${r.store[1]}</small></h3>${r.store[2]}</div>
+${note(r.storeNote)}
+<div class="g2">
+<div class="box"><h3>Collections<small>3</small></h3><div class="g2">${img()}${img()}</div><div class="row" style="margin-top:8px"><span class="pill">Public</span><span class="pill o">Private</span></div></div>
+<div class="box"><h3>Wishlist<small>12</small></h3><div class="g2">${img()}${img()}</div><div class="row" style="margin-top:8px"><span class="pill o">Never public</span></div></div>
+</div>
+${note('Each collection has its own public / private switch. The wishlist is always private.')}
+${ins}`;
+}
+
+function bind(){
+const t=$('txt'),go=$('go'),c=$('cnt');
+let draft='';try{draft=localStorage.getItem('tk-wf-draft')||''}catch(e){}
+t.value=draft;
+const st=()=>{const n=[...t.value].length;c.textContent=500-n;go.disabled=!t.value.trim()||n>500;try{localStorage.setItem('tk-wf-draft',t.value)}catch(e){}};
+t.addEventListener('input',st);st();
+$('comp').addEventListener('submit',e=>{e.preventDefault();if(go.disabled)return;posts.unshift({t:t.value.trim(),kind:$('kind').value,vis:$('vis').value});try{localStorage.setItem('tk-wf-posts',JSON.stringify(posts.slice(0,20)))}catch(e){}t.value='';try{localStorage.setItem('tk-wf-draft','')}catch(e){}render()});
+}
+
+function render(){
+$('pub').innerHTML=pub();$('priv').innerHTML=priv();bind();
+document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===role));
+}
+
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){role=b.dataset.r;render()}});
+$('flip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('book').dataset.side=b.dataset.s;document.querySelectorAll('#flip button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+const Y='✓',N='—';
+const mx=[
+['Profile, bio, follow','Everyone',Y,Y,Y],
+['Posts','Everyone (or followers)',Y,Y,Y],
+['Collections','You choose per collection',Y,Y,Y],
+['Published designs','Everyone',N,Y,N],
+['Shop and crafts','Everyone',N,N,Y],
+['Store','Only you','Owned pieces, orders','Designs for sale, drafts','Listings, orders to make'],
+['Wishlist','Only you',Y,Y,Y],
+['Insights','Only you',N,'Created, published, bought','Sales, orders, order value']
+];
+$('mx').innerHTML=mx.map(r=>`<tr>${r.map((c,i)=>`<td class="${c===Y?'y':c===N?'n':''}">${i===0?`<b>${c}</b>`:c}</td>`).join('')}</tr>`).join('');
+
+render();
+}
+</script>
+</body>
+</html>
