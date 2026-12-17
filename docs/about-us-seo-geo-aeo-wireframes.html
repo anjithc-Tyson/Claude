@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takshila About Us: SEO, GEO, AEO, AIO research and wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F5EFE7; --stone:#EFE5D8; --white:#fff; --ink:#2B1016; --ink-soft:#6B5A60;
+  --plum:#6D3B54; --gold:#C09435; --line:#E3D6C6;
+  --wf-bg:#fafafa; --wf-line:#b9b9b9; --wf-fill:#e6e6e6; --wf-text:#4a4a4a; --wf-dim:#9a9a9a;
+  --seo:#2f6f9f; --geo:#7a4fa3; --aeo:#2f8a5b; --aio:#b0602a;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Afacad Flux',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.55 var(--sans)}
+a{color:var(--plum)}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--stone);font-size:14px}
+nav.toc .brand{font:600 22px/1 var(--serif);letter-spacing:.2em;margin-bottom:4px}
+nav.toc .sub{color:var(--ink-soft);font-size:12px;margin-bottom:22px}
+nav.toc a{display:block;padding:5px 0;color:var(--ink);text-decoration:none}
+nav.toc a:hover{color:var(--plum)}
+nav.toc .grp{margin:16px 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+main{padding:40px 56px 120px;max-width:1240px}
+h1{font:500 52px/1.05 var(--serif);margin:0 0 12px}
+h2{font:500 36px/1.1 var(--serif);margin:72px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font:600 19px/1.3 var(--sans);margin:28px 0 8px}
+p.lede{font-size:20px;color:var(--ink-soft);max-width:820px}
+.note{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px 18px;border-radius:6px;margin:18px 0;font-size:15.5px}
+.note.warn{border-left-color:#b0402a}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h4{margin:0 0 6px;font:600 18px/1.2 var(--sans)}
+.card p{margin:0;font-size:15px;color:var(--ink-soft)}
+.tag{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.06em;padding:4px 7px;border-radius:4px;color:#fff;margin:0 4px 4px 0;vertical-align:middle}
+.t-seo{background:var(--seo)} .t-geo{background:var(--geo)} .t-aeo{background:var(--aeo)} .t-aio{background:var(--aio)}
+table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--stone);font-weight:600;font-size:13px;letter-spacing:.03em}
+td.st-known{color:#2f6b3a;font-weight:600}
+td.st-verify{color:#8a6a10;font-weight:600}
+td.st-na{color:#a03a2a;font-weight:600}
+code,pre{font-family:var(--mono);font-size:13px}
+pre{background:#1d1418;color:#f3e9df;padding:18px;border-radius:8px;overflow:auto;line-height:1.5}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ivory);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:20px}
+.toolbar button{font:500 14px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.toolbar button.on{background:var(--ink);color:var(--ivory)}
+.toolbar .legend{margin-left:auto;font-size:13px;color:var(--ink-soft)}
+
+/* ===== Wireframe ===== */
+.wf-row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin:0 0 18px;align-items:start}
+body.no-notes .wf-row{grid-template-columns:minmax(0,1fr)}
+body.no-notes .ann{display:none}
+.frame{background:var(--wf-bg);border:1.5px solid var(--wf-line);border-radius:6px;padding:26px;color:var(--wf-text);font-family:var(--sans);position:relative;transition:max-width .3s}
+body.mobile .frame{max-width:390px;padding:18px}
+.frame .lbl{position:absolute;top:-11px;left:14px;background:var(--ivory);padding:0 8px;font:600 12px/22px var(--mono);color:var(--plum)}
+.ph{background:var(--wf-fill);border:1px dashed var(--wf-line);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--wf-dim);font-size:13px;text-align:center;padding:8px}
+.bar{height:10px;background:var(--wf-fill);border-radius:3px;margin:7px 0}
+.w90{width:90%}.w75{width:75%}.w60{width:60%}.w40{width:40%}.w30{width:30%}
+.wf-h1{font:600 30px/1.15 var(--serif);color:#333;margin:6px 0 8px}
+.wf-h2{font:600 22px/1.2 var(--serif);color:#333;margin:0 0 10px}
+.wf-eyebrow{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wf-dim);margin-bottom:8px}
+.wf-copy{font-size:14.5px;line-height:1.5;color:#555;margin:0 0 8px}
+.wf-copy.def{background:#fff;border:1.5px solid var(--gold);border-radius:4px;padding:10px 12px;color:#333}
+.wf-btn{display:inline-block;border:1.5px solid #777;border-radius:999px;padding:6px 14px;font-size:13px;margin:6px 6px 0 0}
+.wf-btn.solid{background:#777;color:#fff}
+.wf-cols{display:grid;gap:12px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c6{grid-template-columns:repeat(6,1fr)}
+body.mobile .c2,body.mobile .c3,body.mobile .c4{grid-template-columns:1fr}
+body.mobile .c6{grid-template-columns:repeat(3,1fr)}
+.wf-box{border:1.5px solid var(--wf-line);border-radius:4px;padding:12px;background:#fff;font-size:13.5px}
+.wf-box b{display:block;color:#333;margin-bottom:4px}
+.wf-dl{display:grid;grid-template-columns:170px 1fr;border:1.5px solid var(--wf-line);border-radius:4px;background:#fff;font-size:13.5px}
+body.mobile .wf-dl{grid-template-columns:1fr}
+.wf-dl div{padding:7px 10px;border-bottom:1px solid #e4e4e4}
+.wf-dl .k{font-weight:600;color:#333;background:#f3f3f3}
+.wf-dl .v.na{color:#a03a2a;font-style:italic}
+.wf-faq{border:1.5px solid var(--wf-line);border-radius:4px;background:#fff;margin-bottom:8px}
+.wf-faq .q{padding:9px 12px;font-weight:600;color:#333;font-size:14px;display:flex;justify-content:space-between}
+.wf-faq .a{padding:0 12px 10px;font-size:13.5px;color:#555}
+.tl{display:flex;gap:0;border-top:2px solid var(--wf-line);margin-top:18px}
+body.mobile .tl{flex-direction:column;border-top:none;border-left:2px solid var(--wf-line)}
+.tl div{flex:1;padding:10px 8px 0;font-size:13px;position:relative}
+.tl div:before{content:"";position:absolute;top:-7px;left:8px;width:12px;height:12px;border-radius:50%;background:#999}
+body.mobile .tl div:before{top:14px;left:-7px}
+body.mobile .tl div{padding:10px 0 10px 16px}
+.ann{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px;position:sticky;top:80px}
+.ann h5{margin:0 0 6px;font:600 15px var(--sans)}
+.ann ul{margin:6px 0 0;padding-left:18px}
+.ann li{margin:3px 0}
+.ann .why{color:var(--ink-soft);margin:6px 0 0}
+.pri{font:600 11px/1 var(--mono);padding:3px 6px;border-radius:3px;background:var(--ink);color:var(--ivory);margin-left:4px}
+
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.road .card h4 span{font:500 12px var(--mono);color:var(--ink-soft);display:block;margin-bottom:4px}
+.road ol{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.road li{margin:4px 0}
+.src li{margin:4px 0;font-size:14.5px}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}nav.toc{display:none}main{padding:24px}.wf-row{grid-template-columns:1fr}.ann{position:static}.g4,.road,.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">TAKSHILA</div>
+  <div class="sub">About Us page · search &amp; AI visibility plan · Dec 2026</div>
+  <div class="grp">Research</div>
+  <a href="#audit">0. Current page audit</a>
+  <a href="#summary">1. Summary</a>
+  <a href="#terms">2. SEO, GEO, AEO, AIO</a>
+  <a href="#why">3. Why the About page</a>
+  <a href="#inventory">4. What to put on it</a>
+  <div class="grp">Wireframes</div>
+  <a href="#wireframes">5. Annotated wireframe</a>
+  <div class="grp">Build</div>
+  <a href="#schema">6. Structured data</a>
+  <a href="#tech">7. Technical &amp; off-page</a>
+  <a href="#measure">8. Measuring it</a>
+  <a href="#roadmap">9. Roadmap</a>
+  <a href="#sources">10. Sources</a>
+</nav>
+
+<main>
+<h1>An About page that search engines and AI can quote</h1>
+<p class="lede">How Takshila's About Us page can become the one place Google, ChatGPT, Gemini, Perplexity and Claude go to learn who Takshila is. Covers what to add, how to structure it, and a section-by-section wireframe.</p>
+
+<div class="note"><b>Research basis.</b> The live site was read on 17 Dec 2026: <code>takshila.co/</code>, <code>/our-story</code> (the About page) and its raw HTML, <code>/faqs</code>, <code>/robots.txt</code>, <code>/llms.txt</code> and <code>/sitemap.xml</code> (partly). Facts about Takshila are quoted from those pages. Founder names, founding year and similar facts appear nowhere on the site; they are marked <b>Not Publicly Available</b> and left blank, to be filled in from internal records, not guessed. Web search found no third-party coverage of Takshila apart from the Womens Insider feature the site links to.</div>
+
+<h2 id="audit">0. The current About page, audited</h2>
+<p>The About page is <a href="https://takshila.co/our-story">takshila.co/our-story</a>, linked only from the footer as "Our Story". <code>/about</code> and <code>/about-us</code> return 404. The technical base is already good. The weak part is the content: the page is short on facts, and some claims conflict with other pages.</p>
+<div class="grid g2">
+  <div class="card"><h4 style="color:#2f6b3a">Already in place ✓</h4><p>
+  • Server-rendered HTML; <code>index, follow</code>; canonical <code>https://takshila.co/our-story</code><br>
+  • OG and Twitter cards<br>
+  • JSON-LD: <code>AboutPage</code> + <code>Organization</code> (legalName "Takshila, Inc.", logo, description, Zephyrhills FL address, 4 <code>sameAs</code>) + <code>BreadcrumbList</code><br>
+  • The <code>/faqs</code> page already has <code>FAQPage</code> markup<br>
+  • An <code>/llms.txt</code> with a good summary of materials, policies and company details<br>
+  • robots.txt allows all crawlers, AI bots included, and points to the sitemap<br>
+  • H2 "What is Takshila?" followed by a definition, which is the right pattern for AEO</p></div>
+  <div class="card"><h4 style="color:#a03a2a">Gaps and conflicts ✗</h4><p>
+  • The H1 is just "About us": no brand name and no category. The title is "About Us - Takshila"<br>
+  • Meta description: "Discover about Takshila's philosophy…" is ungrammatical, and it says nothing about jewelry<br>
+  • No founder names, founding year, roles or photos: the page gives only "A Team of 16 Dedicated Individuals Globally"<br>
+  • The definition says "products" and "Co-fabrication" but never says <b>jewelry</b>. AI may not connect Takshila to jewelry<br>
+  • "World's first" appears 3 times with no evidence behind it<br>
+  • Policies disagree: the home page says "Lifetime resizing" and "30-day returns"; llms.txt says "one free resize… within 1 year" and returns only for a wrong product or defect<br>
+  • The only review on the home page is by "Founder's wife": disclosed, but it adds no trust<br>
+  • Gallery images all use one file (<code>ET2.jpg</code>) with alt "Gallery 1–4"; the hero filename contains spaces<br>
+  • <code>sameAs</code> misses X and Facebook, and uses a <code>pin.it</code> short link<br>
+  • Schema has no <code>founder</code>, <code>foundingDate</code>, <code>contactPoint</code> or <code>email</code>, and AboutPage has no <code>mainEntity</code><br>
+  • Christmas cut-off "Approve by Dec 8" is still shown on 17 Dec; the footer links to <code>/blog</code> but the sitemap and llms.txt use <code>/blogs</code></p></div>
+</div>
+
+<!-- 1 -->
+<h2 id="summary">1. Summary</h2>
+<div class="grid g2">
+  <div class="card"><h4>The About page is Takshila's "entity home"</h4><p>Search engines and AI models build a profile of a brand from many sources. The About page is the one source Takshila controls completely. It should state, in plain sentences, what Takshila is, who runs it, where it is based, how it works and what makes it trustworthy. Every other profile (LinkedIn, Instagram, Crunchbase, Google Business Profile, press) should repeat those same facts.</p></div>
+  <div class="card"><h4>AI quotes facts, not adjectives</h4><p>The Princeton GEO study (KDD 2024) found that adding statistics, quotations and cited sources raised a page's visibility in AI answers by up to about 40%. Marketing superlatives did not help. The page should read like a fact sheet with a soul: numbers, names, dates and processes, written in Takshila's voice.</p></div>
+  <div class="card"><h4>Off-site mentions matter most</h4><p>An Ahrefs study of about 75,000 brands found that branded web mentions correlated most strongly with appearing in Google AI Overviews. The About page gives other sites something accurate to copy, and its press kit makes that easy. On its own it cannot make Takshila visible.</p></div>
+  <div class="card"><h4>The most efficient order</h4><p>The schema, canonical URL and server rendering already work, so the job is content, not a rebuild. (1) Make the policies agree everywhere and confirm the facts. (2) Rewrite the H1, title and meta description, and add "jewelry" to the definition. (3) Add a fact sheet, founders, standards and an About-specific FAQ. (4) Extend the existing JSON-LD with founder, foundingDate and contactPoint. (5) Make external profiles match, and track a fixed set of AI prompts every month. Steps 1–4 take about 1–2 weeks of work. See §9.</p></div>
+</div>
+
+<!-- 2 -->
+<h2 id="terms">2. Four labels, one job</h2>
+<p>The industry uses overlapping names. A June 2026 arXiv survey treats GEO, AEO and AI search visibility as a single field. For Takshila they are four lenses on one page:</p>
+<div class="grid g4">
+  <div class="card"><span class="tag t-seo">SEO</span><h4>Search Engine Optimization</h4><p>Rank in the blue links for "Takshila", "Takshila jewelry" and "Takshila reviews", and earn a knowledge panel. Signals: title, headings, internal links, Organization schema, crawlability.</p></div>
+  <div class="card"><span class="tag t-geo">GEO</span><h4>Generative Engine Optimization</h4><p>Be described correctly and cited by ChatGPT, Gemini, Perplexity and Claude when people ask about custom AI jewelry. Signals: an extractable definition, facts, statistics, quotes and consistent entity data.</p></div>
+  <div class="card"><span class="tag t-aeo">AEO</span><h4>Answer Engine Optimization</h4><p>Win direct answers: featured snippets, voice assistants and "People also ask". Signals: question-shaped headings with a 40–60 word answer directly below each one.</p></div>
+  <div class="card"><span class="tag t-aio">AIO</span><h4>AI Overviews / AI Optimization</h4><p>Appear in Google AI Overviews and AI Mode. Google documents no special markup for this; the inputs are normal search quality plus E-E-A-T (experience, expertise, authoritativeness, trust).</p></div>
+</div>
+<p style="font-size:14px;color:var(--ink-soft)">The brief said "AO"; this document reads it as AIO, which covers both AI Overviews and AI optimization in general. The tags above appear on every wireframe section to show which lens it serves.</p>
+
+<!-- 3 -->
+<h2 id="why">3. Why the About page carries so much weight</h2>
+<div class="grid g2">
+  <div class="card"><h4>It disambiguates the name</h4><p>"Takshila" is also the name of the ancient city of Taxila (Takshashila) and of many schools and businesses in India. Without clear signals, both search engines and LLMs may mix Takshila, Inc. up with those. Google's Organization documentation says the markup helps it "disambiguate" an organization from others with the same name. The definition sentence and <code>sameAs</code> links do this.</p></div>
+  <div class="card"><h4>It is where trust gets checked</h4><p>Fine jewelry is a high-consideration, high-price purchase. Buyers, quality raters and models all look for real people, a physical location, certifications, return policies and reviews. Google says E-E-A-T is not a direct ranking factor, but these are the signals its systems use to approximate it.</p></div>
+  <div class="card"><h4>It feeds every other profile</h4><p>Journalists, directory editors, Wikipedia and Wikidata editors and AI crawlers copy from About pages. A clear, dated fact sheet stops Takshila from being described in different ways in different places.</p></div>
+  <div class="card"><h4>A new category needs a definition</h4><p>"Peer-to-peer platform where buyers, designers and artisans create fine jewelry together" is a new category. When a model is asked "what is Takshila?" or "where can I design my own ring with AI?", it needs one quotable sentence. Takshila should write that sentence before someone else does.</p></div>
+</div>
+
+<!-- 4 -->
+<h2 id="inventory">4. What to put on the page</h2>
+<p>Status: <b style="color:#2f6b3a">Known</b> = in the current site design copy. <b style="color:#8a6a10">Verify</b> = in the design copy but must be confirmed against the live site and records. <b style="color:#a03a2a">Not Publicly Available</b> = must come from the Takshila team.</p>
+<table>
+<thead><tr><th style="width:20%">Information</th><th style="width:30%">What we have</th><th style="width:12%">Status</th><th style="width:20%">Serves</th><th>Where it goes</th></tr></thead>
+<tbody>
+<tr><td>One-sentence definition</td><td>/our-story: "Takshila is the world's first Peer-to-Peer Co-fabrication Platform that lets Buyers, Designers, and Artisans co-create original products…". Schema and llms.txt: "a peer-to-peer co-creation platform for one-of-one fine jewelry."</td><td class="st-verify">Rewrite</td><td><span class="tag t-geo">GEO</span><span class="tag t-aeo">AEO</span><span class="tag t-seo">SEO</span></td><td>Use the schema/llms.txt version, which names jewelry, on the page as well. Use the same words in all three places. Either remove "world's first" or link to evidence for it.</td></tr>
+<tr><td>Legal entity and HQ</td><td>"Takshila, Inc., a Delaware corporation based in Zephyrhills, Florida" (llms.txt only)</td><td class="st-known">Known</td><td><span class="tag t-seo">SEO</span><span class="tag t-aio">AIO</span></td><td>Fact sheet, <code>legalName</code>, <code>address</code>, Google Business Profile.</td></tr>
+<tr><td>Phone and email</td><td>+1 857-352-9401 (llms.txt only) · hello@takshila.co</td><td class="st-known">Known</td><td><span class="tag t-aio">AIO</span></td><td>Contact block, <code>contactPoint</code>. Add a press email.</td></tr>
+<tr><td>Founding date</td><td>Only "Over the last One and Half Year"</td><td class="st-na">Not Publicly Available</td><td><span class="tag t-geo">GEO</span><span class="tag t-seo">SEO</span></td><td>Fact sheet, timeline, <code>foundingDate</code>. Give a year, not a relative time, which goes stale.</td></tr>
+<tr><td>Founders and leadership</td><td>Not on the site. Team: "A Team of 16 Dedicated Individuals Globally"</td><td class="st-na">Not Publicly Available</td><td><span class="tag t-aio">AIO</span><span class="tag t-geo">GEO</span></td><td>Founders section, <code>founder</code> → <code>Person</code> + LinkedIn. This is the largest E-E-A-T gap on the page.</td></tr>
+<tr><td>Artisans and where pieces are made</td><td>"Artisan from across the world"; "named Artisan"; sample certificate shows "BIS hallmark" (an Indian hallmarking standard)</td><td class="st-na">Not Publicly Available</td><td><span class="tag t-aio">AIO</span><span class="tag t-geo">GEO</span></td><td>Atelier section: workshop locations, number of artisans, named makers. Say plainly where the work is done.</td></tr>
+<tr><td>Three-sided model</td><td>Designers "list product lines with no upfront cost and earn commissions and royalties"; Artisans "set their own rates… keep their name &amp; craft attached"</td><td class="st-known">Known</td><td><span class="tag t-geo">GEO</span><span class="tag t-aeo">AEO</span></td><td>Keep. Turn it into three cards for buyer, designer and artisan, each linking to /artisan and /design-studio.</td></tr>
+<tr><td>How it works</td><td>Home: 7 steps, from "It starts with your words" to "Yours, at your door"; "3 concepts · 40 seconds"</td><td class="st-known">Known</td><td><span class="tag t-aeo">AEO</span><span class="tag t-geo">GEO</span></td><td>3-step summary + link to /how-takshila-works.</td></tr>
+<tr><td>Speed</td><td>"Ships within 15 days of your CAD approval"; compared with "Elsewhere: Wait six to eight weeks"</td><td class="st-known">Known</td><td><span class="tag t-geo">GEO</span><span class="tag t-aeo">AEO</span></td><td>Fact sheet, FAQ. Always say "ships within 15 days <i>of CAD approval</i>", not "delivered in 15 days".</td></tr>
+<tr><td>Materials</td><td>"10K–18K gold, platinum 950, sterling silver or gold-plated silver"; gold "recycled or traced" (llms.txt)</td><td class="st-known">Known</td><td><span class="tag t-aio">AIO</span></td><td>Standards section. The About page currently says nothing about materials.</td></tr>
+<tr><td>Diamonds and certificates</td><td>"Every stone a labeled lab-grown diamond"; IGI or GIA report for stones of 0.30 ct and up (llms.txt)</td><td class="st-known">Known</td><td><span class="tag t-aio">AIO</span><span class="tag t-geo">GEO</span></td><td>Standards section. Write the 0.30 ct threshold next to "GIA &amp; IGI certified" so the claim is accurate. Follow the FTC rule: "laboratory-grown" directly before "diamond".</td></tr>
+<tr><td>Price position</td><td>"typically 30–45% below" a comparable custom piece from a traditional jeweler (llms.txt)</td><td class="st-verify">Verify</td><td><span class="tag t-geo">GEO</span></td><td>A strong, quotable statistic. Publish it only with a method note (what was compared, and when).</td></tr>
+<tr><td>Returns and resizing</td><td><b>Conflict:</b> home says "30-day returns" and "Lifetime resizing"; llms.txt says returns only for "a wrong product or a manufacturing defect" and "one free resize per piece within 1 year"</td><td class="st-na">Fix first</td><td><span class="tag t-aeo">AEO</span><span class="tag t-aio">AIO</span></td><td>Settle the real policy, then use the same wording everywhere. AI answers will pick one version at random, and a wrong claim is a consumer-protection risk.</td></tr>
+<tr><td>Shipping area</td><td>"Shipping to US · Global expansion coming soon"; international "planned but not yet available"</td><td class="st-known">Known</td><td><span class="tag t-aeo">AEO</span></td><td>Fact sheet; <code>areaServed</code> = US (already correct).</td></tr>
+<tr><td>Reviews</td><td>The only one shown: "AMANDA I. · TAMPA · 5/5 · Founder's wife". No review platform or count</td><td class="st-na">Not Publicly Available</td><td><span class="tag t-geo">GEO</span><span class="tag t-aio">AIO</span></td><td>Collect reviews on a third-party platform (Trustpilot, Google), then show the count and link to it. Keep the founder's-wife disclosure but don't make it the lead review.</td></tr>
+<tr><td>Press</td><td>Womens Insider, January 2026: "Takshila: Reinventing Jewelry With Collaboration And Personal Choice"</td><td class="st-known">Known</td><td><span class="tag t-geo">GEO</span><span class="tag t-seo">SEO</span></td><td>"As seen on": link the logo to the article, give the logo proper alt text, and quote one line from it.</td></tr>
+<tr><td>Technology</td><td>Home shows logos: Anthropic, OpenAI, Gemini, Stripe, AWS, Framer, Figma</td><td class="st-verify">Verify</td><td><span class="tag t-geo">GEO</span></td><td>Optional "Built with" line. Check that each vendor allows its logo to be used.</td></tr>
+<tr><td>Origin of the name</td><td>Not explained. Takshashila (Taxila) was an ancient seat of learning in Gandhara</td><td class="st-na">Not Publicly Available</td><td><span class="tag t-geo">GEO</span><span class="tag t-seo">SEO</span></td><td>Story section: explaining the name tells the brand apart from the city and the many Indian schools called Takshila.</td></tr>
+<tr><td>Official profiles</td><td>Instagram takshila.official · LinkedIn takshila-inc · TikTok @takshila.co · X @Takshilaco · Facebook (share link) · Pinterest (pin.it short link)</td><td class="st-known">Known</td><td><span class="tag t-seo">SEO</span><span class="tag t-geo">GEO</span></td><td>Add X and Facebook to <code>sameAs</code>; replace the short links with full profile URLs. Add a YouTube channel and Crunchbase profile.</td></tr>
+</tbody>
+</table>
+
+<!-- 5 -->
+<h2 id="wireframes">5. Annotated wireframe: /our-story (redesigned)</h2>
+<p>A low-fidelity layout in the order the sections should appear. Gold-bordered text marks the sentences written to be quoted. Text in <span style="color:#a03a2a;font-style:italic">red italics</span> is a field the team still has to supply. Use the buttons to switch to the mobile layout or hide the notes.</p>
+
+<div class="toolbar">
+  <button id="bDesk" class="on" type="button">Desktop</button>
+  <button id="bMob" type="button">Mobile · 390px</button>
+  <button id="bNotes" class="on" type="button">Notes on</button>
+  <span class="legend"><span class="tag t-seo">SEO</span><span class="tag t-geo">GEO</span><span class="tag t-aeo">AEO</span><span class="tag t-aio">AIO</span> · P1 = ship first</span>
+</div>
+
+<!-- W0 head -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W0 · &lt;head&gt; (not visible)</span>
+    <div class="wf-box" style="font-family:var(--mono);font-size:12.5px;line-height:1.7">
+      <span style="color:#999">now:</span> &lt;title&gt;About Us - Takshila&lt;/title&gt;<br>
+      <b>new:</b> &lt;title&gt;About Takshila | Co-created, hand-made fine jewelry&lt;/title&gt;<br>
+      <span style="color:#999">now:</span> "Discover about Takshila's philosophy, transparent work stages, and the team behind…"<br>
+      <b>new:</b> &lt;meta name="description" content="Takshila is a US peer-to-peer platform for one-of-one fine jewelry: design with AI, a named artisan hand-makes it, and it ships within 15 days of CAD approval. Meet the team."&gt;<br>
+      <b>keep:</b> &lt;link rel="canonical" href="https://takshila.co/our-story"&gt; · index, follow<br>
+      <b>change:</b> og:image → team/atelier photo (now Heroshop.png, a shop image) · 1200×630<br>
+      <b>extend:</b> existing AboutPage + Organization + Breadcrumb → add Person, FAQPage, mainEntity (§6)
+    </div>
+  </div>
+  <aside class="ann"><h5>Head &amp; metadata <span class="pri">P1</span></h5><span class="tag t-seo">SEO</span><span class="tag t-geo">GEO</span>
+    <ul><li>Brand name + category in the title, 60 characters or fewer. The current title doesn't say what Takshila is.</li><li>The meta description repeats the definition sentence and corrects the grammar of the current one.</li><li>Keep <code>/our-story</code> as the canonical URL: it is already indexed. Add 301 redirects from <code>/about</code> and <code>/about-us</code>, which currently return 404, since people and tools guess those URLs.</li></ul></aside>
+</div>
+
+<!-- W1 hero -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W1 · Hero + definition</span>
+    <div class="wf-eyebrow">About Takshila</div>
+    <div class="wf-h1">About Takshila: jewelry that begins as a sentence.</div>
+    <p class="wf-copy def"><b>Takshila</b> is a peer-to-peer platform for one-of-one fine jewelry, based in Zephyrhills, Florida. Buyers design a piece with AI or from their own sketch, independent designers earn royalties on their designs, and a named artisan hand-makes it in gold or platinum. It ships within 15 days of CAD approval.</p>
+    <div class="wf-cols c4" style="margin-top:12px">
+      <div class="wf-box"><b>15 days</b>from CAD approval to shipping</div>
+      <div class="wf-box"><b>1 of 1</b>every piece made to order</div>
+      <div class="wf-box"><b>IGI · GIA</b>report on stones 0.30 ct+</div>
+      <div class="wf-box"><b>16</b>people, worldwide</div>
+    </div>
+    <div style="margin-top:12px"><span class="wf-btn solid">Start designing</span><span class="wf-btn">How Takshila works</span></div>
+    <div class="ph" style="height:180px;margin-top:16px">Real photo: hands at the bench setting a stone (alt text describes it)</div>
+  </div>
+  <aside class="ann"><h5>Answer the entity question first <span class="pri">P1</span></h5><span class="tag t-geo">GEO</span><span class="tag t-aeo">AEO</span><span class="tag t-seo">SEO</span>
+    <ul><li>The H1 changes from "About us" to a heading that contains the brand name. The first paragraph is the literal definition: <i>name + category (jewelry!) + how it works + where + proof</i>. This is the sentence AI will quote.</li><li>Today's definition says "products" and "Co-fabrication", which are words people don't search for.</li><li>Keep it under 45 words and in the server-rendered HTML, not injected by JavaScript.</li><li>The four stat tiles are plain text, not images.</li><li>Use a real photo. Stock imagery weakens trust signals.</li></ul>
+    <p class="why">Philosophical hook: the jewelry starts as a sentence, and so does the page.</p></aside>
+</div>
+
+<!-- W2 fact sheet -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W2 · Takshila at a glance (fact sheet)</span>
+    <div class="wf-h2">Takshila at a glance</div>
+    <div class="wf-dl">
+      <div class="k">Legal name</div><div class="v">Takshila, Inc. (Delaware corporation)</div>
+      <div class="k">Headquarters</div><div class="v">Zephyrhills, Florida, USA</div>
+      <div class="k">Founded</div><div class="v na">[year]</div>
+      <div class="k">Founders</div><div class="v na">[names, linked to their bios below]</div>
+      <div class="k">Team</div><div class="v">16 people, worldwide</div>
+      <div class="k">What we make</div><div class="v">One-of-one rings, engagement rings, earrings, necklaces, pendants, bracelets, anklets, cufflinks, brooches, charms</div>
+      <div class="k">Metals</div><div class="v">10K–18K gold (recycled or traced), platinum 950, sterling silver, gold-plated silver</div>
+      <div class="k">Diamonds</div><div class="v">Laboratory-grown only; IGI or GIA report for stones of 0.30 ct and up</div>
+      <div class="k">Made by</div><div class="v">Named independent artisans <span class="na" style="color:#a03a2a;font-style:italic">[countries / workshop cities]</span></div>
+      <div class="k">Turnaround</div><div class="v">Ships within 15 days of CAD approval</div>
+      <div class="k">Ships to</div><div class="v">United States (free shipping); international planned</div>
+      <div class="k">Returns · resizing</div><div class="v na">[one agreed policy: see the conflict in §4]</div>
+      <div class="k">Contact</div><div class="v">hello@takshila.co · +1 857-352-9401 · <span style="color:#a03a2a;font-style:italic">[press@]</span></div>
+    </div>
+    <p class="wf-copy" style="font-size:12px;margin-top:8px">Last updated <i style="color:#a03a2a">[date]</i></p>
+  </div>
+  <aside class="ann"><h5>A table machines can parse <span class="pri">P1</span></h5><span class="tag t-geo">GEO</span><span class="tag t-seo">SEO</span><span class="tag t-aio">AIO</span>
+    <ul><li>Mark it up as a <code>&lt;dl&gt;</code> (definition list): each key–value pair is easy for an AI system to extract.</li><li>Use the same values as the JSON-LD and every external profile, word for word.</li><li>A visible "Last updated" date signals that the facts are current.</li><li>Journalists copy this block. Offer it as the top of the press kit too.</li></ul></aside>
+</div>
+
+<!-- W3 story -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W3 · Our story &amp; the name</span>
+    <div class="wf-cols c2">
+      <div>
+        <div class="wf-eyebrow">Why we exist</div>
+        <div class="wf-h2">For most of history, the person who wore a jewel and the person who made it never met.</div>
+        <div class="bar w90"></div><div class="bar w75"></div><div class="bar w90"></div><div class="bar w60"></div>
+        <p class="wf-copy" style="margin-top:10px"><i style="color:#a03a2a">[Founding moment: who, when, the problem they saw. Use specifics: a real person, a real piece.]</i></p>
+        <div class="wf-box" style="margin-top:10px"><b>Why "Takshila"</b><i style="color:#a03a2a">[Confirm: named after Takshashila, an ancient centre of learning where students and masters worked side by side? Tie it to buyers, designers and artisans learning from one another.]</i></div>
+      </div>
+      <div class="ph" style="min-height:260px">Founders' photo or first sketch → finished piece</div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Story with proper nouns <span class="pri">P2</span></h5><span class="tag t-geo">GEO</span><span class="tag t-aio">AIO</span>
+    <ul><li>Keep it to 150–250 words. Every paragraph should contain at least one checkable fact: a date, place, person or number.</li><li>Explaining the name tells search engines the brand is not the historical city and gives the brand its deeper meaning.</li><li>Do not invent a story: the name's origin must come from the founders.</li></ul></aside>
+</div>
+
+<!-- W4 how -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W4 · How Takshila works</span>
+    <div class="wf-h2">How does Takshila work?</div>
+    <p class="wf-copy def">You describe a piece in your own words, or upload a sketch or photo. The AI Design Studio gives you three concepts in about 40 seconds. You approve the design in 3D (CAD) and choose your exact stone, and a named artisan makes it by hand. The piece is checked, certified and shipped within 15 days of your CAD approval, with updates at every step.</p>
+    <div class="wf-cols c3" style="margin-top:12px">
+      <div class="wf-box"><b>01 · Your words</b>Describe it, or upload a sketch or photo.<div class="ph" style="height:70px;margin-top:8px">screen</div></div>
+      <div class="wf-box"><b>02 · Your design</b>Approve it in 3D (CAD), choose your exact stone.<div class="ph" style="height:70px;margin-top:8px">CAD render</div></div>
+      <div class="wf-box"><b>03 · Your piece</b>Hand-made by a named artisan, ships within 15 days of CAD approval.<div class="ph" style="height:70px;margin-top:8px">finished piece</div></div>
+    </div>
+    <span class="wf-btn">See the full process →</span>
+  </div>
+  <aside class="ann"><h5>Question heading + answer <span class="pri">P1</span></h5><span class="tag t-aeo">AEO</span><span class="tag t-geo">GEO</span>
+    <ul><li>Write the H2 as the question people actually type. Put a 40–60 word answer immediately below it, then the detail.</li><li>Use numbered steps in an ordered list; answer engines lift these as-is.</li><li>Link to the full "How Takshila works" page, which is the deeper resource, and name the link descriptively.</li></ul></aside>
+</div>
+
+<!-- W5 standards -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W5 · Our standards (materials, stones, ethics)</span>
+    <div class="wf-h2">What goes into every Takshila piece</div>
+    <div class="wf-cols c3">
+      <div class="wf-box"><b>Recycled or traced gold</b>10K–18K gold, platinum 950, sterling silver. <i style="color:#a03a2a">[Name the refiner or supplier?]</i></div>
+      <div class="wf-box"><b>Laboratory-grown diamonds, always labeled</b>Every stone is a laboratory-grown diamond, labeled on every listing.</div>
+      <div class="wf-box"><b>Certified</b>An IGI or GIA report for every stone of 0.30 ct and up, shared with your order.</div>
+      <div class="wf-box"><b>Hallmarked</b>Metal purity stamped (e.g. BIS hallmark) <i style="color:#a03a2a">[confirm the standard per workshop]</i></div>
+      <div class="wf-box"><b>Authorship verified</b>"Maker's authorship and ownership verified on every piece." <i style="color:#a03a2a">[How? Certificate, record?]</i></div>
+      <div class="wf-box"><b>Fair to makers</b>Designers: no upfront cost, commissions and royalties. Artisans set their own rates.</div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Trust and compliance <span class="pri">P1</span></h5><span class="tag t-aio">AIO</span><span class="tag t-geo">GEO</span>
+    <ul><li>Fine jewelry is a purchase where trust is decisive. Concrete standards are what raters and LLMs look for.</li><li>The FTC Jewelry Guides require "laboratory-grown", "laboratory-created" or "[maker]-created" directly before "diamond". The About page does not replace disclosure on each product page.</li><li>Facts that today appear only in llms.txt (metals, 0.30 ct threshold, recycled gold) should also be on the visible page: Google and most AI search tools never read llms.txt.</li><li>Only list a standard if it can be proven.</li></ul></aside>
+</div>
+
+<!-- W6 founders -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W6 · Founders &amp; team</span>
+    <div class="wf-h2">Who is Takshila?</div>
+    <p class="wf-copy">A team of 16 across <i style="color:#a03a2a">[countries]</i>, led by:</p>
+    <div class="wf-cols c3">
+      <div class="wf-box"><div class="ph" style="height:120px">headshot</div><b style="margin-top:8px">[Founder name]</b>Co-founder &amp; CEO<br><span style="color:#777">[2-line background: past roles, craft or tech experience]</span><br><span class="wf-btn">LinkedIn</span></div>
+      <div class="wf-box"><div class="ph" style="height:120px">headshot</div><b style="margin-top:8px">[Founder name]</b>Co-founder &amp; [role]<br><span style="color:#777">[background]</span><br><span class="wf-btn">LinkedIn</span></div>
+      <div class="wf-box"><div class="ph" style="height:120px">headshot</div><b style="margin-top:8px">[Head of Craft]</b>Master jeweler · [N] years<br><span style="color:#777">[training, house, speciality]</span><br><span class="wf-btn">Profile</span></div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Real people = E-E-A-T <span class="pri">P1</span></h5><span class="tag t-aio">AIO</span><span class="tag t-geo">GEO</span><span class="tag t-seo">SEO</span>
+    <ul><li>Each person gets <code>Person</code> schema with <code>jobTitle</code>, <code>worksFor</code> and <code>sameAs</code> (LinkedIn, interviews).</li><li>Their LinkedIn profiles should list "Takshila, Inc." with a link back. Two-way links confirm the connection.</li><li>Use real headshots with descriptive alt text: "[Name], co-founder of Takshila".</li></ul></aside>
+</div>
+
+<!-- W7 artisans -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W7 · The atelier &amp; our makers</span>
+    <div class="wf-cols c2">
+      <div class="ph" style="min-height:220px">Workshop photo / 30-second video (with transcript)</div>
+      <div>
+        <div class="wf-h2">Where your piece is made</div>
+        <p class="wf-copy"><i style="color:#a03a2a">[Workshop location, number of artisans, techniques: wax carving, casting, stone setting, polishing.]</i></p>
+        <div class="wf-cols c2">
+          <div class="wf-box"><b>[N]</b>artisans</div>
+          <div class="wf-box"><b>[N]</b>designers in the community</div>
+          <div class="wf-box"><b>[N]</b>pieces made</div>
+          <div class="wf-box"><b>[N]</b>countries delivered</div>
+        </div>
+        <span class="wf-btn">Become a Takshila artisan →</span>
+      </div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Show the peer-to-peer model <span class="pri">P2</span></h5><span class="tag t-geo">GEO</span><span class="tag t-aio">AIO</span>
+    <ul><li>A marketplace has three sides: buyers, designers and artisans. Show each one, so AI describes Takshila as a platform and not just a shop.</li><li>Video: host it on YouTube too (YouTube is heavily cited in AI answers), embed it here and add <code>VideoObject</code> schema.</li><li>Every [N] needs an "as of" date.</li></ul></aside>
+</div>
+
+<!-- W8 proof -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W8 · Proof: reviews, press, partners</span>
+    <div class="wf-cols c2">
+      <div class="wf-box"><b>★ <i style="color:#a03a2a">[rating] · [count]</i> reviews on <i style="color:#a03a2a">[Trustpilot / Google]</i></b><i style="color:#a03a2a">[Customer quote, name, city: not staff or family]</i><br><span class="wf-btn">Read all reviews</span></div>
+      <div class="wf-box"><b>As seen on</b><div class="ph" style="height:40px;margin-top:6px">Womens Insider · Jan 2026</div><span style="color:#555;font-size:12.5px">"Takshila: Reinventing Jewelry With Collaboration And Personal Choice" → links to the article</span></div>
+    </div>
+    <div class="wf-cols c6" style="margin-top:10px">
+      <div class="ph" style="height:40px">GIA</div><div class="ph" style="height:40px">IGI</div><div class="ph" style="height:40px">partner</div><div class="ph" style="height:40px">award</div><div class="ph" style="height:40px">assoc.</div><div class="ph" style="height:40px">payments</div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Third-party proof <span class="pri">P2</span></h5><span class="tag t-geo">GEO</span><span class="tag t-aio">AIO</span>
+    <ul><li>Quotes and cited sources are among the content changes the GEO study found most effective. Attribute each quote to a named person and city.</li><li>Link out to the press articles. Outbound links let crawlers confirm each mention is real.</li><li>Show GIA/IGI marks only if Takshila is allowed to use them.</li><li>Today the only review on the site is from the founder's wife. It is disclosed, but it carries no weight with customers or AI models. Replace it with independent reviews as soon as there are some.</li></ul></aside>
+</div>
+
+<!-- W9 timeline -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W9 · Milestones</span>
+    <div class="wf-h2">Our journey so far</div>
+    <div class="tl">
+      <div><b>[YYYY]</b><br>Founded in Zephyrhills, FL</div>
+      <div><b>[YYYY]</b><br>AI Design Studio launches</div>
+      <div><b>[YYYY]</b><br>First piece delivered</div>
+      <div><b>Jan 2026</b><br>Featured in Womens Insider</div>
+      <div><b>[YYYY]</b><br>International shipping</div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Dates help AI place Takshila in time <span class="pri">P3</span></h5><span class="tag t-geo">GEO</span><span class="tag t-seo">SEO</span>
+    <ul><li>Dated milestones help models answer "when did Takshila start/launch X?".</li><li>Keep it as plain HTML text. Update it every quarter; an out-of-date timeline looks neglected.</li></ul></aside>
+</div>
+
+<!-- W10 FAQ -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W10 · Questions about Takshila</span>
+    <div class="wf-h2">Questions about Takshila</div>
+    <div class="wf-faq"><div class="q">What is Takshila? <span>−</span></div><div class="a">Takshila is a peer-to-peer platform for one-of-one fine jewelry, based in Zephyrhills, Florida. You design a piece with AI or upload a sketch, a named artisan hand-makes it in gold or platinum, and it ships within 15 days of your CAD approval.</div></div>
+    <div class="wf-faq"><div class="q">Who founded Takshila? <span>+</span></div></div>
+    <div class="wf-faq"><div class="q">Where is Takshila based, and where are pieces made? <span>+</span></div></div>
+    <div class="wf-faq"><div class="q">Is Takshila jewelry real gold? Are the diamonds real? <span>−</span></div><div class="a">Yes. Pieces are cast in 10K–18K gold (recycled or traced), platinum 950 or sterling silver. Every diamond is a laboratory-grown diamond: chemically a real diamond, and labeled on every listing. Stones of 0.30 ct and up come with an IGI or GIA report.</div></div>
+    <div class="wf-faq"><div class="q">How does designing jewelry with AI work? <span>+</span></div></div>
+    <div class="wf-faq"><div class="q">How long does a custom piece take, and what if I don't love it? <span>+</span></div></div>
+    <div class="wf-faq"><div class="q">How is Takshila different from a traditional custom jeweler? <span>+</span></div></div>
+    <div class="wf-faq"><div class="q">Can I sell my designs or craft for Takshila? <span>+</span></div></div>
+  </div>
+  <aside class="ann"><h5>Write answers to be lifted <span class="pri">P1</span></h5><span class="tag t-aeo">AEO</span><span class="tag t-geo">GEO</span>
+    <ul><li>Phrase questions the way people ask AI assistants. Each answer: first sentence answers the question, 40–60 words in total, and it makes sense on its own.</li><li>Keep answers in the HTML even when collapsed (<code>&lt;details&gt;</code>), not loaded on click.</li><li>FAQPage markup no longer produces rich results (Google ended them in May 2026). It still costs nothing as a parsing aid, but the visible text is what counts.</li><li>Use Search Console queries and sales or support questions to choose the questions.</li><li>/faqs already covers sizing, returns and shipping. The About FAQ covers the company (who, where, what, whether it is legitimate) and links to /faqs for the rest, so the two pages don't duplicate each other.</li></ul></aside>
+</div>
+
+<!-- W11 elsewhere -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W11 · Find Takshila elsewhere · press · contact</span>
+    <div class="wf-cols c3">
+      <div class="wf-box"><b>Official profiles</b>Instagram @takshila.official · LinkedIn takshila-inc · TikTok @takshila.co · X @Takshilaco · Facebook · Pinterest · <i style="color:#a03a2a">[YouTube · Crunchbase · Google Business Profile]</i><br><span style="color:#777;font-size:12px">Full profile URLs (no pin.it / share short links)</span></div>
+      <div class="wf-box"><b>Press kit</b>Fact sheet · logos · founder bios · approved photos · boilerplate<br><span class="wf-btn">Download (ZIP)</span></div>
+      <div class="wf-box"><b>Talk to us</b>hello@takshila.co<br>+1 857-352-9401<br>Press: <i style="color:#a03a2a">[email]</i><br>Careers · Become an artisan</div>
+    </div>
+  </div>
+  <aside class="ann"><h5>Connect the brand's profiles <span class="pri">P1</span></h5><span class="tag t-seo">SEO</span><span class="tag t-geo">GEO</span>
+    <ul><li>These URLs go into <code>Organization.sameAs</code>, the property Google uses to link a brand's profiles together.</li><li>The press kit boilerplate repeats the definition sentence word for word, so coverage spreads the same wording.</li><li>Add a Wikidata item once there is independent coverage to cite; do not create one before then.</li></ul></aside>
+</div>
+
+<!-- W12 footer -->
+<div class="wf-row">
+  <div class="frame"><span class="lbl">W12 · Closing line + internal links</span>
+    <div class="wf-h2" style="text-align:center">Every piece starts as a sentence. What's yours?</div>
+    <div style="text-align:center"><span class="wf-btn solid">Start designing</span><span class="wf-btn">Shop ready designs</span><span class="wf-btn">Engagement rings</span><span class="wf-btn">Gifts</span></div>
+    <div class="bar w40" style="margin:18px auto 0"></div>
+  </div>
+  <aside class="ann"><h5>Link out to key pages <span class="pri">P2</span></h5><span class="tag t-seo">SEO</span>
+    <ul><li>The About page builds authority; descriptive internal links pass it to money pages (Design Studio, Engagement rings).</li><li>Link to the About page from the footer ("Our Story") and from the home page hero, so it is never more than one click deep.</li></ul></aside>
+</div>
+
+<!-- 6 schema -->
+<h2 id="schema">6. Structured data: extend what is already there</h2>
+<p>The page already has an <code>@graph</code> with <code>AboutPage</code>, <code>Organization</code> (<code>@id https://takshila.co/#organization</code>) and <code>BreadcrumbList</code>. Keep the same <code>@id</code>s and add what is marked <b>+ add</b>. Values in <code>[brackets]</code> must come from records.</p>
+<pre>{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://takshila.co/our-story#webpage",
+      "url": "https://takshila.co/our-story",
+      "name": "About Takshila",
+      "description": "[new meta description]",              // fix wording
+      "inLanguage": "en-US",
+      "isPartOf":   { "@id": "https://takshila.co/#website" },
+      "publisher":  { "@id": "https://takshila.co/#organization" },
+      "breadcrumb": { "@id": "https://takshila.co/our-story#breadcrumb" },
+      "mainEntity": { "@id": "https://takshila.co/#organization" },   // + add
+      "dateModified": "[YYYY-MM-DD]"                                  // + add
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://takshila.co/#organization",
+      "name": "Takshila",
+      "legalName": "Takshila, Inc.",
+      "url": "https://takshila.co/",
+      "logo": { "@type": "ImageObject", "url": "https://takshila.co/assets/Takshila.png", "width": 520, "height": 176 },
+      "description": "Takshila is a peer-to-peer co-creation platform for one-of-one fine jewelry. Buyers, independent designers and named artisans work together directly, and every piece is made to order.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Zephyrhills", "addressRegion": "FL", "addressCountry": "US" },
+      "areaServed": { "@type": "Country", "name": "United States" },
+      "foundingDate": "[YYYY]",                                       // + add
+      "founder": [{ "@id": "https://takshila.co/our-story#[founder-slug]" }],  // + add
+      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 16 },     // + add
+      "email": "hello@takshila.co",                                   // + add
+      "telephone": "+1-857-352-9401",                                 // + add
+      "contactPoint": [{ "@type": "ContactPoint", "contactType": "customer support",
+                         "email": "hello@takshila.co", "telephone": "+1-857-352-9401",
+                         "areaServed": "US", "availableLanguage": "en" }],    // + add
+      "knowsAbout": ["custom fine jewelry", "AI jewelry design", "engagement rings",
+                     "laboratory-grown diamonds", "made-to-order jewelry"],   // + add
+      "sameAs": [
+        "https://www.instagram.com/takshila.official/",
+        "https://www.linkedin.com/company/takshila-inc/",
+        "https://www.tiktok.com/@takshila.co",
+        "https://x.com/Takshilaco",                                   // + add
+        "https://www.facebook.com/[full-page-url]",                   // + add (not the share link)
+        "https://www.pinterest.com/[profile]"                         // replace pin.it short link
+      ],
+      "subjectOf": { "@type": "NewsArticle",                          // + add
+        "url": "https://womensinsider.com/takshila-reinventing-jewelry-with-collaboration-and-personal-choice/",
+        "headline": "Takshila: Reinventing Jewelry With Collaboration And Personal Choice" }
+    },
+    {
+      "@type": "Person",                                              // + add, one per founder
+      "@id": "https://takshila.co/our-story#[founder-slug]",
+      "name": "[Founder name]",
+      "jobTitle": "[Co-founder & CEO]",
+      "worksFor": { "@id": "https://takshila.co/#organization" },
+      "image": "https://takshila.co/assets/[headshot].jpg",
+      "sameAs": ["https://www.linkedin.com/in/[slug]"]
+    },
+    {
+      "@type": "FAQPage",                                             // + add (company questions only)
+      "@id": "https://takshila.co/our-story#faq",
+      "mainEntity": [{ "@type": "Question", "name": "What is Takshila?",
+        "acceptedAnswer": { "@type": "Answer", "text": "[same text as the visible answer]" } }]
+    },
+    { "@type": "BreadcrumbList", "@id": "https://takshila.co/our-story#breadcrumb", "…": "keep as is" }
+  ]
+}</pre>
+<div class="note">Strip the <code>// comments</code> before shipping: JSON doesn't allow them. The markup must match the visible text exactly. Don't add <code>aggregateRating</code> to the Organization; Google does not show self-serving review stars. Validate with Google's Rich Results Test and validator.schema.org. Put the same Organization block, with the same <code>@id</code>, on the home page too.</div>
+
+<!-- 7 tech -->
+<h2 id="tech">7. Technical and off-page work</h2>
+<div class="grid g2">
+  <div class="card"><h4>Crawlability <span class="tag t-seo">SEO</span><span class="tag t-geo">GEO</span></h4><p>Already working: the page is server-rendered (Next.js) and listed in the sitemap. To fix: 301-redirect <code>/about</code> and <code>/about-us</code>, which return 404, to <code>/our-story</code>. Make the footer "Journal" link and the sitemap use the same path, <code>/blog</code> or <code>/blogs</code>. Fix image paths with spaces ("About Us Hero Image.jpg") and slug typos such as <code>sky-bule-sphhier</code>.</p></div>
+  <div class="card"><h4>robots.txt for AI crawlers <span class="tag t-geo">GEO</span><span class="tag t-aio">AIO</span></h4><p>Today <code>User-agent: * Allow: /</code> lets every crawler in, including <code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>, <code>GPTBot</code> and <code>Google-Extended</code>, which is right for visibility. No change is needed unless Takshila decides to opt out of model training; blocking <code>Google-Extended</code> would not affect Google Search. Check that the CDN's bot protection doesn't block these crawlers; during this research, one fetch path was refused while another succeeded.</p></div>
+  <div class="card"><h4>llms.txt: exists, keep it in sync <span class="tag t-geo">GEO</span></h4><p>Takshila's llms.txt is well written. Ahrefs found that 97% of llms.txt files never receive an AI request, though, so the same facts must also be on the visible pages. Fix the stale "Approve by December 8" line and the resizing and returns conflict, and update the file whenever a policy changes.</p></div>
+  <div class="card"><h4>Consistent facts everywhere <span class="tag t-seo">SEO</span><span class="tag t-geo">GEO</span></h4><p>Today the site describes Takshila in three different ways: "Co-fabrication Platform… original products", "co-creation platform for one-of-one fine jewelry" and "Custom Jewelry Made to Order". Choose one definition. Use it on the About page, the home page, schema, llms.txt, the LinkedIn About section, the Instagram bio, Crunchbase, a Google Business Profile and the press kit. Inconsistent facts lead AI models to give inconsistent answers.</p></div>
+  <div class="card"><h4>Earn mentions elsewhere <span class="tag t-geo">GEO</span><span class="tag t-aio">AIO</span></h4><p>Branded mentions on other sites show the strongest correlation with appearing in AI answers. Web search currently finds only one article about Takshila (Womens Insider), so mentions are the biggest lever. Pitch trade press such as JCK, National Jeweler and Rapaport, plus AI and startup press; the AI-design and artisan-royalty angle is a story in itself. Founder interviews and podcasts, gift guides, Reddit (r/EngagementRings, r/jewelry) and YouTube process videos all count.</p></div>
+  <div class="card"><h4>Performance &amp; accessibility <span class="tag t-seo">SEO</span></h4><p>Keep Core Web Vitals green: compress hero images (AVIF/WebP) and lazy-load photos below the fold. Use a single H1, H2s in a logical order, descriptive alt text and sufficient colour contrast. These help users and crawlers alike.</p></div>
+</div>
+
+<!-- 8 measure -->
+<h2 id="measure">8. Measuring it</h2>
+<p>Each month, ask the same prompts in ChatGPT, Gemini, Perplexity, Claude and Google AI Mode, and record the answers. Track whether Takshila is mentioned, whether the answer is accurate and which URL is cited. Engines differ a lot: one 2026 study found AI Overviews and ChatGPT recommended the same brands only 38% of the time, so track each engine separately.</p>
+<table>
+<thead><tr><th>Prompt</th><th>Type</th><th>What good looks like</th></tr></thead>
+<tbody>
+<tr><td>What is Takshila?</td><td>Brand / entity</td><td>Gives the definition sentence correctly and cites /about.</td></tr>
+<tr><td>Who founded Takshila jewelry?</td><td>Brand / E-E-A-T</td><td>Names the founders correctly.</td></tr>
+<tr><td>Is Takshila legit?</td><td>Trust</td><td>Mentions reviews, certifications and returns.</td></tr>
+<tr><td>Where can I design my own engagement ring with AI?</td><td>Category</td><td>Takshila is included in the list.</td></tr>
+<tr><td>Best custom jewelry made in 2–3 weeks</td><td>Category</td><td>The 15-day promise is quoted.</td></tr>
+<tr><td>Takshila vs [competitor]</td><td>Comparison</td><td>Accurate points of difference.</td></tr>
+</tbody>
+</table>
+<p style="font-size:14.5px">Also track: branded search impressions and clicks in Search Console; traffic referred by AI (in GA4, referrers such as chatgpt.com, perplexity.ai and gemini.google.com); whether a knowledge panel appears for "Takshila jewelry"; and AI crawler hits in server logs.</p>
+
+<!-- 9 roadmap -->
+<h2 id="roadmap">9. Roadmap: the most efficient order</h2>
+<div class="road">
+  <div class="card"><h4><span>Week 1 · about 2 days of work</span>Facts &amp; copy</h4><ol>
+    <li>Settle the returns and resizing policy, then fix the home page, llms.txt, /faqs and the policy pages to match.</li>
+    <li>Fill every "Not Publicly Available" field: founders, year, workshop countries, how authorship is verified.</li>
+    <li>Choose one definition sentence; decide whether to keep "world's first".</li>
+    <li>Write the definition sentence and the eight FAQ answers.</li>
+    <li>Collect real photos: team, bench, CAD screen.</li></ol></div>
+  <div class="card"><h4><span>Week 2 · about 3 days of work</span>Build &amp; ship</h4><ol>
+    <li>Rewrite the H1, title, meta description and OG image; build W1, W2, W4, W5, W6, W10 and W11 (all P1 sections).</li>
+    <li>Extend the JSON-LD as in §6 and validate it.</li>
+    <li>301-redirect <code>/about</code> and <code>/about-us</code>; fix <code>/blog</code> vs <code>/blogs</code>; remove the expired Christmas cut-off.</li>
+    <li>Replace the "Gallery 1–4" images with real photos and descriptive alt text.</li></ol></div>
+  <div class="card"><h4><span>Month 1–3 · ongoing</span>Corroborate &amp; measure</h4><ol>
+    <li>Make all external profiles match the fact sheet; set up a Google Business Profile and a Trustpilot or Google reviews page.</li>
+    <li>Publish the press kit and pitch trade press; post a process video on YouTube.</li>
+    <li>Ship W3, W7, W8 and W9 (P2/P3) as content arrives.</li>
+    <li>Run the prompt set monthly; add a Wikidata item once there is independent press.</li></ol></div>
+</div>
+
+<!-- 10 sources -->
+<h2 id="sources">10. Sources</h2>
+<ul class="src">
+  <li>Aggarwal et al., "GEO: Generative Engine Optimization" (KDD 2024): <a href="https://arxiv.org/abs/2311.09735">arxiv.org/abs/2311.09735</a></li>
+  <li>arXiv survey of GEO, AEO and AI search visibility (June 2026): <a href="https://arxiv.org/html/2606.20065">arxiv.org/html/2606.20065</a></li>
+  <li>Google Search Central, Organization structured data: <a href="https://developers.google.com/search/docs/appearance/structured-data/organization">developers.google.com/…/organization</a></li>
+  <li>Google Search Central, FAQPage structured data and notice: <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">developers.google.com/…/faqpage</a> · <a href="https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/">Search Engine Journal coverage</a></li>
+  <li>Ahrefs, LLM search and brand mentions: <a href="https://ahrefs.com/blog/llm-search">ahrefs.com/blog/llm-search</a></li>
+  <li>Ahrefs, llms.txt study (137K sites): <a href="https://ahrefs.com/blog/llmstxt-study/">ahrefs.com/blog/llmstxt-study</a> · Common Crawl llms.txt analysis: <a href="https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive">commoncrawl.org</a></li>
+  <li>Sourceable, 240 brands across AI engines: <a href="https://dev.to/sourceable/we-analyzed-240-brands-across-chatgpt-gemini-claude-perplexity-heres-what-ai-visibility-2n70">dev.to/sourceable</a> · DataForSEO, 165M AI answers: <a href="https://dataforseo.com/blog/who-wins-visibility-in-ai-search-what-165m-real-ai-answers-reveal">dataforseo.com</a></li>
+  <li>HubSpot, 2026 AEO playbook: <a href="https://blog.hubspot.com/marketing/brands-with-high-ai-search-citations">blog.hubspot.com</a> · SE Ranking, AEO citation data: <a href="https://visible.seranking.com/blog/answer-engine-optimization/">visible.seranking.com</a></li>
+  <li>About page as entity home: <a href="https://searchengineland.com/entity-home-page-search-ai-users-brand-472304">Search Engine Land</a> · <a href="https://www.practicalecommerce.com/about-pages-shape-ai-visibility">Practical Ecommerce</a> · <a href="https://www.gen-optima.com/blog/ai-search-about-page/">Gen-Optima</a> · <a href="https://www.wix.com/studio/ai-search-lab/about-us-page-optimization">Wix AI Search Lab</a> · <a href="https://digitaloft.co.uk/about-us-page-examples/">Digitaloft</a></li>
+  <li>FTC Jewelry Guides and lab-grown disclosure: <a href="https://www.ftc.gov/business-guidance/resources/loupe-advertising-diamond-gemstones-pearls">ftc.gov</a> · <a href="https://www.jckonline.com/editorial-article/ftc-lab-grown-diamond-disclosure/">JCK</a> · <a href="https://nationaljeweler.com/articles/blog/7586-a-quick-review-of-the-ftc-s-rules-on-lab-grown-diamonds">National Jeweler</a></li>
+</ul>
+<p style="font-size:14.5px">Takshila pages read on 17 Dec 2026: <a href="https://takshila.co/our-story">/our-story</a> · <a href="https://takshila.co/">home</a> · <a href="https://takshila.co/faqs">/faqs</a> · <a href="https://takshila.co/llms.txt">/llms.txt</a> · <a href="https://takshila.co/robots.txt">/robots.txt</a> · <a href="https://takshila.co/sitemap.xml">/sitemap.xml</a> · <a href="https://womensinsider.com/takshila-reinventing-jewelry-with-collaboration-and-personal-choice/">Womens Insider feature</a></p>
+<p style="font-size:13.5px;color:var(--ink-soft)">Most AEO and GEO research comes from vendors who sell visibility tools. Their figures are useful as a direction, not as controlled results. The Princeton GEO study and Google's own documentation are the most reliable sources listed.</p>
+</main>
+</div>
+<script>
+const b=document.body,d=document.getElementById('bDesk'),m=document.getElementById('bMob'),n=document.getElementById('bNotes');
+d.onclick=()=>{b.classList.remove('mobile');d.classList.add('on');m.classList.remove('on')};
+m.onclick=()=>{b.classList.add('mobile');m.classList.add('on');d.classList.remove('on')};
+n.onclick=()=>{const off=b.classList.toggle('no-notes');n.classList.toggle('on',!off);n.textContent=off?'Notes off':'Notes on'};
+</script>
+</body>
+</html>
