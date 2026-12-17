@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takshila accessibility: developer walkthrough</title>
+<meta name="claude:search" content="An illustrated walkthrough of the accessibility changes on the Takshila Framer branch, written for the developer who will review and release them. Each change has annotated before-and-after screenshots, a plain-language reason, the code or layer to look at, and a way to check it. It ends with an ordered to-do list and scan results, like a handoff brief or a release guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Afacad+Flux:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5EFE7,#1c0b0f);--card:light-dark(#fff,#2B1016);--ink:light-dark(#2B1016,#F5EFE7);--soft:light-dark(#6b4f55,#d9c9cc);
+--gold:#C09435;--dgold:light-dark(#8C6322,#e0b964);--line:light-dark(#e6dccf,#4a2a31);--band:#2B1016;
+--good:#1F9D55;--bad:#E0244F;--new:#2D6CDF;--todo:#C46F00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Afacad Flux",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:24px;font-family:"Afacad Flux",sans-serif;font-weight:600;line-height:1.25}
+p{margin:0 0 .9em}a{color:inherit}code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:light-dark(#efe6da,#3a1d24);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--band);color:#F5EFE7;padding:56px 0 40px}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+header.top p{color:#e7dbd2;font-size:19px}
+header.top img{width:100%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.meta{font-size:15px;color:#cdbcbf}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.fig{border-top:3px solid var(--gold);padding-top:10px}
+.fig b{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:#fff}
+.fig span{font-size:14px;color:#d8c8cb}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.toc a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav.toc a:hover{background:light-dark(#f2e9dd,#3a1d24)}
+@media(max-width:900px){nav.toc{position:static}header.top .wrap{grid-template-columns:minmax(0,1fr)}}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.lead{font-size:19px;max-width:70ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin-bottom:.3em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px;padding:4px 12px 4px 4px;border-radius:999px}
+.chip i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:12px;background:#fff;font-weight:800}
+.c-bad{background:var(--bad)}.c-bad i{color:var(--bad)}.c-good{background:var(--good)}.c-good i{color:var(--good)}.c-new{background:var(--new)}.c-new i{color:var(--new)}.c-todo{background:var(--todo)}.c-todo i{color:var(--todo)}
+.change{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.num{font:600 18px/1 "Afacad Flux",sans-serif;color:var(--dgold);margin-bottom:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+.pair.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),300px));justify-content:start}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot .lab{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 14px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.shot .lab span:first-child::before{content:"";display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:8px;background:var(--c)}
+.shot.b{--c:var(--bad)}.shot.a{--c:var(--good)}
+.shot button{all:unset;display:block;cursor:zoom-in;width:100%}
+.shot button:focus-visible{outline:3px solid var(--new);outline-offset:-3px}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.explain>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.explain h4{margin:0 0 6px;font-size:13px;letter-spacing:.02em;color:var(--dgold);font-weight:700}
+.explain ul{margin:0;padding-left:18px}.explain li{margin:3px 0}
+.dev{border-left:4px solid var(--new)!important}
+.alert{background:light-dark(#fff4e5,#3b2410);border:1px solid var(--todo);border-left:6px solid var(--todo);border-radius:12px;padding:16px 18px;margin:18px 0}
+.alert b{color:var(--todo)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:light-dark(#efe6da,#3a1d24)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 70px;position:relative}
+.steps>li::before{content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:18px;background:var(--band);color:#F5EFE7;display:grid;place-items:center;font-weight:700}
+.steps>li.hot::before{background:var(--todo)}
+.steps h3{margin-bottom:.25em}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar div{height:22px;border-radius:5px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(20,8,10,.85)}
+dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:10px}
+dialog button{margin-top:8px;font:600 16px "Afacad Flux",sans-serif;padding:10px 18px;border-radius:999px;border:0;background:#F5EFE7;color:#2B1016;cursor:pointer;min-height:44px}
+footer{padding:40px 0 60px;color:var(--soft);font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.bar{grid-template-columns:6em minmax(0,1fr) 3.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top" id="start">
+ <div class="wrap">
+  <div>
+   <p class="meta">Takshila · Framer branch “about-page” (<code style="background:#4a2a31;color:#fff">twtj7d3sp</code>) · Screenshots taken 17 Dec 2026</p>
+   <h1>The site now works for keyboard, screen reader and low-vision users. Your job: fix one leftover, test, and release.</h1>
+   <p>This guide walks you through every accessibility change on the preview branch. For each one you get a screenshot of the live site (before) and the branch (after), a plain explanation of why it matters, where it lives in Framer or the code, and how to check it in a minute.</p>
+   <div class="figs">
+    <div class="fig"><b>871 → 4</b><span>scanner issues, live vs branch (18 pages, desktop + phone)</span></div>
+    <div class="fig"><b>1</b><span>leftover to fix: the “Sign in” button on /login and /signup</span></div>
+    <div class="fig"><b>0</b><span>changes on the live site so far: nothing is published</span></div>
+   </div>
+  </div>
+  <img src="img/hero_br.jpg" alt="Branch home page with annotations: gold buttons now have dark text, and new pause buttons sit on the hero video and the scrolling ticker.">
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+ <div class="wrap">
+  <a href="#read">How to read this</a><a href="#basics">The 4 ideas</a>
+  <a href="#c1">Gold buttons</a><a href="#c2">Gold labels</a><a href="#c3">Skip link</a><a href="#c4">Focus ring</a><a href="#c5">Pause motion</a>
+  <a href="#c6">Footer</a><a href="#c7">Phone footer bug</a><a href="#c8">Cookie banner</a><a href="#c9">Phone menu</a><a href="#c10">Product options</a>
+  <a href="#c11">Shop photos</a><a href="#c12">Forms</a><a href="#c13">Tables</a><a href="#c14">Hidden structure</a><a href="#c15">Statement page</a>
+  <a href="#todo"><b>What you must do</b></a><a href="#numbers">Scan results</a>
+ </div>
+</nav>
+
+<main>
+
+<section id="read"><div class="wrap">
+ <h2>How to read the screenshots</h2>
+ <p class="lead">Every screenshot was taken from the real pages: <b>before</b> = the live site <code>takshila.framer.website</code>, <b>after</b> = the branch preview <code>organic-peach-292336--about-page-twtj7d3sp.framer.app</code>. The coloured boxes and numbered labels are drawn on top; they are not part of the site. Click any screenshot to enlarge it.</p>
+ <div class="legend">
+  <span class="chip c-bad"><i>1</i>Red: a problem on the live site</span>
+  <span class="chip c-good"><i>1</i>Green: fixed on the branch</span>
+  <span class="chip c-new"><i>A</i>Blue: something new that did not exist before</span>
+  <span class="chip c-todo"><i>!</i>Orange: still needs a developer</span>
+ </div>
+ <p>Each change below has the same four boxes: <b>What changed</b>, <b>Why it matters</b> (in plain words), <b>For the developer</b> (where to find it), and <b>How to check</b>.</p>
+</div></section>
+
+<section id="basics"><div class="wrap">
+ <h2>The 4 ideas behind every change</h2>
+ <p class="lead">Most of the work does not change how the site looks. It changes how the site works for people who use it in a different way. Four ideas explain almost everything below.</p>
+ <div class="cols">
+  <div class="card"><h3>1. Contrast</h3><p>Text must stand out from what is behind it. It is measured as a ratio: 1:1 is invisible, 21:1 is black on white. The rule (WCAG 2.2 AA) is at least <b>4.5:1</b> for normal text and <b>3:1</b> for large text and icons. White on Takshila gold is only <b>2.8:1</b>, like grey ink on beige paper.</p></div>
+  <div class="card"><h3>2. Keyboard</h3><p>Some people cannot use a mouse. They press <b>Tab</b> to jump from link to link and <b>Enter</b> to click. For them, every control must be reachable, in a sensible order, with a visible outline (the “focus ring”) showing where they are.</p></div>
+  <div class="card"><h3>3. Screen reader</h3><p>Blind users have the computer read the page aloud (VoiceOver on Mac/iPhone, NVDA on Windows). It reads the code, not the picture. A photo link with no name is read as just “link”. Headings and “landmarks” (header, main, footer) are how they skim the page.</p></div>
+  <div class="card"><h3>4. Motion</h3><p>Moving video and scrolling text can distract people or make them feel sick. Anything that moves for more than 5 seconds needs a pause button, and devices with “Reduce motion” switched on should get a still page.</p></div>
+ </div>
+ <p style="margin-top:16px">The target standard is <b>WCAG 2.2, level AA</b>. It is the level most often used to judge online shops, including in US ADA complaints.</p>
+</div></section>
+
+<!-- 1 -->
+<section id="c1"><div class="wrap change">
+ <div><p class="num">Change 1 · visible</p><h2>Gold buttons now use dark Ink text instead of white</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>Home</span></div><button type="button"><img src="img/hero_lv.jpg" alt="Live home page. Labels 1 and 2 point at white text on gold buttons, 2.8 to 1."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>Home</span></div><button type="button"><img src="img/hero_br.jpg" alt="Branch home page. Labels show Ink text on gold buttons and the new pause buttons."></button></figure>
+ </div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>/shop/pear-bypass-ring</span></div><button type="button"><img src="img/buy_lv.jpg" alt="Live product page: Buy now button with white text on gold."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>/shop/pear-bypass-ring</span></div><button type="button"><img src="img/buy_br.jpg" alt="Branch product page: Buy now button with Ink text on gold."></button></figure>
+ </div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>/blog</span></div><button type="button"><img src="img/pill_lv.jpg" alt="Live Journal: Read the latest gold button with white text."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>/blog</span></div><button type="button"><img src="img/pill_br.jpg" alt="Branch Journal: Read the latest gold button with Ink text."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>On every gold (#C09435) button, badge and pill, the text and icons changed from white to Ink (#2B1016). The “Upload design” icon in the header and the arrow icons in the CTA component were re-exported as Ink SVGs.</p></div>
+  <div><h4>Why it matters</h4><p>White on gold measures <b>2.8:1</b>, far below the 4.5:1 rule, so people with low vision or a phone in sunlight struggle to read the most important buttons on the site (“Buy now”, “Shop Christmas gifts”). Ink on gold measures <b>6.3:1</b>. The colour of the button itself did not change.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Canvas: CTA component variants “Primary Large” / “Primary Medium”, arrows <code>cAeY2GBoz</code>, <code>w1912AxbLcAeY2GBoz</code>; Header v2 icon <code>PU3XdeXCn</code>, <code>K3YAma9PD</code>.</li>
+   <li>Code: <code>ProductDetail.tsx</code> (<code>.tpd-buy</code>), <code>DesignStudio.tsx</code>, <code>Support.tsx</code>, <code>Blog.tsx</code>, <code>FAQ.tsx</code>, <code>MyActivity.tsx</code>, <code>ShopMobile.tsx</code>, <code>TakshilaExperience.tsx</code>, <code>Legal.tsx</code> (<code>.tlg-cta</code>), <code>Profile.tsx</code>, <code>LegalPage.tsx</code>, <code>MobileNav.tsx</code>.</li>
+   <li><b>Rule from now on:</b> never put white text or icons on Gold #C09435.</li></ul></div>
+  <div><h4>How to check</h4><p>Open any page on the branch and look at the gold buttons: the text should be dark brown, not white. <b>Exception:</b> see the orange note under Change 12. The “Sign in” button on /login is still white.</p></div>
+ </div>
+</div></section>
+
+<!-- 2 -->
+<section id="c2"><div class="wrap change">
+ <div><p class="num">Change 2 · visible</p><h2>Small gold labels and faint grey text are a little darker</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>Home</span></div><button type="button"><img src="img/eyebrow_lv.jpg" alt="Live: small label Technologies we rely on in bright gold."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>Home</span></div><button type="button"><img src="img/eyebrow_br.jpg" alt="Branch: the same label in dark gold."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><ul>
+   <li>520 small gold text layers (mostly uppercase “eyebrow” labels): #C09435 → dark gold <b>#8C6322</b>.</li>
+   <li>Gold text on stone/beige panels (6) and white text on gold (9): → Ink.</li>
+   <li>27 faint grey helper texts on light backgrounds: → Ink. Faint 72–75% greys in code: → solid Ink Soft #7A5D63.</li>
+   <li>About page photo captions (5) and 7 dark-gold labels on beige: → Ink.</li></ul></div>
+  <div><h4>Why it matters</h4><p>Bright gold on white is the same 2.8:1 problem as above, and these labels are tiny, which makes it worse. Dark gold keeps the brand feel and passes: <b>5.3:1</b> on white, <b>4.7:1</b> on ivory. Most people will barely notice the difference.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Canvas text styles across pages; in code, <code>Blog.tsx</code> <code>GOLD_P</code> changed from #A77F2E to #8C6322, and <code>ZipCheck.tsx</code> gold label to #8C6322.</li>
+   <li><b>Rule:</b> small gold text = #8C6322. Bright gold #C09435 is for large decorative type, lines and button backgrounds only.</li></ul></div>
+  <div><h4>How to check</h4><p>Small uppercase labels (“THE CHRISTMAS EDIT”, “LEGAL”, “TECHNOLOGIES WE RELY ON”) should look a shade deeper than on live.</p></div>
+ </div>
+</div></section>
+
+<!-- 3 -->
+<section id="c3"><div class="wrap change">
+ <div><p class="num">Change 3 · appears only for keyboard users</p><h2>A “Skip to main content” link on every page</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>1st Tab press</span></div><button type="button"><img src="img/skip_lv.jpg" alt="Live: first Tab press lands on the Takshila logo; there is no skip link."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>1st Tab press</span></div><button type="button"><img src="img/skip_br.jpg" alt="Branch: first Tab press shows a dark Skip to main content box at the top left."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>A hidden link sits above the page. The first time a keyboard user presses Tab, it slides into view at the top left. Pressing Enter jumps straight to the page content. Every page also has one “main” area for it to jump to.</p></div>
+  <div><h4>Why it matters</h4><p>Without it, a keyboard user must press Tab about 11 times through the logo, menu, search, bag, account and Upload Design <b>on every page</b> before reaching the content. Think of it as a lift that skips the lobby.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Site Settings → Custom Code: <code>wPVVYUIsO</code> “A11y · skip link” (bodyStart) and its style in <code>iS1hrT7iS</code> (headEnd).</li>
+   <li>The target is <code>#main</code>: each page’s content frame has HTML tag <code>main</code>, id <code>main</code>, scroll target on. 40 pages, plus /accessibility.</li>
+   <li>Header and footer must stay <b>outside</b> the <code>main</code> frame. On a new page, repeat this setup.</li></ul></div>
+  <div><h4>How to check</h4><p>Open any page, click in the address bar, press <b>Tab</b> once: the dark box appears. Press <b>Enter</b>: the page scrolls to the content.</p></div>
+ </div>
+</div></section>
+
+<!-- 4 -->
+<section id="c4"><div class="wrap change">
+ <div><p class="num">Change 4 · visible for keyboard users</p><h2>A clear focus ring that shows on light, dark and video</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>Focus on a gold button</span></div><button type="button"><img src="img/ring_lv.jpg" alt="Live: the focused button has only a thin 1 pixel dark browser outline, nearly invisible on the video."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>Focus on a gold button</span></div><button type="button"><img src="img/ring_br.jpg" alt="Branch: the focused button has a 2 pixel Ink ring with an Ivory halo."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>Every link, button, field, tab, radio and scroll area now gets a <b>2px Ink outline plus a thin Ivory halo</b> when reached by keyboard. One of the two colours always stands out, whatever the background. It shows only for keyboard use, not on mouse clicks.</p></div>
+  <div><h4>Why it matters</h4><p>The focus ring is the keyboard user’s mouse pointer. On live, it is the browser’s 1px dark default: it disappears on the dark footer, the hero video and Ink buttons, and some fields had it switched off completely. The brief’s scripted Tab walks (20 pages, desktop and iPhone) found no Tab stop without a visible ring on the branch.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Custom code <code>iS1hrT7iS</code>: <code>:where(a,button,input,…,[role=radio],[role=region]…):focus-visible{outline:2px solid #2B1016 !important; outline-offset:2px; box-shadow:0 0 0 2px #F5EFE7,0 0 0 6px #F5EFE7}</code>.</li>
+   <li><code>:where()</code> keeps specificity at zero; <code>!important</code> beats Framer’s own <code>outline:none</code>.</li>
+   <li><b>Rule:</b> never set <code>outline:none</code> in a component without putting this same two-colour ring in the same rule. Inside <code>overflow:hidden</code> cards, use <code>outline-offset:-4px</code>.</li></ul></div>
+  <div><h4>How to check</h4><p>Press Tab repeatedly across a page, including the dark footer (see Change 6 screenshot) and the hero video. You should always see where you are.</p></div>
+ </div>
+</div></section>
+
+<!-- 5 -->
+<section id="c5"><div class="wrap change">
+ <div><p class="num">Change 5 · visible</p><h2>Pause buttons for video and the scrolling ticker, and a still page for “Reduce motion”</h2></div>
+ <div class="pair one">
+  <figure class="shot a"><div class="lab"><span>After · branch · device set to “Reduce motion”</span><span>Home</span></div><button type="button"><img src="img/reduce_br.jpg" alt="Branch with reduce motion on: the video pause button shows a play icon because the video starts paused, and the ticker also starts paused."></button><figcaption>Not on live at all. With “Reduce motion” on, the hero video and ticker load paused (the buttons show ▶). With it off, they play and the buttons show ❚❚ (see the top screenshot in Change 1).</figcaption></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><ul>
+   <li>Every looping video gets a round 44px pause/play button at the bottom right. Its spoken label switches between “Pause video” and “Play video”.</li>
+   <li>The moving ticker strip gets a 32px pause button (“Pause scrolling text”).</li>
+   <li>If the user pauses, the video stays paused, even when Framer tries to play it again.</li>
+   <li>With “Reduce motion” on: videos and ticker start paused, smooth scrolling and large animations are off.</li></ul></div>
+  <div><h4>Why it matters</h4><p>WCAG rule 2.2.2: anything that moves for more than 5 seconds must be pausable. People with ADHD, migraines or vestibular (balance) disorders can be distracted or made dizzy by constant motion. A moving ticker is also very hard to read for anyone with low vision.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Custom code <code>SGX48j5Tf</code> “A11y · video pause control” (bodyEnd). It watches the page with a MutationObserver and adds <code>button.tk-vp</code> to every <code>video[loop]</code> that is not inside a link or button.</li>
+   <li>Ticker pause: custom code <code>VX4tCk_Wl</code> (uses <code>aria-pressed</code>).</li>
+   <li>Hero video asset <code>f6JNhZjtQOWHLJNK90ddC6GvU4.mp4</code> with a darker shade layer <code>Gq6wDQwh4</code> so the white hero text still passes.</li>
+   <li>Brief 8.9 cleanup (one click listener, no empty branch, throttled observer) is done on the branch.</li></ul></div>
+  <div><h4>How to check</h4><p>Home page: click the round button on the hero video; the video stops and stays stopped when you scroll away and back. Then switch on Reduce motion (Mac: System Settings → Accessibility → Display; iPhone: Settings → Accessibility → Motion), reload: everything starts still.</p></div>
+ </div>
+</div></section>
+
+<!-- 6 -->
+<section id="c6"><div class="wrap change">
+ <div><p class="num">Change 6 · visible</p><h2>Footer: brighter text, a correct heading, a new Accessibility link, and one shared component</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>Home footer</span></div><button type="button"><img src="img/footer_lv.jpg" alt="Live footer: links at 45 percent ivory, too faint, and Takshila in your mailbox is an H3."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>Home footer</span></div><button type="button"><img src="img/footer_br.jpg" alt="Branch footer: brighter links, H2 heading, new Accessibility link with a visible focus ring on the dark card."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><ul>
+   <li>Footer text: 45% → 60% ivory (6.4:1).</li>
+   <li>“Takshila in your mailbox” changed from heading level 3 to level 2.</li>
+   <li>New “Accessibility” link after “Your Privacy Choices”.</li>
+   <li>Bug fix: “Contact us” pointed back to the same page on 11 pages. It now goes to /contact.</li>
+   <li>The 37 separate footer copies (in 4 slightly different versions) are now <b>one component</b> with Desktop and Phone variants.</li></ul></div>
+  <div><h4>Why it matters</h4><p>Faint text fails contrast. Screen reader users navigate by heading levels, like a book’s table of contents. Jumping from chapter (H1) to sub-sub-section (H3) suggests something is missing. And 37 hand-copied footers are why the link bugs happened: one change had to be made 37 times.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Footer component <code>tEIoeVglj</code>. Phone and Tablet breakpoints use the Phone variant.</li>
+   <li><b>Rule:</b> edit the footer only in the component. Do not paste a detached copy onto a new page.</li>
+   <li>Note: the Home footer card gap is now 8px like every other page (it was 14px).</li></ul></div>
+  <div><h4>How to check</h4><p>Scroll to any footer: links are a little brighter, “Accessibility” is there and opens /accessibility, “Contact us” opens /contact. Tab into the footer: the ring is visible on the dark card.</p></div>
+ </div>
+</div></section>
+
+<!-- 7 -->
+<section id="c7"><div class="wrap change">
+ <div><p class="num">Change 7 · visible on phones · bug fix</p><h2>The phone footer on legal pages no longer runs off the screen</h2></div>
+ <div class="pair phones">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>iPhone 13 · /privacy-policy</span></div><button type="button"><img src="img/legalfoot_lv.jpg" alt="Live phone: footer paragraph cut off at the right edge of the screen."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>iPhone 13 · /privacy-policy</span></div><button type="button"><img src="img/legalfoot_br.jpg" alt="Branch phone: footer paragraph wraps inside the screen."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>On /privacy-policy, /terms, /refund-policy, /shipping-policy (and the new /accessibility), the phone footer was using the desktop layout squeezed into a phone. It now uses the correct phone layout.</p></div>
+  <div><h4>Why it matters</h4><p>On live, text is cut off at the right edge (look at “one-of-one” in the first screenshot), and the brief measured the Accessibility link sitting off screen at x = 780px on a 390px phone. That breaks WCAG 1.4.10 “Reflow”. It also produced 22 false contrast flags.</p></div>
+  <div class="dev"><h4>For the developer</h4><p>Fixed by copying the phone overrides from the correct footer, and now covered by the footer component (Change 6). Live still has this bug until release.</p></div>
+  <div><h4>How to check</h4><p>Open /privacy-policy on a phone (or browser dev tools at 390px), scroll to the footer: no text is cut off, no sideways scroll.</p></div>
+ </div>
+</div></section>
+
+<!-- 8 -->
+<section id="c8"><div class="wrap change">
+ <div><p class="num">Change 8 · visible on phones</p><h2>A shorter cookie banner on phones</h2></div>
+ <div class="pair phones">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>iPhone 13</span></div><button type="button"><img src="img/cookie_lv.jpg" alt="Live phone cookie banner, 247 pixels tall, covering much of the hero."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>iPhone 13</span></div><button type="button"><img src="img/cookie_br.jpg" alt="Branch phone cookie banner, 161 pixels tall, with shorter text."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>On screens 820px wide or less, the banner uses a shorter sentence and a compact layout: measured <b>247px → 161px</b> tall on iPhone 13 (181px on the smaller iPhone SE). “Accept all” and “Reject non-essential” stay the same size and weight. Desktop is unchanged.</p></div>
+  <div><h4>Why it matters</h4><p>WCAG 2.2 rule 2.4.11: a sticky box must not hide the thing the keyboard user has focused. A banner covering a third of the screen hides links underneath it. Keeping Accept and Reject equal matters for cookie-consent law: rejecting must be as easy as accepting.</p></div>
+  <div class="dev"><h4>For the developer</h4><p><code>Consent.tsx</code>: two text spans <code>.tkc-long</code> / <code>.tkc-short</code> and a <code>@media (max-width:820px)</code> block. The banner is <code>role="region" aria-label="Cookies"</code>.</p></div>
+  <div><h4>How to check</h4><p>Open the branch in a private window on a phone: the banner is short and both main buttons are 44px tall.</p></div>
+ </div>
+</div></section>
+
+<!-- 9 -->
+<section id="c9"><div class="wrap change">
+ <div><p class="num">Change 9 · keyboard and screen reader</p><h2>The phone “More” menu behaves like a proper pop-up</h2></div>
+ <div class="pair phones">
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>iPhone 13 · More open</span></div><button type="button"><img src="img/more_br.jpg" alt="Branch phone More sheet open; focus is on the close button inside the sheet."></button></figure>
+ </div>
+ <table class="stack" style="max-width:760px">
+  <thead><tr><th>When the user…</th><th>What now happens</th></tr></thead>
+  <tbody>
+   <tr><td>Opens “More”</td><td>Focus moves into the sheet. The page behind stops scrolling.</td></tr>
+   <tr><td>Presses Tab on the last item</td><td>Focus wraps back to the first item; it cannot escape behind the sheet.</td></tr>
+   <tr><td>Presses Esc</td><td>The sheet closes.</td></tr>
+   <tr><td>Closes it any way</td><td>Focus returns to the “More” button, so they are back where they started.</td></tr>
+  </tbody>
+ </table>
+ <div class="explain">
+  <div><h4>Why it matters</h4><p>Before, a keyboard or screen reader user opened the sheet but stayed “behind” it, tabbing through invisible page links. It is like a pop-up shop window with the door locked from the inside.</p></div>
+  <div class="dev"><h4>For the developer</h4><p><code>MobileNav.tsx</code>, <code>Sheet()</code>: <code>role="dialog" aria-modal="true" aria-label={title}</code>, a focus trap and focus return in one <code>useEffect</code>. “Upload a design” item text is Ink on gold.</p></div>
+  <div><h4>How to check</h4><p>Phone view (or dev tools 390px) with a Bluetooth/laptop keyboard: open More, press Tab many times (you stay inside), press Esc (focus is back on More).</p></div>
+ </div>
+</div></section>
+
+<!-- 10 -->
+<section id="c10"><div class="wrap change">
+ <div><p class="num">Change 10 · keyboard and screen reader</p><h2>Product options: one Tab stop per group, arrow keys inside</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>/shop/pear-bypass-ring</span></div><button type="button"><img src="img/product_lv.jpg" alt="Live product page: every metal option is its own Tab stop."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>/shop/pear-bypass-ring</span></div><button type="button"><img src="img/product_br.jpg" alt="Branch product page: groups A, B and C each take one Tab stop; arrow right moved selection from Gold to Platinum."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><ul>
+   <li>Metal, Gold colour, Karat, Ring size and Side stones each count as <b>one</b> Tab stop. Arrow keys move and select inside the group (in the screenshot, one Arrow Right moved Gold → Platinum).</li>
+   <li>Tab order now follows what you see: photos, then title, price and options, then Buy now, then details.</li>
+   <li>“Added to your bag” is read aloud once by screen readers.</li>
+   <li>“Buy now” has Ink text (Change 1).</li></ul></div>
+  <div><h4>Why it matters</h4><p>On live, a keyboard user presses Tab about <b>45 times</b> to get past the 30+ ring sizes before reaching “Buy now”. And focus jumped from the header to “Return policy” at the bottom before going back up to the price. The new behaviour is the standard one screen reader users expect: “radio button, 2 of 4, checked”.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Site-wide script <code>iHBvjX5zW</code> (roving tabindex for every <code>role=radiogroup</code>), plus <code>aria-pressed</code> removed from radios in <code>DesignStudio.tsx</code> (radios use <code>aria-checked</code> only) and from tabs in <code>MyActivity.tsx</code> (tabs use <code>aria-selected</code>).</li>
+   <li>Focus order: <code>ProductDetail.tsx</code> DOM reordered; CSS grid areas keep the two-column look. No positive <code>tabIndex</code> anywhere.</li>
+   <li>Live region: a visually hidden <code>role="status" aria-live="polite"</code> div. Do not add <code>aria-hidden</code> to the toast (it has a link).</li></ul></div>
+  <div><h4>How to check</h4><p>Product page, press Tab until “Metal” is focused, then use the arrow keys: the selection and price change, and one more Tab leaves the group.</p></div>
+ </div>
+</div></section>
+
+<!-- 11 -->
+<section id="c11"><div class="wrap change">
+ <div><p class="num">Change 11 · screen reader only</p><h2>Product photos in the shop now say which product they are</h2></div>
+ <div class="pair">
+  <figure class="shot b"><div class="lab"><span>Before · live</span><span>/shop</span></div><button type="button"><img src="img/shop_lv.jpg" alt="Live shop: the product photo link is read as link with no name."></button></figure>
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>/shop</span></div><button type="button"><img src="img/shop_br.jpg" alt="Branch shop: the same photo link is read as Pear Bypass Ring, link."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>Each product photo link now carries the product name from the CMS. The “Related pieces” links on product pages too. The screen reader now says “Pear Bypass Ring, link” instead of just “link”.</p></div>
+  <div><h4>Why it matters</h4><p>Imagine a shop window where every item has its price tag turned around. My scan of live found 32 unnamed-link flags across both screen sizes, 12 per size on /shop alone.</p></div>
+  <div class="dev"><h4>For the developer</h4><ul>
+   <li>Framer drops <code>ariaLabel</code> on the link frame, so a child frame was added inside each link: absolute, inset 0, role <code>img</code>, <code>ariaLabel</code> bound to CMS field <code>HLuSPIfqf</code>. Nodes <code>RCQm46ATp</code> (in <code>yQdSxCJ6p</code>, /shop) and <code>CAVoScX4f</code> (in <code>gDKGDSBSb</code>, product page).</li>
+   <li>Script <code>Y2EXLUoCZ</code> takes the photo link out of the Tab order when the same card already has a text link to the same product, so there are fewer Tab stops.</li></ul></div>
+  <div><h4>How to check</h4><p>With VoiceOver (Mac: Cmd + F5) on /shop, move to a product photo: it reads the product name.</p></div>
+ </div>
+</div></section>
+
+<!-- 12 -->
+<section id="c12"><div class="wrap change">
+ <div><p class="num">Change 12 · screen reader and visible</p><h2>Forms say which fields are required and explain errors</h2></div>
+ <div class="pair">
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>/contact</span></div><button type="button"><img src="img/contact_br.jpg" alt="Branch contact form: written note All fields are required unless marked optional, required fields, and Ink text on the Send message button."></button></figure>
+  <figure class="shot a" style="--c:var(--todo)"><div class="lab"><span>After · branch, with one leftover</span><span>/login</span></div><button type="button"><img src="img/login_br.jpg" alt="Branch login: one H1 Welcome back, required fields, and in orange the Sign in button still has white text on gold."></button></figure>
+ </div>
+ <div class="alert"><b>Still to fix (found while taking these screenshots):</b> the gold <b>“SIGN IN”</b> submit button on <code>/login</code> (and the same <code>.tlg-cta</code> submit button on <code>/signup</code>) still has <b>white text on gold, 2.8:1</b>. My axe scan flags exactly this one element on both pages, at desktop and phone sizes, and it is the only issue left on all 36 branch scans. Fix in <code>Login.tsx</code>: the submit button <code>&lt;button type="submit" class="tlg-cta"&gt;</code> is <code>#ffffff</code> on <code>#c09435</code> (2.78:1). Set its text colour to <code>#2B1016</code>, as was already done for <code>.tlg-cta</code> in <code>Legal.tsx</code>. Live also has it white, so this is not a regression, but the Accessibility Statement says gold buttons were checked, so fix it before release.</div>
+ <div class="explain">
+  <div><h4>What changed</h4><ul>
+   <li>Required fields have <code>required</code> and <code>aria-required="true"</code> on Login/Sign up, Contact, Checkout (plus the Terms checkbox) and Settings.</li>
+   <li>One line on top of the form: “All fields are required unless marked optional.”</li>
+   <li>Rules like “5 digits, for example 10001” and the password rule are visible text, not just placeholders, and linked with <code>aria-describedby</code>.</li>
+   <li>Checkout errors moved out of the label and are linked to their field.</li>
+   <li>Login/Sign up: only one main heading, matching the open form. Checkboxes are 24×24px.</li></ul></div>
+  <div><h4>Why it matters</h4><p>A sighted user can guess which fields matter. A screen reader user hears only “Email, edit text”. They submit, fail, and do not know why. A placeholder disappears as soon as you type, so a rule written there is lost exactly when you need it.</p></div>
+  <div class="dev"><h4>For the developer</h4><p><code>Login.tsx</code>, <code>Support.tsx</code>, <code>Checkout.tsx</code>, <code>Settings.tsx</code>. Pattern: <code>required</code> + <code>aria-required</code>; error element with its own id; when invalid add <code>aria-invalid="true"</code> and the error id to <code>aria-describedby</code>; on submit, focus the first invalid field and announce “2 fields need your attention” in a <code>role="alert"</code>.</p></div>
+  <div><h4>How to check</h4><p>Submit an empty Contact or Checkout form: focus jumps to the first empty field and an error count appears. With a screen reader, each required field is read as “required”.</p></div>
+ </div>
+</div></section>
+
+<!-- 13 -->
+<section id="c13"><div class="wrap change">
+ <div><p class="num">Change 13 · keyboard and screen reader</p><h2>Wide tables and sideways strips can be reached and scrolled with the keyboard</h2></div>
+ <div class="pair one">
+  <figure class="shot a"><div class="lab"><span>After · branch</span><span>/privacy-policy</span></div><button type="button"><img src="img/table_br.jpg" alt="Branch privacy policy: Tab reaches the cookie table, which is announced as Table: Type, What it does, Can you turn it off?. Scroll sideways."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What changed</h4><p>Wide tables on legal pages and in the Journal, plus 10 sideways scroll strips (“Design ideas”, “Diamond shapes”, product photos, community post photos), can now take keyboard focus and have a name. Once focused, the arrow keys scroll them.</p></div>
+  <div><h4>Why it matters</h4><p>On a phone, a wide table scrolls sideways. A mouse user can drag it; a keyboard user had no way to see the hidden columns. The name tells a screen reader user what the area is before they enter it.</p></div>
+  <div class="dev"><h4>For the developer</h4><p><code>Legal.tsx</code>: <code>&lt;div tabIndex={0} role="region" aria-label={"Table: "+head.join(", ")+". Scroll sideways."}&gt;</code>, header cells <code>scope="col"</code>. Same pattern in <code>Blog.tsx</code>, <code>ProductDetail.tsx</code> (<code>.tpd-scroller</code>, “Product photos”), <code>Community.tsx</code> (“Photos: &lt;post title&gt;”).</p></div>
+  <div><h4>How to check</h4><p>On /privacy-policy press Tab until the table gets a ring, then press the right arrow on a narrow window.</p></div>
+ </div>
+</div></section>
+
+<!-- 14 -->
+<section id="c14"><div class="wrap change">
+ <div><p class="num">Change 14 · not visible, but it is most of the work</p><h2>Hidden structure: landmarks, headings, titles, tap areas, code clean-up</h2></div>
+ <p class="lead">These changes do not show in a screenshot. A screen reader user “sees” the page through them. My scan confirmed each one on every page I scanned.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Change</th><th>Plain meaning</th><th>Where</th><th>Live → branch (my scan)</th></tr></thead>
+  <tbody>
+   <tr><td>One <code>main</code> area per page</td><td>A signpost that says “the content starts here”. Screen readers jump to it; the skip link uses it.</td><td>Canvas, each page’s content frame. Second <code>&lt;main&gt;</code> removed in Checkout and MyActivity.</td><td>16 of 18 pages had none → all 18 have exactly 1</td></tr>
+   <tr><td>All content inside a landmark</td><td>Every part of the page belongs to header, main or footer, so nothing is “lost” between rooms.</td><td>Same as above</td><td>347 → 0 (“region”)</td></tr>
+   <tr><td>ARIA labels only where allowed</td><td>Framer had put spoken labels on plain boxes that cannot have them, so screen readers ignored or misread them.</td><td>220 icon layers got role <code>img</code>; 5 clickable layers (heart, carets) became real buttons</td><td>270 → 0</td></tr>
+   <tr><td>One H1, no skipped heading levels</td><td>Each page has one title and a tidy outline, like a book’s chapters.</td><td><code>Login.tsx</code>, <code>HowBook.tsx</code>, <code>MadeInOpen.tsx</code>, footer H2, About “Real workshop photo” no longer a heading</td><td>Login/Sign up had 2 H1s → 1. Heading skips 11 → 0</td></tr>
+   <tr><td>Unique page titles</td><td>The browser tab name. 13 pages were all called “Takshila — Fine jewelry designed by you”, so tabs and history were indistinguishable.</td><td>Page settings; product pages set “&lt;product&gt; · Takshila” at run time</td><td>e.g. “Sign In · Takshila”, “Contact Us · Takshila”</td></tr>
+   <tr><td>Larger tap areas</td><td>Small links (15–23px high) get an invisible 28px hit area, so they are easier to hit with a finger or a shaky hand.</td><td>Custom code <code>WmBQqK5So</code>, plus min-height 24px in ProductDetail, Checkout, Login, Settings</td><td>Brief: verified, no hit area overlaps another</td></tr>
+   <tr><td>Duplicate landmarks removed</td><td>Two “header” areas on one page confused navigation.</td><td>Blog, legal pages</td><td>8 → 0</td></tr>
+   <tr><td>Journal text no longer starts at 15% opacity</td><td>The big Journal paragraph faded in from almost invisible. Now it is readable from the start; only the gold highlight animates.</td><td><code>Blog.tsx</code> <code>.jn-big</code></td><td>Included in contrast 153 → 4</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<!-- 15 -->
+<section id="c15"><div class="wrap change">
+ <div><p class="num">Change 15 · new page</p><h2>A public Accessibility Statement at /accessibility</h2></div>
+ <div class="pair one">
+  <figure class="shot a"><div class="lab"><span>New · branch</span><span>/accessibility</span></div><button type="button"><img src="img/a11ypage_br.jpg" alt="The new Accessibility Statement page with an In short summary box and eight sections."></button></figure>
+ </div>
+ <div class="explain">
+  <div><h4>What it is</h4><p>A legal-style page that says what standard Takshila aims for (WCAG 2.2 AA), what has been done, how it is tested, known limits (third-party checkouts like Stripe, Klarna, Affirm, Afterpay), and how to report a barrier. It is linked from every footer.</p></div>
+  <div><h4>Why it matters</h4><p>It shows good faith to customers and, in a legal complaint, it shows the company knows the standard and has a process. But it must stay <b>true</b>. A statement that claims more than the site does is worse than none.</p></div>
+  <div class="dev"><h4>For the developer</h4><p>Built from <code>Legal.tsx</code>, document key <code>accessibility</code>, page <code>mxyBI6f31</code>. Update the “Known limitations” section (<code>DOCS.accessibility.sections</code>, id <code>limits</code>) and the <code>updated</code> date whenever something ships or a new barrier is found.</p></div>
+  <div><h4>Watch out</h4><p>Section 5 currently says “Our latest checks found no other barriers on our own pages”, and section 3 says gold buttons were checked. Both become true only once the Sign in button (Change 12) is fixed.</p></div>
+ </div>
+</div></section>
+
+<!-- TODO -->
+<section id="todo"><div class="wrap">
+ <h2>What you, the developer, need to do</h2>
+ <p class="lead">The build work is done. All 9 “open” items in the brief’s section 8 are already built on the branch (see its table 8.0 and the second pass in 8.10), and my own scan agrees. Your job is to <b>fix one leftover, review, test what machines cannot test, and release</b>. Do these in order.</p>
+ <div class="alert"><b>The documents disagree with each other, so do not rebuild anything.</b> In the 44-page brief, page 28 still says “These items are not built yet”, and section 6 of the 6-page summary lists required-field markers, touch targets and focus order as “Not built yet”. Those lines are left over from an earlier draft. The brief’s own build table (8.0) marks all of them “Built”, and the branch confirms it: required fields, one Tab stop per option group and the new product page focus order are all there.</div>
+ <ol class="steps">
+  <li class="hot"><h3>Fix the Sign in button (15 minutes)</h3><p>In <code>Login.tsx</code>, change the text of the gold submit button <code>.tlg-cta[type=submit]</code> (“Sign in” on /login, “Create account” submit on /signup) from white to Ink <code>#2B1016</code>. Republish the <b>branch</b> only, then re-run the scan: the result should be 0 on every page.</p></li>
+  <li><h3>Review what was changed</h3><p>In Framer, run <code>getBranchChanges</code> on branch <code>twtj7d3sp</code> and confirm nothing outside this work is in it. <b>Careful:</b> the branch also contains the About hub work, which needs its own approval. Review:</p>
+   <ul><li><b>Custom code blocks</b> (Site Settings → Custom Code): <code>iS1hrT7iS</code> focus ring + skip style + touch targets · <code>wPVVYUIsO</code> skip link · <code>SGX48j5Tf</code> video pause · <code>VX4tCk_Wl</code> ticker pause · <code>iHBvjX5zW</code> radio groups · <code>WmBQqK5So</code> target size · <code>Y2EXLUoCZ</code> shop card Tab stops.</li>
+   <li><b>Code files</b>: Login, MadeInOpen, HowBook, Legal, LegalPage, ProductDetail, DesignStudio, Community, MobileNav, Consent, Support, Blog, FAQ, MyActivity, ShopMobile, TakshilaExperience, Profile, Checkout, Settings, AuthGate, ZipCheck (<code>.tsx</code>).</li>
+   <li><b>Canvas</b>: about 640 layers, the footer component <code>tEIoeVglj</code>, the /accessibility page.</li></ul>
+   <p><b>Important:</b> code files are shared between branches in Framer. The branch preview already runs the new code; the live site keeps its old code only until the next production publish. So do not publish main for any other reason before this is approved, or half of this work will go live without the canvas half.</p></li>
+  <li><h3>Run the tests that nobody has done yet</h3><p>All testing so far is automated (axe-core) plus scripted Tab walks. <b>No one has tested with a real screen reader.</b> Use the brief’s section 9 checklist. The essentials:</p>
+   <ul><li>VoiceOver on Mac Safari (Cmd + F5) and iPhone; NVDA on Windows (free); TalkBack on an Android phone.</li>
+   <li>Heading list shows one H1; landmark list shows banner, main, contentinfo once each.</li>
+   <li>Product page: options read “radio button, 2 of 4, checked”; adding to bag announces “Added to your bag” once.</li>
+   <li>Forms: required fields read “required”; empty submit announces the error count.</li>
+   <li>Zoom to 200% and 400% in Chrome: nothing overlaps, content goes to one column.</li>
+   <li>“Reduce motion” on: hero video and ticker start paused.</li>
+   <li>Confirm the Home ticker contrast: the brief treats 19 old flags there as false positives; my scan of the branch shows 0 now.</li></ul></li>
+  <li><h3>Get written decisions from the product owner</h3><ul>
+   <li>Hero copy: it still says “A Very Takshila Christmas” over the new hero video.</li>
+   <li>Wording of the new page titles (brief 8.7) and of the Accessibility Statement.</li>
+   <li>Cookie banner: can “Reject non-essential” move into Settings? (open question in the summary).</li>
+   <li><b>Written approval to merge and publish.</b> Nothing in the brief is that approval.</li></ul></li>
+  <li><h3>Release</h3><ol>
+   <li>Save a Framer version of <b>main</b> first, so you can go back.</li>
+   <li>Before any publish, confirm the active branch: <code>api.tree.getActiveBranch().id === "twtj7d3sp"</code>.</li>
+   <li>Merge branch <code>twtj7d3sp</code> into main, publish main to <code>takshila.framer.website</code>.</li>
+   <li>Within 1 hour: re-run the automated scan and a short Tab check on live.</li>
+   <li>If something breaks: republish the previous version from Framer’s publish history. Each custom code block can also be switched off on its own in Site Settings → Custom Code. Code file changes roll back only with a version restore.</li></ol></li>
+  <li><h3>After release, keep it true</h3><ul>
+   <li>Update the Figma page “Framer build · As shipped · Dec 11” with the /accessibility page and footer fixes.</li>
+   <li>Ask for <code>scan.js</code> and <code>tabwalk.js</code>, add them to the repository and run them before every release.</li>
+   <li>Update “Known limitations” on /accessibility whenever something changes.</li></ul></li>
+ </ol>
+ <h3 style="margin-top:34px">House rules for every future change</h3>
+ <div class="cols">
+  <div class="card"><b>Colour</b><p>Never white on gold. Small gold text is #8C6322. Grey text no lighter than Ink Soft #7A5D63 on light backgrounds.</p></div>
+  <div class="card"><b>Focus</b><p>Never <code>outline:none</code> without the two-colour ring. No positive <code>tabIndex</code>. Check the Tab order matches the visual order.</p></div>
+  <div class="card"><b>Names</b><p>Every icon button, photo link and scroll area needs a spoken name. Decorative images get empty alt.</p></div>
+  <div class="card"><b>Pages</b><p>New page: content frame tag <code>main</code>, id <code>main</code>; one H1; its own title; use the footer component.</p></div>
+  <div class="card"><b>Motion</b><p>Anything moving over 5 seconds needs a pause. Respect “Reduce motion”. Appear effects 0.4s or less.</p></div>
+  <div class="card"><b>Forms</b><p>Required = <code>required</code> + <code>aria-required</code>. Rules as visible text. Errors linked to the field.</p></div>
+ </div>
+</div></section>
+
+<!-- NUMBERS -->
+<section id="numbers"><div class="wrap">
+ <h2>Scan results: 871 issues on live, 4 on the branch</h2>
+ <p class="lead">I scanned the same 18 pages on both sites, at laptop (1366px) and phone (390px) widths, with axe-core 4 (WCAG 2.0 to 2.2 A/AA rules plus best practice). The 4 remaining issues are all the same Sign in button on /login and /signup.</p>
+ <div id="bars"></div>
+ <div class="scroll" style="margin-top:20px"><table class="stack">
+  <thead><tr><th>Problem type (axe rule)</th><th>Plain meaning</th><th>Live</th><th>Branch</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table></div>
+ <p style="margin-top:14px;font-size:15px;color:var(--soft)">Pages: /, /shop, /shop/pear-bypass-ring, /login, /signup, /contact, /checkout, /settings, /community, /blog, /how-takshila-works, /privacy-policy, /accessibility (not on live yet), /design-studio, /about, /faq, /your-privacy-choices, /my-activity. The brief’s own figures (573 → 50 → 0) come from a different page set, so they differ from mine. Automated tools find only part of the issues, which is why step 3 above is needed.</p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">Sources: “Takshila accessibility: developer handoff brief” (11 Dec 2026, 44 pages), “All changes made” summary (6 pages), and my own screenshots and axe scan of the live site and branch preview on 17 Dec 2026.</div></footer>
+
+<dialog id="zoom" aria-label="Enlarged screenshot"><img alt=""><div style="text-align:center"><button type="button" id="zclose">Close</button></div></dialog>
+
+<script>
+{
+const rules=[
+ ['region','Content outside header, main or footer',347,0],
+ ['aria-prohibited-attr / aria-allowed-attr','Spoken label on an element that cannot have one',270,0],
+ ['color-contrast','Text too faint for its background',153,4],
+ ['link-name','Link with no name',32,0],
+ ['landmark-one-main','Page has no main area',30,0],
+ ['aria-allowed-role','Wrong role (Creators list)',12,0],
+ ['heading-order','Heading level skipped',11,0],
+ ['scrollable-region-focusable','Scroll area keyboard cannot reach',8,0],
+ ['landmark-no-duplicate-banner / landmark-unique','Duplicate header area',8,0]];
+document.getElementById('rows').innerHTML=rules.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join('')+'<tr><td><b>Total</b></td><td></td><td><b>871</b></td><td><b>4</b></td></tr>';
+const mx=871;
+document.getElementById('bars').innerHTML=[['Live site',871,'var(--bad)'],['Branch',4,'var(--good)']].map(([l,v,c])=>`<div class="bar"><span>${l}</span><div style="width:${Math.max(.6,v/mx*100)}%;background:${c}"></div><b>${v}</b></div>`).join('');
+const d=document.getElementById('zoom'),di=d.querySelector('img');
+document.querySelectorAll('.shot button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');di.src=i.src;di.alt=i.alt;d.showModal()}));
+document.getElementById('zclose').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+}
+</script>
+</body>
+</html>
