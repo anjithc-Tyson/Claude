@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections, Studio and Wishlists: profile wireframe</title>
+<meta name="claude:search" content="A lo-fi greyscale wireframe and plan for three profile tabs of a fine-jewellery marketplace: Collections (curated, story-led sets made by designers and makers, which point to items in their shop), a private Studio that replaces the old Store tab, and Wishlists with private, shared and public lists, invitations, share links and gift reservations. Switch between mobile app and website, owner and visitor, buyer, designer and maker.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f1ef,#121212);--dot:light-dark(#d6d6d2,#2a2a2a);--ph:light-dark(#fff,#1c1c1c);--ink:light-dark(#161616,#eeeeee);--mid:light-dark(#77776f,#9a9a9a);--fill:light-dark(#ececea,#2a2a2a);--line:light-dark(#dcdcd8,#343434);--hat:light-dark(#00000009,#ffffff0b)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/18px 18px;color:var(--ink);font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+.wrap{max-width:1240px;margin:0 auto;padding:32px max(3vw,16px) 64px}
+h1{margin:0;font-size:clamp(30px,4.2vw,44px);line-height:1.05;letter-spacing:-.025em}
+.lede{margin:10px 0 0;color:var(--mid);max-width:62ch;font-size:16px}
+.rule{margin:18px 0 0;font-size:17px;font-weight:600;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.sw{display:inline-flex;background:var(--ph);border:1.5px solid var(--ink);border-radius:999px;padding:3px}
+.sw button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:14px}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--ph)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mid)}
+.key span{display:inline-flex;gap:8px;align-items:center}
+.key i{width:22px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;margin-top:18px}
+[data-screen=mobile] .stage{grid-template-columns:390px minmax(0,1fr);justify-content:center}
+@media(max-width:1000px){.stage,[data-screen=mobile] .stage{grid-template-columns:minmax(0,1fr)}}
+.notes{position:sticky;top:16px}
+.notes h3{margin:0 0 4px;font-size:18px}
+.notes>p{margin:0 0 14px;color:var(--mid);font-size:14px}
+.nt{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.nt li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:var(--mid)}
+.nt li b{color:var(--ink);font-weight:600}
+.nt i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink)}
+/* shells */
+.phone{max-width:390px;margin:0 auto;background:var(--ph);border:1.5px solid var(--ink);border-radius:36px;padding:10px;box-shadow:0 18px 40px -24px #0006}
+.phone .scr{border:1px solid var(--line);border-radius:28px;height:720px}
+.notch{height:26px;display:flex;justify-content:center;align-items:center}
+.notch i{width:84px;height:18px;border-radius:12px;background:var(--ink)}
+.brw{background:var(--ph);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 2px 4px #0000000f,0 24px 48px -24px #0004}
+.bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar>i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mid);flex:none}
+.url{margin:0 auto;width:min(360px,60%);height:24px;border-radius:999px;border:1px solid var(--line);background:var(--ph);font-size:12px;color:var(--mid);display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.nav{min-height:58px;display:flex;align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid var(--line)}
+.logo{width:96px;height:16px;border-radius:3px;background:var(--ink);flex:none}
+.nav .ln{width:60px;margin:0;flex:none}
+.brw .scr{height:780px}
+.scr{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--ph)}
+.app{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;container-type:inline-size}
+/* primitives */
+.im{position:relative;background:var(--fill);overflow:hidden}
+.im::before,.im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .6px),var(--line) 50%,transparent calc(50% + .6px))}
+.im::after{transform:scaleX(-1)}
+.ln{height:7px;border-radius:4px;background:var(--fill);margin:6px 0}
+.b{min-height:38px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:var(--ph);font-weight:600;font-size:13px;display:inline-grid;place-items:center;cursor:pointer;white-space:nowrap}
+.b.k{background:var(--ink);color:var(--ph)}
+.b.sm{min-height:30px;font-size:12px;padding:0 10px}
+.b:disabled{opacity:.35;cursor:not-allowed}
+.pv{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--hat) 6px 7px);border:1.5px dashed var(--ink)!important}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:0 8px;line-height:18px;white-space:nowrap;background:var(--ph)}
+.tag.d{border-style:dashed}
+.tag.g{border-color:var(--line);color:var(--mid);font-weight:600}
+.muted{color:var(--mid)}
+/* profile */
+.cov{height:96px}
+.pro{padding:0 16px}
+.av{width:72px;height:72px;border-radius:50%;border:3px solid var(--ph);outline:1.5px solid var(--ink);margin-top:-36px}
+.nm{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:18px;flex-wrap:wrap}
+.hn{font-size:13px;color:var(--mid)}
+.st{display:flex;justify-content:space-between;margin:10px 0;padding:10px 0;border-block:1px solid var(--line);font-size:12px;color:var(--mid);text-align:center}
+.st b{display:block;color:var(--ink);font-size:16px}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tb{display:flex;gap:4px;margin-top:14px;padding:0 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--ph);z-index:2}
+.tb button{flex:none;min-height:42px;padding:0 9px;border:0;background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--mid);border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:5px}
+.tb button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tb button.own::after{content:"";width:6px;height:6px;border-radius:50%;border:1.5px solid var(--ink)}
+.tb button.new::before{content:"new";font-size:9px;font-weight:700;border:1px solid var(--ink);border-radius:4px;padding:0 3px;line-height:13px;color:var(--ink)}
+.pn{padding:12px 12px 40px}
+.hd{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:2px 0 12px;flex-wrap:wrap}
+.hd h4{margin:0;font-size:15px}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.gr .im{aspect-ratio:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
+.mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;aspect-ratio:4/3;border-radius:10px;overflow:hidden}
+.mos .im:first-child{grid-row:span 2}
+.card .t{font-weight:600;font-size:14px;margin-top:7px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card .m{font-size:12px;color:var(--mid)}
+.card .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.addc{aspect-ratio:4/3;border-radius:10px;border:1.5px dashed var(--mid);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--mid)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.it .im{aspect-ratio:1;border-radius:10px}
+.it .t{font-size:13px;font-weight:600;margin-top:6px}
+.it .m{font-size:12px;color:var(--mid)}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row .im{width:56px;height:56px;border-radius:8px}
+.row b{display:block;font-size:14px}
+.row small{color:var(--mid);display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:12px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--ph)}
+.back{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ph);z-index:2}
+.back button{border:0;background:none;font-weight:600;cursor:pointer;min-height:36px;padding:0 4px}
+.dh{padding:0 14px}
+.dcov{height:170px}
+.dh h2{margin:14px 0 4px;font-size:22px;letter-spacing:-.01em}
+.cred{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:13px}
+.cred .mini{width:26px;height:26px;border-radius:50%;outline:1.5px solid var(--ink)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0}
+.box.pv{border-radius:12px}
+/* sheet */
+.sh{position:absolute;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:#0006}
+.sp{width:100%;max-height:88%;overflow:auto;background:var(--ph);border-radius:20px 20px 0 0;border-top:1.5px solid var(--ink);padding:10px 18px 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sp h4{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp h4 button{border:0;background:none;font-size:13px;color:var(--mid);cursor:pointer;min-height:36px}
+.sp>p{margin:0 0 12px;font-size:13px;color:var(--mid)}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{margin:2px 0 0;width:18px;height:18px;accent-color:var(--ink)}
+.opt b{display:block;font-size:14px}
+.opt small{color:var(--mid);font-size:12px}
+.fld{display:grid;gap:5px;margin:10px 0;font-size:13px;font-weight:600}
+.fld input,.fld textarea,.fld select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:transparent;font-weight:400;font-size:16px}
+.fld textarea{height:70px;resize:none}
+.ppl{display:grid;gap:6px;margin:8px 0}
+.ppl div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.ppl .mini{width:28px;height:28px;border-radius:50%;outline:1.5px solid var(--ink)}
+.ppl select{border:1.5px solid var(--line);border-radius:8px;background:var(--ph);font-size:12px;min-height:30px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}
+.pick button{padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;position:relative}
+.pick button .im{aspect-ratio:1;border-radius:6px}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+.pick button[aria-pressed=true]::after{content:"✓";position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--ph);font-size:11px;display:grid;place-items:center}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:12px 0}
+.chk input{width:18px;height:18px;accent-color:var(--ink);margin:1px 0 0}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--ph);border-radius:10px;padding:8px 14px;font-size:13px;z-index:12;white-space:nowrap}
+/* website layout, from the frame's own width */
+@container (min-width:760px){
+ .cov{height:170px}
+ .lay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:0 28px}
+ .pro{padding:0}
+ .av{width:110px;height:110px;margin-top:-55px;border-width:4px}
+ .nm{font-size:21px}
+ .tb{padding:0;margin-top:18px;position:static}
+ .pn{padding:16px 0 48px}
+ .gr{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gr .im{border-radius:10px}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .items{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .back{position:static;padding:14px 0 10px;border:0}
+ .dh{padding:0}
+ .dcov{height:220px;border-radius:12px}
+ .dh h2{font-size:28px}
+ .sh{align-items:center}
+ .sp{width:min(480px,92%);border-radius:16px;border:1.5px solid var(--ink)}
+ .grab{display:none}
+}
+/* plan */
+.plan{margin-top:56px}
+.plan h2{font-size:26px;letter-spacing:-.015em;margin:0 0 6px}
+.plan>p{color:var(--mid);margin:0 0 18px;max-width:70ch}
+.tbl{width:100%;border-collapse:collapse;background:var(--ph);border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mid)}
+.tbl tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto;border-radius:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.pc{background:var(--ph);border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px}
+.pc h3{margin:0 0 8px;font-size:16px}
+.pc ul,.pc ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.pc li span{color:var(--mid)}
+.src{font-size:13px;color:var(--mid);margin-top:22px}
+.src a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root" data-screen="mobile">
+
+<header>
+<h1>Collections, Studio, Wishlists</h1>
+<p class="lede">A lo-fi proposal for three profile tabs that overlap today. Click through: open a collection, open a wishlist, change who can see it, make a new one.</p>
+<p class="rule">Shop is what you can buy. Collections tell its story. Studio is your private back room. Wishlists are what you want.</p>
+<div class="ctl">
+<div class="sw" role="group" aria-label="Screen" id="s-screen"><button type="button" data-v="mobile" aria-pressed="true">Mobile app</button><button type="button" data-v="web" aria-pressed="false">Website</button></div>
+<div class="sw" role="group" aria-label="View as" id="s-view"><button type="button" data-v="owner" aria-pressed="true">Owner</button><button type="button" data-v="visitor" aria-pressed="false">Visitor</button></div>
+<div class="sw" role="group" aria-label="Role" id="s-role"><button type="button" data-v="buyer" aria-pressed="false">Buyer</button><button type="button" data-v="designer" aria-pressed="true">Designer</button><button type="button" data-v="maker" aria-pressed="false">Maker</button></div>
+</div>
+<div class="key"><span><i></i>Public</span><span><i class="pv" style="border-width:1.5px"></i>Only the owner</span><span><span class="tag" style="font-size:9px">new</span>Tab added or renamed in this proposal</span></div>
+</header>
+
+<section class="stage">
+<div id="shell"></div>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+</section>
+
+<section class="plan" aria-labelledby="plan-h">
+<h2 id="plan-h">The plan</h2>
+<p>Today Collections and Store both hold “my pieces”, so neither has a clear job. Give each tab one job, and keep every piece in one place only.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th>Tab</th><th>Its one job</th><th>Who has it</th><th>Who sees it</th></tr></thead>
+<tbody>
+<tr><td><b>Designs</b> / <b>Shop</b></td><td>Everything you can buy or commission. Each piece lives here, once.</td><td>Designer (Designs), Maker (Shop)</td><td>Everyone</td></tr>
+<tr><td><b>Collections</b></td><td>A named, story-led set: a cover, a story, credits and pieces picked from Designs or Shop. It points to pieces and never copies them. A designer and a maker can make one together.</td><td>Designer, Maker</td><td>Everyone once published; drafts only the owner</td></tr>
+<tr><td><b>Studio</b> <span class="muted">(was Store)</span></td><td>The private back room: drafts, orders to make, stock, requests, earnings.</td><td>Designer, Maker</td><td>Only you</td></tr>
+<tr><td><b>My pieces</b> <span class="muted">(was Store)</span></td><td>What you own, with certificates, and what is being made for you.</td><td>Buyer</td><td>Only you</td></tr>
+<tr><td><b>Wishlists</b></td><td>Lists of pieces you want. Each list is Private, Shared with people you choose, or Public on your profile. A list can be a gift list.</td><td>Everyone</td><td>Depends on each list</td></tr>
+</tbody></table></div>
+
+<div class="cols">
+<div class="pc"><h3>Collections</h3><ul>
+<li>One collection points to pieces in Designs or Shop. A piece can be in several collections; its price and stock live in one place.</li>
+<li>Draft until published. Visitors never see drafts.</li>
+<li>Co-created: designer and maker both appear in the credits, and it shows on both profiles.</li>
+<li>Visitors can follow a collection and get told when a piece is added.</li>
+<li>Later: “smart” collections that fill themselves, like “Made this month”.</li>
+</ul></div>
+<div class="pc"><h3>Wishlists</h3><ul>
+<li>Tap the heart to save to <b>Saved</b> (private). A toast offers “Move to a list”.</li>
+<li>Each list has its own setting: <b>Only you</b>, <b>People you choose</b> (invite by name or send a link) or <b>Everyone</b> (shown on your profile).</li>
+<li>Invited people can view, or view and add.</li>
+<li>Notes on each piece: ring size, metal, “for our anniversary”.</li>
+<li>Gift list: others can reserve a piece. It stays reserved so no one buys it twice, and who reserved it stays a surprise.</li>
+<li>Visitors see only public lists, and lists shared with them.</li>
+</ul></div>
+<div class="pc"><h3>Decisions for you</h3><ol>
+<li>Rename Store to <b>Studio</b> (designer, maker) and <b>My pieces</b> (buyer)? <span>Recommended.</span></li>
+<li>Collections only for designers and makers? Buyers would curate with public wishlists. <span>Recommended.</span></li>
+<li>Co-created collections in the first version? <span>Recommended: it is what makes Takshila different.</span></li>
+<li>Gift lists in the first version, or later? <span>Recommended later; plan for it now.</span></li>
+<li>New lists start Private. <span>Recommended.</span></li>
+</ol></div>
+</div>
+
+<p class="src">Research behind this:
+<a href="https://help.pinterest.com/en/article/secret-boards">Pinterest secret boards</a> and <a href="https://help.pinterest.com/en/article/group-boards">group boards</a> (private boards, invite collaborators with permission levels) ·
+<a href="https://digprjsurvey.amazon.com/csad/help/node/GN4QEEU54LKE5976">Amazon list privacy</a> (private, shared, public; private by default) ·
+<a href="https://help.etsy.com/hc/articles/115015439627">Etsy favourites and collections</a> (public or private per collection) ·
+<a href="https://techcrunch.com/2023/03/29/instagram-now-lets-you-bookmark-posts-with-friends-and-store-them-in-a-dedicated-space/">Instagram collaborative collections</a> ·
+<a href="https://help.behance.net/hc/en-us/articles/204484004">Behance moodboards</a> (public by default, co-owners) ·
+<a href="https://www.zola.com/faq/can-i-keep-my-gift-a-surprise">Zola surprise gifts</a> (still marked bought, giver hidden) ·
+<a href="https://help.shopify.com/en/manual/products/collections">Shopify collections</a> (collections group products, manual or automated).
+All names and numbers in the wireframe are samples.</p>
+</section>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const im=(c='')=>`<div class="im ${c}"></div>`;
+const ln=w=>`<div class="ln" style="width:${w}%"></div>`;
+const mos=()=>`<div class="mos">${im()}${im()}${im()}</div>`;
+
+const ROLES={
+buyer:{t:'Buyer',h:'buyer',stats:[['Posts',12],['Lists',4],['Followers',86]],
+ tabs:[['posts','Posts'],['wishlists','Wishlists'],['mine','My pieces',1,1]]},
+designer:{t:'Designer',h:'designer',stats:[['Posts',48],['Designs',24],['Followers','1.2k']],
+ tabs:[['posts','Posts'],['shop','Designs'],['collections','Collections'],['wishlists','Wishlists'],['studio','Studio',1,1]]},
+maker:{t:'Maker',h:'maker',stats:[['Posts',30],['Made',140],['Rating','4.8']],
+ tabs:[['posts','Posts'],['shop','Shop'],['collections','Collections'],['wishlists','Wishlists'],['studio','Studio',1,1]]}
+};
+const ITEMS={designer:['Oval three-stone','Vine halo','Crescent band','Laurel ring','Temple drop','Lotus studs','Ruby satin','Knot band'],
+ maker:['Tennis bracelet','Peridot ring','Bridal stack','Initial pendant','Satin band','Pear solitaire','Cuff','Hoops']};
+const S={screen:'mobile',view:'owner',role:'designer',tab:'collections',detail:null,sheet:null,sub:0,toast:''};
+const D={
+cols:{
+ designer:[{id:'c1',t:'Monsoon line',n:6,pub:1,with:'maker',story:'Rain on temple stone.'},{id:'c2',t:'Bridal 2027',n:9,pub:1},{id:'c3',t:'Temple revival',n:4,pub:0}],
+ maker:[{id:'c4',t:'Monsoon line',n:6,pub:1,with:'designer',story:'Rain on temple stone.'},{id:'c5',t:'Bench classics',n:8,pub:1},{id:'c6',t:'Festive pieces',n:3,pub:0}]},
+lists:{
+ buyer:[{id:'l1',t:'Saved',n:14,vis:'me',def:1},{id:'l2',t:'Anniversary ideas',n:6,vis:'some',ppl:2},{id:'l3',t:'Wedding gift list',n:12,vis:'all',gift:1},{id:'l4',t:'Someday',n:5,vis:'me'}],
+ designer:[{id:'l5',t:'Saved',n:22,vis:'me',def:1},{id:'l6',t:'Stones I want to set',n:9,vis:'all'}],
+ maker:[{id:'l7',t:'Saved',n:11,vis:'me',def:1},{id:'l8',t:'Tools wishlist',n:4,vis:'some',ppl:1}]}
+};
+const reserved=new Set(['l3-1']);
+const VIS={me:['Only you','tag d'],some:['Shared','tag'],all:['Everyone','tag']};
+const visTag=l=>`<span class="${VIS[l.vis][1]}">${l.vis==='some'?`Shared · ${l.ppl||1} ${l.ppl>1?'people':'person'}`:VIS[l.vis][0]}</span>`;
+const owner=()=>S.view==='owner';
+const tabs=()=>ROLES[S.role].tabs.filter(t=>owner()||!t[2]).filter(t=>t[0]!=='wishlists'||owner()||D.lists[S.role].some(l=>l.vis==='all'));
+
+/* ---------- panels ---------- */
+function pPosts(){return `<div class="gr">${Array.from({length:12},()=>im()).join('')}</div>`}
+function pShop(){
+ const r=S.role,label=r==='designer'?'Designs':'Shop';
+ return `<div class="hd"><h4>${label} · ${ITEMS[r].length}</h4>${owner()?`<button class="b sm" type="button">+ ${r==='designer'?'Publish a design':'Add a listing'}</button>`:''}</div>
+ <div class="items">${ITEMS[r].map((n,i)=>`<div class="it">${im()}<div class="t">${n}</div><div class="m">${r==='designer'?'Commission · ₹ from maker':'₹ price · in stock'}${i<2?' · in “Monsoon line”':''}</div></div>`).join('')}</div>
+ <div class="box">Every piece lives here once. Collections only point to it, so price and stock never get out of step.</div>`}
+function pCols(){
+ const list=D.cols[S.role].filter(c=>owner()||c.pub);
+ return `<div class="hd"><h4>Collections · ${list.length}</h4></div>
+ <div class="cards">${owner()?`<button class="card" type="button" data-sheet="newcol"><div class="addc">+ New collection</div><div class="t">Start a collection</div><div class="m">Pick pieces, tell the story</div></button>`:''}
+ ${list.map(c=>`<button class="card" type="button" data-open="${c.id}">${mos()}<div class="t">${esc(c.t)}</div><div class="m">${c.n} pieces</div><div class="tags">${c.pub?'':'<span class="tag d">Draft</span>'}${c.with?`<span class="tag">With @${c.with}</span>`:''}</div></button>`).join('')}</div>`}
+function pLists(){
+ const list=D.lists[S.role].filter(l=>owner()||l.vis==='all');
+ return `<div class="hd"><h4>Wishlists · ${list.length}</h4>${owner()?'':'<span class="muted" style="font-size:12px">Public lists only</span>'}</div>
+ <div class="cards">${owner()?`<button class="card" type="button" data-sheet="newlist"><div class="addc">+ New list</div><div class="t">New wishlist</div><div class="m">Private until you share it</div></button>`:''}
+ ${list.map(l=>`<button class="card" type="button" data-open="${l.id}">${mos()}<div class="t">${esc(l.t)}</div><div class="m">${l.n} pieces${l.def?' · hearts land here':''}</div><div class="tags">${owner()?visTag(l):''}${l.gift?'<span class="tag">Gift list</span>':''}</div></button>`).join('')}</div>`}
+function pPrivate(){
+ const r=S.role,subs=r==='buyer'?['Owned','Being made','Certificates']:r==='designer'?['Drafts','Requests','Earnings']:['Orders to make','Stock','Earnings'];
+ const rows={Owned:['Pear solitaire|Certificate inside','Knot band|Certificate inside'],'Being made':['Lariat necklace|Step 4 of 6 · hand-crafted'],Certificates:['Pear solitaire|Certificate · download','Knot band|Certificate · download'],
+  Drafts:['Vine halo|Not published','Crescent|Not published'],Requests:['Custom bridal set|From @buyer · reply in 2 days'],Earnings:['This month|₹ sample · 7 sales','Last month|₹ sample · 5 sales'],
+  'Orders to make':['Tennis bracelet|Due in 3 days','Peridot ring|Due in 6 days'],Stock:['18k satin band|4 in stock','Hoops|1 in stock']};
+ const cur=subs[S.sub]||subs[0];
+ return `<div class="box pv" style="margin-top:0"><b>Only you.</b> ${r==='buyer'?'What you own and what is being made for you. Was “Store”.':'Your back room: nothing here is public. Was “Store”.'}</div>
+ <div class="chips">${subs.map((s,i)=>`<button type="button" data-sub="${i}" aria-pressed="${s===cur}">${s}</button>`).join('')}</div>
+ <div class="rows">${rows[cur].map(x=>{const[a,b]=x.split('|');return `<div class="row">${im()}<div><b>${a}</b><small>${b}</small></div><small class="muted">Open</small></div>`}).join('')}</div>`}
+
+/* ---------- detail views ---------- */
+function dCol(c){
+ const me=S.role,other=c.with;
+ const credit=other?(me==='designer'?`Designed by <b>@designer</b> · Made by <b>@${other}</b>`:`Designed by <b>@${other}</b> · Made by <b>@maker</b>`):`By <b>@${me}</b>`;
+ const n=Math.min(c.n,8),src=ITEMS[me];
+ return `<div class="back"><button type="button" data-back>‹ Collections</button></div>
+ <div class="dh">${im('dcov')}
+ <h2>${esc(c.t)}</h2>${c.pub?'':'<span class="tag d">Draft · only you see this</span>'}
+ <p class="muted" style="margin:6px 0">${esc(c.story||'A short story about why these pieces belong together.')}</p>${ln(90)}${ln(70)}
+ <div class="cred"><span class="mini im"></span>${other?'<span class="mini im"></span>':''}<span>${credit}</span></div>
+ <div class="act">${owner()?`<button class="b" type="button">Edit</button><button class="b" type="button">Add pieces</button>${c.pub?'':'<button class="b k" type="button" data-publish="'+c.id+'">Publish</button>'}<button class="b" type="button" data-toast="Collection link copied">Share</button>`
+  :`<button class="b k" type="button" data-toast="Following · you’ll hear about new pieces">Follow collection</button><button class="b" type="button" data-toast="Collection link copied">Share</button>`}</div>
+ </div>
+ <div class="pn"><div class="items">${Array.from({length:n},(_,i)=>`<div class="it">${im()}<div class="t">${src[i%src.length]}</div><div class="m">${me==='designer'?'Commission':'₹ price'} · from ${me==='designer'?'Designs':'Shop'}</div></div>`).join('')}</div>
+ ${owner()?'<div class="box">Pieces are linked from your '+(me==='designer'?'Designs':'Shop')+'. Removing one here does not delete it.</div>':''}</div>`}
+function dList(l){
+ const items=['Velvet oval','Ruby satin','Bridal set','Laurel ring','Lotus studs','Knot band'].slice(0,Math.min(l.n,6));
+ const notes=['Size 12 · rose gold','For our anniversary','18k, not 14k','','Matching pair',''];
+ return `<div class="back"><button type="button" data-back>‹ Wishlists</button></div>
+ <div class="dh"><h2>${esc(l.t)}</h2>
+ <div class="cred">${owner()?visTag(l):''}${l.gift?'<span class="tag">Gift list</span>':''}<span class="muted">${l.n} pieces</span></div>
+ <div class="act">${owner()?`<button class="b k" type="button" data-sheet="share">Who can see this</button><button class="b" type="button" data-toast="List link copied">Copy link</button>`
+  :`<button class="b" type="button" data-toast="List link copied">Share</button>`}</div>
+ ${l.gift&&owner()?'<div class="box pv">Gift surprises are hidden from you. Reserved pieces stay off other people’s carts.</div>':''}
+ ${l.gift&&!owner()?'<div class="box">Reserve a piece so no one else buys it. Who reserved it stays a surprise.</div>':''}
+ </div>
+ <div class="pn"><div class="rows">${items.map((n,i)=>{const k=l.id+'-'+i,res=reserved.has(k);
+  let right='<small class="muted">₹ price</small>';
+  if(l.gift&&!owner())right=res?'<span class="tag g">Reserved</span>':`<button class="b sm" type="button" data-reserve="${k}">Gift this</button>`;
+  return `<div class="row">${im()}<div><b>${n}</b><small>${notes[i]?(owner()?'Note: ':'')+notes[i]:'&nbsp;'}</small></div>${right}</div>`}).join('')}</div></div>`}
+
+/* ---------- sheets ---------- */
+function sheet(){
+ if(!S.sheet)return '';
+ let body='';
+ if(S.sheet==='share'){const l=find(S.detail);
+  body=`<h4>Who can see “${esc(l.t)}” <button type="button" data-close>Close</button></h4><p>Each list has its own setting.</p>
+  ${[['me','Only you','Private. Nobody else can open it.'],['some','People you choose','Invite by name, or send a link only they can open.'],['all','Everyone','Shown on your profile under Wishlists.']].map(([v,a,b])=>`<label class="opt"><input type="radio" name="vis" value="${v}" ${l.vis===v?'checked':''}><span><b>${a}</b><small>${b}</small></span></label>`).join('')}
+  <div id="invite" ${l.vis==='some'?'':'hidden'}>
+   <label class="fld">Invite people<input placeholder="Name or @handle" id="inv"></label>
+   <div class="ppl"><div><span class="mini im"></span><span>@partner</span><select aria-label="Permission for @partner"><option>Can view</option><option selected>Can add</option></select></div>${(l.ppl||1)>1?'<div><span class="mini im"></span><span>@sister</span><select aria-label="Permission for @sister"><option selected>Can view</option><option>Can add</option></select></div>':''}</div>
+  </div>
+  <label class="chk"><input type="checkbox" id="gift" ${l.gift?'checked':''}><span><b>Gift list</b><br><span class="muted">Others can reserve pieces. Who reserved what stays a surprise.</span></span></label>
+  <div class="foot"><button class="b" type="button" data-close>Cancel</button><button class="b k" type="button" data-savevis>Save</button></div>`}
+ if(S.sheet==='newlist'){
+  body=`<h4>New wishlist <button type="button" data-close>Cancel</button></h4>
+  <label class="fld">Name<input id="ln" placeholder="e.g. Anniversary ideas" maxlength="40"></label>
+  ${[['me','Only you',1],['some','People you choose'],['all','Everyone']].map(([v,a,c])=>`<label class="opt"><input type="radio" name="nvis" value="${v}" ${c?'checked':''}><span><b>${a}</b></span></label>`).join('')}
+  <div class="foot"><button class="b k" type="button" data-mklist disabled id="mk">Create list</button></div>`}
+ if(S.sheet==='newcol'){const src=ITEMS[S.role];
+  body=`<h4>New collection <button type="button" data-close>Cancel</button></h4>
+  <label class="fld">Name<input id="cn" placeholder="e.g. Monsoon line" maxlength="40"></label>
+  <label class="fld">Story<textarea placeholder="Why do these pieces belong together?"></textarea></label>
+  <div class="fld" style="margin-bottom:0">Pieces from your ${S.role==='designer'?'Designs':'Shop'} <span class="muted" id="pc" style="font-weight:400">0 picked</span></div>
+  <div class="pick">${src.map((n,i)=>`<button type="button" aria-pressed="false" data-pick="${i}" aria-label="${n}">${im()}</button>`).join('')}</div>
+  <label class="fld">Make it with someone <span class="muted" style="font-weight:400">optional</span><input placeholder="${S.role==='designer'?'A maker':'A designer'}’s @handle"></label>
+  <div class="foot"><button class="b" type="button" data-mkcol="0" disabled>Save draft</button><button class="b k" type="button" data-mkcol="1" disabled>Publish</button></div>`}
+ return `<div class="sh" data-scrim><div class="sp" role="dialog" aria-modal="true" aria-label="${S.sheet}"><div class="grab"></div>${body}</div></div>`}
+
+/* ---------- notes ---------- */
+const NOTES={
+posts:['Posts','Unchanged. Shown so you can see where the new tabs sit.',[]],
+shop:['Designs / Shop','The single home of every piece.',[['One home','A piece lives here once, with its price and stock.'],['Linked','Small text shows which collections a piece is in.']]],
+collections:['Collections','Story-led sets for designers and makers.',[['Points, never copies','A collection links pieces from Designs or Shop.'],['Drafts','Dashed Draft cards are hidden from visitors.'],['Made together','“With @maker” marks a co-created collection. It shows on both profiles.']]],
+col:['A collection','What a visitor lands on from a share link.',[['Credits','Designer and maker both named.'],['Follow','Visitors follow the collection, not only the person.'],['Owner tools','Edit, Add pieces, Publish, Share.']]],
+wishlists:['Wishlists','Many lists, each with its own visibility.',[['Saved','Hearts go here first. Private.'],['Badges','Only you / Shared / Everyone, shown to the owner.'],['Visitors','See public lists only. Switch to Visitor to check.']]],
+list:['A wishlist','Notes per piece, sharing per list.',[['Who can see this','Open it: Only you, People you choose, Everyone.'],['Invite','View only, or view and add.'],['Gift list','As a visitor, open the Wedding gift list and tap Gift this.']]],
+studio:['Studio','Replaces Store for designers and makers.',[['Private','The whole tab is dashed: only the owner sees it.'],['Back room','Drafts, requests, orders, stock, earnings.'],['Not a shop','Nothing to buy here, so it no longer overlaps Collections.']]],
+mine:['My pieces','Replaces Store for buyers.',[['Owned','Pieces with their certificates.'],['Being made','The six-step journey.'],['Private','Only you see it.']]]
+};
+function notes(){const k=S.detail?(S.detail.startsWith('c')?'col':'list'):S.tab;const[a,b,c]=NOTES[k];
+ $('notes').innerHTML=`<h3>${a}</h3><p>${b}</p><ol class="nt">${c.map(([x,y],i)=>`<li><i>${i+1}</i><span><b>${x}.</b> ${y}</span></li>`).join('')}</ol>`}
+
+/* ---------- render ---------- */
+function find(id){return [...Object.values(D.cols).flat(),...Object.values(D.lists).flat()].find(x=>x.id===id)}
+function content(){
+ const r=ROLES[S.role];
+ if(S.detail){const x=find(S.detail);return `${S.screen==='web'?im('cov'):''}<div class="lay">${S.screen==='web'?side(r):''}<div>${S.detail.startsWith('c')?dCol(x):dList(x)}</div></div>`}
+ const panel={posts:pPosts,shop:pShop,collections:pCols,wishlists:pLists,studio:pPrivate,mine:pPrivate}[S.tab]();
+ return `${im('cov')}<div class="lay">${side(r)}<div>
+ <div class="tb" role="tablist">${tabs().map(([id,n,p,nw])=>`<button type="button" role="tab" data-tab="${id}" class="${p?'own':''} ${nw?'new':''}" aria-selected="${S.tab===id}">${n}</button>`).join('')}</div>
+ <div class="pn" role="tabpanel">${panel}</div></div></div>`}
+function side(r){return `<div class="pro">${im('av')}<div class="nm">${r.t} name <span class="tag">${r.t}</span></div><div class="hn">@${r.h} · City</div>${ln(90)}${ln(60)}
+ <div class="st">${r.stats.map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}</div>
+ <div class="bt">${owner()?'<button class="b" type="button">Edit profile</button><button class="b" type="button">Share</button>':'<button class="b k" type="button">Follow</button><button class="b" type="button">Message</button>'}</div></div>`}
+function render(keepScroll){
+ const app=document.querySelector('.app'),top=keepScroll&&app?app.scrollTop:0;
+ const inner=`<div class="scr"><div class="app">${content()}</div>${sheet()}${S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:''}</div>`;
+ $('shell').innerHTML=S.screen==='mobile'?`<div class="phone"><div class="notch"><i></i></div>${inner}</div>`
+  :`<div class="brw"><div class="bar"><i></i><i></i><i></i><span class="url">takshila.com/@${ROLES[S.role].h}${S.detail?'/'+(S.detail.startsWith('c')?'collections':'lists')+'/'+find(S.detail).t.toLowerCase().replace(/\W+/g,'-'):''}</span></div><div class="nav"><div class="logo"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><span style="flex:1"></span><button class="b k sm" type="button">Start your design</button></div>${inner}</div>`;
+ const a=document.querySelector('.app');if(a)a.scrollTop=top;
+ notes();
+}
+let tt;const toast=t=>{S.toast=t;render(true);clearTimeout(tt);tt=setTimeout(()=>{S.toast='';render(true)},1800)};
+
+/* ---------- events ---------- */
+const sw=(id,key,after)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));after&&after();render()});
+sw('s-screen','screen',()=>{$('root').dataset.screen=S.screen});
+sw('s-view','view',()=>{S.sheet=null;if(!tabs().some(t=>t[0]===S.tab))S.tab='posts';if(S.detail){const x=find(S.detail);if(!owner()&&(x.pub===0||(x.vis&&x.vis!=='all')))S.detail=null}});
+sw('s-role','role',()=>{S.detail=null;S.sheet=null;S.sub=0;if(!tabs().some(t=>t[0]===S.tab))S.tab=S.role==='buyer'?'wishlists':'collections'});
+
+$('shell').addEventListener('click',e=>{
+ const t=e.target;
+ if(t.matches('[data-scrim]')){S.sheet=null;return render(true)}
+ const b=t.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){S.tab=d.tab;S.sub=0;render()}
+ else if(d.open){S.detail=d.open;render()}
+ else if('back' in d){S.detail=null;render()}
+ else if(d.sheet){S.sheet=d.sheet;render(true);setTimeout(()=>document.querySelector('.sp input:not([type=radio]):not([type=checkbox])')?.focus(),0)}
+ else if('close' in d){S.sheet=null;render(true)}
+ else if(d.sub){S.sub=+d.sub;render(true)}
+ else if(d.toast)toast(d.toast);
+ else if(d.reserve){reserved.add(d.reserve);toast('Reserved · it stays a surprise')}
+ else if(d.publish){find(d.publish).pub=1;toast('Published · visitors can see it now')}
+ else if(d.pick){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');upCol()}
+ else if('savevis' in d){const l=find(S.detail),v=document.querySelector('input[name=vis]:checked').value;l.vis=v;l.gift=$('gift').checked?1:0;if(v==='some'&&!l.ppl)l.ppl=1;S.sheet=null;toast(v==='me'?'Only you can see this list':v==='some'?'Shared with the people you chose':'Public on your profile')}
+ else if('mklist' in d){const v=document.querySelector('input[name=nvis]:checked').value,id='l'+Date.now();D.lists[S.role].push({id,t:$('ln').value.trim(),n:0,vis:v,ppl:v==='some'?1:0});S.sheet=null;toast('List created')}
+ else if(d.mkcol){const id='c'+Date.now(),n=document.querySelectorAll('.pick [aria-pressed=true]').length;D.cols[S.role].unshift({id,t:$('cn').value.trim(),n,pub:+d.mkcol});S.sheet=null;toast(+d.mkcol?'Collection published':'Saved as a draft')}
+});
+function upCol(){const n=document.querySelectorAll('.pick [aria-pressed=true]').length,ok=$('cn')?.value.trim()&&n>0;$('pc').textContent=n+' picked';document.querySelectorAll('[data-mkcol]').forEach(x=>x.disabled=!ok)}
+$('shell').addEventListener('input',e=>{if(e.target.id==='ln')$('mk').disabled=!e.target.value.trim();if(e.target.id==='cn')upCol()});
+$('shell').addEventListener('change',e=>{if(e.target.name==='vis')$('invite').hidden=e.target.value!=='some'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=null;render(true)}});
+render();
+}
+</script>
+</body>
+</html>
