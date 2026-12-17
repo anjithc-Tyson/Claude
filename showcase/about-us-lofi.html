@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Takshila | Co-created, hand-made fine jewelry</title>
+<meta name="description" content="Takshila is a US peer-to-peer platform for one-of-one fine jewelry: design with AI, a named artisan hand-makes it, and it ships within 15 days of CAD approval. Meet the team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F5EFE7; --stone:#EFE5D8; --white:#fff; --ink:#2B1016; --ink-soft:#6B5A60;
+  --plum:#6D3B54; --gold:#C09435; --line:#E3D6C6; --night:#140A0E;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Afacad Flux',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.55 var(--sans)}
+a{color:inherit}
+.c{max-width:1200px;margin:0 auto;padding:0 40px}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--plum);margin-bottom:16px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+h2{font-size:clamp(34px,4vw,52px);line-height:1.08;margin-bottom:18px}
+h3{font-size:26px;line-height:1.15;margin-bottom:8px}
+p{margin:0 0 14px}
+.soft{color:var(--ink-soft)}
+.btn{display:inline-block;font:500 15px var(--sans);padding:13px 24px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);margin:6px 10px 0 0}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.light{border-color:var(--ivory);color:var(--ivory)}
+/* placeholder = image / content to supply */
+.img{background:repeating-linear-gradient(135deg,#e4d8c8 0 12px,#ebe1d3 12px 24px);border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8d7a70;font:500 13px/1.4 var(--sans);padding:12px}
+.dark .img{background:repeating-linear-gradient(135deg,#2a1a20 0 12px,#33222a 12px 24px);color:#a89198}
+.fill{color:var(--plum);background:#efe0e6;border:1px dashed var(--plum);border-radius:4px;padding:0 6px;font-style:italic;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dark .fill{background:#3a2530;color:#e7c9d6;border-color:#a87c92}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+/* lofi badge */
+.badge{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:var(--ivory);font:500 12px var(--sans);padding:10px 14px;border-radius:10px;max-width:260px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.badge .fill{white-space:normal}
+
+/* header */
+.ann{background:var(--plum);color:var(--ivory);text-align:center;font-size:13px;padding:8px}
+header{position:sticky;top:0;z-index:10;background:rgba(245,239,231,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .c{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:600 24px/1 var(--serif);letter-spacing:.28em}
+header nav a{font-size:13px;letter-spacing:.12em;text-decoration:none;margin-left:28px}
+header nav a.on{border-bottom:1.5px solid var(--gold);padding-bottom:4px}
+.crumb{font-size:13px;color:var(--ink-soft);padding:18px 0 0}
+
+/* 1 hero */
+.hero{padding:40px 0 96px}
+.hero h1{font-size:clamp(48px,6.4vw,92px);line-height:1;letter-spacing:-.01em;margin:10px 0 26px}
+.hero h1 em{color:var(--plum)}
+.def{font-size:21px;line-height:1.5;max-width:780px;border-left:3px solid var(--gold);padding-left:20px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:40px 0}
+.stats div{padding:22px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:500 44px/1 var(--serif);margin-bottom:6px}
+.stats span{font-size:14px;color:var(--ink-soft)}
+.hero .img{height:460px}
+
+/* 2 glance */
+.glance{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
+dl{margin:0;display:grid;grid-template-columns:180px 1fr;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+dt,dd{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15.5px}
+dt{font-weight:600;background:#faf6f0}
+dl > :nth-last-child(-n+2){border-bottom:0}
+.updated{font-size:13px;color:var(--ink-soft);margin-top:12px}
+
+/* 3 story */
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.story .img{height:520px}
+.namebox{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:24px}
+.namebox h3{font-size:24px}
+blockquote{font:italic 500 28px/1.3 var(--serif);margin:0 0 22px;color:var(--plum)}
+
+/* 4 how */
+.how-head{max-width:760px}
+.ans{font-size:19px;line-height:1.55;border-left:3px solid var(--gold);padding-left:20px}
+.steps{counter-reset:s;margin-top:44px}
+.step .img{height:220px;margin-bottom:18px}
+.step .n{font:500 13px var(--sans);letter-spacing:.16em;color:var(--gold)}
+
+/* 5 three sides */
+.dark{background:var(--night);color:var(--ivory);border-bottom:0}
+.dark .eyebrow{color:var(--gold)}
+.dark .soft{color:#bfaab2}
+.side{border:1px solid #3a2a31;border-radius:12px;padding:30px}
+.side .ic{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font:500 20px var(--serif);color:var(--gold);margin-bottom:20px}
+.side a{display:inline-block;margin-top:14px;font-size:14px;color:var(--gold);text-decoration:none}
+
+/* 6 standards */
+.std{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px}
+.std h3{font-size:23px}
+.std p{font-size:15.5px;color:var(--ink-soft);margin:0}
+.std .tick{font:600 12px var(--sans);letter-spacing:.14em;color:var(--gold);margin-bottom:12px;display:block}
+
+/* 7 team */
+.person .img{height:320px;margin-bottom:16px}
+.person .role{font-size:14px;color:var(--plum);letter-spacing:.06em;margin-bottom:8px}
+.person p{font-size:15.5px}
+.person a{font-size:14px}
+.teamline{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.teamline .img{width:64px;height:64px;border-radius:50%;padding:0;font-size:10px}
+
+/* 8 atelier */
+.atelier{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.atelier .img{height:440px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.mini div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px}
+.mini b{display:block;font:500 34px/1 var(--serif);margin-bottom:4px}
+.mini span{font-size:14px;color:var(--ink-soft)}
+
+/* 9 proof */
+.proof{display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
+.review{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:32px}
+.stars{color:var(--gold);letter-spacing:.15em;font-size:20px}
+.review blockquote{font-size:26px;color:var(--ink);margin:16px 0}
+.press{background:var(--stone);border-radius:12px;padding:32px}
+.press .img{height:70px;margin:14px 0}
+.press q{font:italic 500 22px/1.35 var(--serif)}
+.marks{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
+.marks .img{height:58px}
+
+/* 10 timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5px solid var(--ink);margin-top:40px}
+.tl div{padding:22px 16px 0 0;position:relative}
+.tl div:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl b{display:block;font:500 28px/1 var(--serif);margin-bottom:8px}
+.tl span{font-size:15px;color:var(--ink-soft)}
+
+/* 11 faq */
+.faqwrap{display:grid;grid-template-columns:1fr 1.6fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;font:500 24px/1.25 var(--serif);display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 26px var(--sans);color:var(--gold)}
+details[open] summary:after{content:"−"}
+details p{margin:12px 0 0;color:var(--ink-soft);max-width:640px}
+
+/* 12 elsewhere */
+.else{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px}
+.box h3{font-size:24px;margin-bottom:14px}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px}
+
+/* 13 cta */
+.cta{text-align:center;padding:120px 0;border-bottom:0;background:var(--plum);color:var(--ivory)}
+.cta h2{font-size:clamp(40px,5vw,68px);max-width:880px;margin:0 auto 28px}
+
+footer{background:var(--night);color:#cdb9c1;font-size:14px;padding:56px 0 30px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer b{color:var(--ivory);display:block;margin-bottom:10px;font-weight:600;letter-spacing:.1em;font-size:12px}
+footer a{display:block;text-decoration:none;margin:5px 0}
+footer .bottom{border-top:1px solid #33222a;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between}
+
+@media (max-width:900px){
+  .c{padding:0 22px} section{padding:64px 0}
+  header nav{display:none}
+  .g2,.g3,.g4,.glance,.story,.atelier,.proof,.faqwrap,.else,footer .cols{grid-template-columns:1fr;gap:28px}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid var(--line)}
+  dl{grid-template-columns:1fr} dt{border-bottom:0;padding-bottom:2px} dd{padding-top:2px}
+  .hero .img,.story .img,.atelier .img{height:300px}
+  .tl{grid-template-columns:1fr;border-top:0;border-left:1.5px solid var(--ink);margin-left:6px}
+  .tl div{padding:0 0 26px 24px}.tl div:before{top:6px;left:-7px}
+  .marks{grid-template-columns:repeat(3,1fr)}
+  .def{font-size:18px} .badge{display:none}
+  footer .bottom{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="badge">Lo-fi design · About page<br>Striped boxes = photos to shoot · <span class="fill">purple</span> = facts the team must supply</div>
+
+<div class="ann">Ships within 15 days of your CAD approval · Free shipping in the US</div>
+<header><div class="c">
+  <div class="logo">TAKSHILA</div>
+  <nav><a href="#">SHOP</a><a href="#">DESIGN STUDIO</a><a href="#">HOW TAKSHILA WORKS</a><a href="#" class="on">OUR STORY</a></nav>
+</div></header>
+
+<!-- 1 HERO -->
+<section class="hero"><div class="c">
+  <div class="crumb">Home / Our Story</div>
+  <h1>About Takshila.<br><em>Jewelry that begins as a sentence.</em></h1>
+  <p class="def"><b>Takshila</b> is a peer-to-peer platform for one-of-one fine jewelry, based in Zephyrhills, Florida. You design a piece with AI or from your own sketch, independent designers earn royalties on their work, and a named artisan makes it by hand in gold or platinum. It ships within 15 days of your CAD approval.</p>
+  <a class="btn gold" href="#">Start designing</a><a class="btn" href="#how">How Takshila works</a>
+  <div class="stats">
+    <div><b>15 days</b><span>from CAD approval to shipping</span></div>
+    <div><b>1 of 1</b><span>every piece made to order, once</span></div>
+    <div><b>0.30 ct+</b><span>stones come with an IGI or GIA report</span></div>
+    <div><b>16</b><span>people building Takshila, worldwide</span></div>
+  </div>
+  <div class="img">PHOTO: an artisan's hands setting a stone at the bench, with the buyer's CAD on screen behind<br>(alt: "A Takshila artisan setting a laboratory-grown diamond in a custom ring")</div>
+</div></section>
+
+<!-- 2 AT A GLANCE -->
+<section><div class="c glance">
+  <div>
+    <div class="eyebrow">At a glance</div>
+    <h2>Takshila, in facts.</h2>
+    <p class="soft">The details journalists, partners and curious customers ask for most, kept in one place and kept current.</p>
+    <a class="btn" href="#press">Download press kit</a>
+  </div>
+  <div>
+    <dl>
+      <dt>Legal name</dt><dd>Takshila, Inc. (Delaware corporation)</dd>
+      <dt>Headquarters</dt><dd>Zephyrhills, Florida, USA</dd>
+      <dt>Founded</dt><dd><span class="fill">[year]</span></dd>
+      <dt>Founders</dt><dd><span class="fill">[names]</span></dd>
+      <dt>Team</dt><dd>16 people, worldwide</dd>
+      <dt>What we make</dt><dd>One-of-one rings, engagement rings, earrings, necklaces, pendants, bracelets, anklets, cufflinks, brooches and charms</dd>
+      <dt>Metals</dt><dd>10K–18K gold (recycled or traced), platinum 950, sterling silver, gold-plated silver</dd>
+      <dt>Diamonds</dt><dd>Laboratory-grown only, labeled on every listing; IGI or GIA report from 0.30 ct</dd>
+      <dt>Made by</dt><dd>Named independent artisans in <span class="fill">[countries]</span></dd>
+      <dt>Turnaround</dt><dd>Ships within 15 days of CAD approval</dd>
+      <dt>Ships to</dt><dd>United States, free · international coming soon</dd>
+      <dt>Returns &amp; resizing</dt><dd><span class="fill">[one agreed policy]</span></dd>
+      <dt>Contact</dt><dd>hello@takshila.co · +1 857-352-9401</dd>
+    </dl>
+    <div class="updated">Last updated <span class="fill">[date]</span></div>
+  </div>
+</div></section>
+
+<!-- 3 STORY -->
+<section><div class="c story">
+  <div>
+    <div class="eyebrow">Our story</div>
+    <h2>For most of history, the person who wore a jewel never met the person who made it.</h2>
+    <p class="soft">A design passed through a brand, a wholesaler, a factory and a shop window. Each step took a margin and erased a name. <span class="fill">[Founding moment: who started Takshila, when, and the piece or problem behind it]</span></p>
+    <p class="soft">Takshila removes the steps in between. The buyer, the designer and the artisan work on one piece together, directly, and the maker's name stays on the finished piece.</p>
+    <div class="namebox">
+      <h3>Why "Takshila"?</h3>
+      <p class="soft" style="margin:0"><span class="fill" style="white-space:normal">[Confirm with founders: Takshashila was an ancient seat of learning where students and masters worked side by side. Is that the intent? Tie it to buyers, designers and artisans learning from one another.]</span></p>
+    </div>
+  </div>
+  <div class="img">PHOTO: a founder's first sketch beside the finished piece</div>
+</div></section>
+
+<!-- 4 HOW -->
+<section id="how"><div class="c">
+  <div class="how-head">
+    <div class="eyebrow">How it works</div>
+    <h2>How does Takshila work?</h2>
+    <p class="ans">Describe a piece in your own words, or upload a sketch or photo. The AI Design Studio gives you three concepts in about 40 seconds. You approve the design in 3D, choose your exact stone, and a named artisan makes it by hand. The piece is checked, certified and shipped within 15 days of your approval.</p>
+  </div>
+  <div class="grid g3 steps">
+    <div class="step"><div class="img">SCREEN: Design Studio prompt + 3 concepts</div><div class="n">01 · YOUR WORDS</div><h3>It starts with a sentence.</h3><p class="soft">Type it, sketch it, or upload a photo of something you love.</p></div>
+    <div class="step"><div class="img">RENDER: CAD model, rotating</div><div class="n">02 · YOUR DESIGN</div><h3>Approve it in 3D.</h3><p class="soft">Refine the CAD with us and pick your exact stone before anything is cast.</p></div>
+    <div class="step"><div class="img">PHOTO: finished piece in its box</div><div class="n">03 · YOUR PIECE</div><h3>Made by hand, for you.</h3><p class="soft">A named artisan makes it. You see each step, from wax to final polish.</p></div>
+  </div>
+  <a class="btn" href="#" style="margin-top:36px">See the full seven steps →</a>
+</div></section>
+
+<!-- 5 THREE SIDES -->
+<section class="dark"><div class="c">
+  <div class="eyebrow">One platform, three makers</div>
+  <h2 style="max-width:760px">A transparent market where everyone who touches the piece is named.</h2>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="side"><div class="ic">B</div><h3>For buyers</h3><p class="soft">Design something that exists only once, pick the materials, commission a named artisan and follow the build in real time.</p><a href="#">Start designing →</a></div>
+    <div class="side"><div class="ic">D</div><h3>For designers</h3><p class="soft">List product lines with no upfront cost and earn commissions and royalties on every sale.</p><a href="#">Become a designer →</a></div>
+    <div class="side"><div class="ic">A</div><h3>For artisans</h3><p class="soft">Set your own rates, work directly with buyers, and keep your name and craft attached to the finished piece.</p><a href="#">Become a Takshila artisan →</a></div>
+  </div>
+</div></section>
+
+<!-- 6 STANDARDS -->
+<section><div class="c">
+  <div class="eyebrow">Our standards</div>
+  <h2>What goes into every Takshila piece.</h2>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="std"><span class="tick">METAL</span><h3>Recycled or traced gold</h3><p>10K–18K gold, platinum 950 and sterling silver. <span class="fill">[name refiner?]</span></p></div>
+    <div class="std"><span class="tick">DIAMONDS</span><h3>Laboratory-grown, always labeled</h3><p>Every diamond we set is a laboratory-grown diamond, and every listing says so.</p></div>
+    <div class="std"><span class="tick">CERTIFIED</span><h3>IGI or GIA report</h3><p>Every stone of 0.30 ct and up comes with an independent grading report.</p></div>
+    <div class="std"><span class="tick">HALLMARKED</span><h3>Purity you can check</h3><p>Metal purity is stamped and recorded <span class="fill">[standard per workshop]</span>.</p></div>
+    <div class="std"><span class="tick">AUTHORSHIP</span><h3>Every maker named</h3><p>Authorship and ownership verified on every piece <span class="fill">[how?]</span>.</p></div>
+    <div class="std"><span class="tick">FAIRNESS</span><h3>Paid fairly, directly</h3><p>Designers earn royalties; artisans set their own rates. <span class="fill">[optional figure]</span></p></div>
+  </div>
+</div></section>
+
+<!-- 7 TEAM -->
+<section><div class="c">
+  <div class="eyebrow">Who is Takshila?</div>
+  <h2>Sixteen people across <span class="fill">[N]</span> countries, led by:</h2>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="person"><div class="img">HEADSHOT</div><h3><span class="fill">[Founder name]</span></h3><div class="role">CO-FOUNDER &amp; CEO</div><p class="soft"><span class="fill" style="white-space:normal">[Two lines: past roles, why jewelry, why AI]</span></p><a href="#">LinkedIn →</a></div>
+    <div class="person"><div class="img">HEADSHOT</div><h3><span class="fill">[Founder name]</span></h3><div class="role">CO-FOUNDER &amp; <span class="fill">[ROLE]</span></div><p class="soft"><span class="fill" style="white-space:normal">[Two lines of background]</span></p><a href="#">LinkedIn →</a></div>
+    <div class="person"><div class="img">HEADSHOT at the bench</div><h3><span class="fill">[Head of Craft]</span></h3><div class="role">MASTER JEWELER · <span class="fill">[N]</span> YEARS</div><p class="soft"><span class="fill" style="white-space:normal">[Training, speciality]</span></p><a href="#">Profile →</a></div>
+  </div>
+  <div class="teamline"><div class="img">team</div><div class="img">team</div><div class="img">team</div><div class="img">team</div><div class="img">team</div><div class="img">team</div><div class="img">team</div><div class="img">+9</div></div>
+</div></section>
+
+<!-- 8 ATELIER -->
+<section style="background:var(--stone)"><div class="c atelier">
+  <div class="img">VIDEO (30 s, with transcript): wax carving → casting → setting → polish<br>also posted on YouTube</div>
+  <div>
+    <div class="eyebrow">The atelier</div>
+    <h2>Where your piece is made.</h2>
+    <p class="soft"><span class="fill" style="white-space:normal">[Workshop cities, how artisans are chosen, the techniques used]</span></p>
+    <div class="mini">
+      <div><b><span class="fill">[N]</span></b><span>artisans</span></div>
+      <div><b><span class="fill">[N]</span></b><span>designers</span></div>
+      <div><b><span class="fill">[N]</span></b><span>pieces made</span></div>
+      <div><b><span class="fill">[N]</span></b><span>workshop countries</span></div>
+    </div>
+    <span class="soft" style="font-size:13px">Figures as of <span class="fill">[date]</span></span>
+  </div>
+</div></section>
+
+<!-- 9 PROOF -->
+<section><div class="c">
+  <div class="eyebrow">In their words</div>
+  <h2>What people say about Takshila.</h2>
+  <div class="proof" style="margin-top:36px">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <blockquote><span class="fill" style="white-space:normal">[A customer quote: what they designed and how it felt]</span></blockquote>
+      <p class="soft"><span class="fill">[Name · City]</span> · verified buyer</p>
+      <p style="margin:18px 0 0"><b><span class="fill">[rating]</span></b> from <b><span class="fill">[count]</span></b> reviews on <span class="fill">[Trustpilot / Google]</span> · <a href="#">Read all reviews →</a></p>
+    </div>
+    <div class="press" id="press">
+      <div class="eyebrow">As seen on</div>
+      <div class="img">WOMENS INSIDER logo</div>
+      <q>Takshila: Reinventing Jewelry With Collaboration And Personal Choice</q>
+      <p class="soft" style="margin-top:10px">Womens Insider · January 2026 · <a href="https://womensinsider.com/takshila-reinventing-jewelry-with-collaboration-and-personal-choice/">Read the article →</a></p>
+    </div>
+  </div>
+  <div class="marks"><div class="img">IGI</div><div class="img">GIA</div><div class="img">press</div><div class="img">press</div><div class="img">award</div><div class="img">partner</div></div>
+</div></section>
+
+<!-- 10 MILESTONES -->
+<section><div class="c">
+  <div class="eyebrow">Milestones</div>
+  <h2>Our journey so far.</h2>
+  <div class="tl">
+    <div><b><span class="fill">[YYYY]</span></b><span>Takshila founded in Zephyrhills, Florida</span></div>
+    <div><b><span class="fill">[YYYY]</span></b><span>AI Design Studio launches</span></div>
+    <div><b><span class="fill">[YYYY]</span></b><span>First co-created piece delivered</span></div>
+    <div><b>Jan 2026</b><span>Featured in Womens Insider</span></div>
+    <div><b>Next</b><span>International shipping</span></div>
+  </div>
+</div></section>
+
+<!-- 11 FAQ -->
+<section><div class="c faqwrap">
+  <div>
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions about Takshila.</h2>
+    <p class="soft">About sizing, shipping or returns? See the <a href="#">full FAQs</a>.</p>
+  </div>
+  <div>
+    <details open><summary>What is Takshila?</summary><p>Takshila is a peer-to-peer platform for one-of-one fine jewelry, based in Zephyrhills, Florida. You design a piece with AI or upload a sketch, a named artisan hand-makes it in gold or platinum, and it ships within 15 days of your CAD approval.</p></details>
+    <details><summary>Who founded Takshila?</summary><p><span class="fill">[Founder names, year, one line on why]</span></p></details>
+    <details><summary>Where is Takshila based, and where are pieces made?</summary><p>Takshila, Inc. is based in Zephyrhills, Florida. Pieces are made by named independent artisans in <span class="fill">[countries]</span>.</p></details>
+    <details open><summary>Is Takshila jewelry real gold? Are the diamonds real?</summary><p>Yes. Pieces are cast in 10K–18K gold (recycled or traced), platinum 950 or sterling silver. Every diamond is a laboratory-grown diamond, a real diamond grown in a lab, labeled on every listing. Stones of 0.30 ct and up come with an IGI or GIA report.</p></details>
+    <details><summary>How does designing jewelry with AI work?</summary><p>Describe the piece or upload an image, choose from three AI concepts, then refine and approve the 3D CAD before anything is made.</p></details>
+    <details><summary>How is Takshila different from a traditional custom jeweler?</summary><p>No middlemen: you work directly with the designer and artisan, see every step, and the piece ships within 15 days of approval instead of six to eight weeks.</p></details>
+    <details><summary>Can I sell my designs or craft on Takshila?</summary><p>Yes. Designers list for free and earn royalties; artisans set their own rates. <a href="#">Apply here</a>.</p></details>
+    <details><summary>Is Takshila legit?</summary><p>Takshila, Inc. is a Delaware corporation with <span class="fill">[N]</span> verified reviews on <span class="fill">[platform]</span>, independent stone reports and secure payment through Stripe, PayPal, Apple Pay and Klarna.</p></details>
+  </div>
+</div></section>
+
+<!-- 12 ELSEWHERE -->
+<section><div class="c">
+  <div class="eyebrow">Stay close</div>
+  <h2>Find Takshila elsewhere.</h2>
+  <div class="else" style="margin-top:36px">
+    <div class="box"><h3>Follow</h3><div class="soc"><span>Instagram · @takshila.official</span><span>TikTok · @takshila.co</span><span>X · @Takshilaco</span><span>LinkedIn</span><span>Pinterest</span><span>Facebook</span><span class="fill">YouTube</span></div></div>
+    <div class="box"><h3>Press kit</h3><p class="soft">Fact sheet, logos, founder bios, approved photos and the official one-line description.</p><a class="btn" href="#">Download ZIP</a></div>
+    <div class="box"><h3>Talk to us</h3><p>hello@takshila.co<br>+1 857-352-9401<br>Press: <span class="fill">[email]</span></p><p class="soft" style="margin:0"><a href="#">Careers</a> · <a href="#">Become an artisan</a></p></div>
+  </div>
+</div></section>
+
+<!-- 13 CTA -->
+<section class="cta"><div class="c">
+  <div class="eyebrow" style="color:var(--gold)">Your turn</div>
+  <h2>Every piece starts as a sentence. What's yours?</h2>
+  <a class="btn gold" href="#">Start designing</a><a class="btn light" href="#">Shop ready designs</a><a class="btn light" href="#">Engagement rings</a>
+</div></section>
+
+<footer><div class="c">
+  <div class="cols">
+    <div><div class="logo" style="color:var(--ivory);margin-bottom:14px">TAKSHILA</div><p style="max-width:320px">A peer-to-peer platform for one-of-one fine jewelry, made by named artisans.</p><p>Shipping to US · Global expansion coming soon</p></div>
+    <div><b>PLATFORM</b><a href="#">Design Studio</a><a href="#">Shop</a><a href="#">Artisan</a></div>
+    <div><b>COMPANY</b><a href="#">How Takshila Works</a><a href="#">Our Story</a><a href="#">FAQs</a><a href="#">Journal</a><a href="#">Careers</a></div>
+    <div><b>LEGAL</b><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Refund Policy</a><a href="#">Shipping Policy</a></div>
+  </div>
+  <div class="bottom"><span>© 2026 Takshila, Inc. · Zephyrhills, FL</span><span>hello@takshila.co</span></div>
+</div></footer>
+</body>
+</html>
