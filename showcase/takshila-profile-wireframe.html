@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profile wireframe board</title>
-<meta name="claude:search" content="A lo-fi greyscale wireframe board showing three phone screens of a member profile side by side: buyer, designer and maker. One switch flips every screen between the owner's view and a visitor's view, so private parts like insights, store and wishlist, drawn with a hatched pattern, disappear for visitors. Each phone has working tabs and a plus button that opens a post sheet. Like a Figma or Balsamiq wireframe board.">
+<title>Profile wireframe board: app and website</title>
+<meta name="claude:search" content="A lo-fi greyscale wireframe board showing a member profile for three roles, buyer, designer and maker, as phone screens and as a desktop website in a browser frame. One switch flips every screen between the owner's view and a visitor's view, so private parts like insights, store and wishlist, drawn with a hatched pattern, disappear for visitors. Each phone has working tabs and a plus button that opens a post sheet; the website has a sidebar for the person and an inline post box above the grid. Like a Figma or Balsamiq wireframe board.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f1f1ef,#121212);--dot:light-dark(#d6d6d2,#2a2a2a);--ph:light-dark(#fff,#1c1c1c);--ink:light-dark(#161616,#eeeeee);--mid:light-dark(#8c8c8a,#8a8a8a);--fill:light-dark(#ececea,#2a2a2a);--line:light-dark(#dcdcd8,#343434)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,6 +19,7 @@ header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;margin-bottom:2
 h1{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.025em}
 header p{margin:8px 0 0;color:var(--mid);max-width:56ch;font-size:16px}
 .grow{flex:1}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
 .sw{display:inline-flex;background:var(--ph);border:1.5px solid var(--ink);border-radius:999px;padding:3px}
 .sw button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:15px}
 .sw button[aria-pressed=true]{background:var(--ink);color:var(--ph)}
@@ -115,26 +116,80 @@ header p{margin:8px 0 0;color:var(--mid);max-width:56ch;font-size:16px}
 .nt li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:var(--mid)}
 .nt li b{color:var(--ink);font-weight:600}
 .nt i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink)}
+/* website */
+.web{display:none}
+[data-screen=web] .board{display:none}[data-screen=web] .web{display:block}
+.wtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:16px}
+.wtop p{margin:0;color:var(--mid);font-size:14px;max-width:60ch}
+.page{display:none}
+[data-role=buyer] .page[data-role=buyer],[data-role=designer] .page[data-role=designer],[data-role=maker] .page[data-role=maker]{display:block}
+.brw{background:var(--ph);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 2px 4px #0000000f,0 24px 48px -24px #0004}
+.bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar>i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mid);flex:none}
+.url{margin:0 auto;width:min(360px,60%);height:24px;border-radius:999px;border:1px solid var(--line);background:var(--ph);font-size:12px;color:var(--mid);display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.nav{min-height:64px;display:flex;align-items:center;gap:28px;padding:0 32px;border-bottom:1px solid var(--line)}
+.logo{width:104px;height:18px;border-radius:3px;background:var(--ink);flex:none}
+.nav .ln{margin:0;flex:none}
+.srch{width:200px;height:36px;border:1.5px solid var(--line);border-radius:10px;flex:none}
+.nav .b{padding:0 16px;flex:none}
+.wcov{height:180px}
+.wb{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;padding:0 32px 32px}
+.side{position:sticky;top:16px;align-self:start}
+.side .av{width:120px;height:120px;margin-top:-60px;border-width:4px}
+.side .nm{font-size:22px;margin-top:14px}
+.hn{font-size:13px;color:var(--mid);margin:2px 0 8px}
+.side .card{margin:18px 0 0}
+.main{padding-top:20px}
+.main .tb{position:static;margin:0;padding:0;gap:8px}
+.main .tb button{padding:0 10px;font-size:14px}
+.cmp{margin:18px 0;padding:16px;border:1.5px solid var(--line);border-radius:12px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.mini{width:40px;height:40px;border-radius:50%;outline:1.5px solid var(--ink)}
+.cmp textarea{width:100%;height:64px;resize:none;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:transparent}
+.cbar{flex-wrap:wrap;margin-top:10px}
+.cbar .ty{margin:0}
+.addp{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--mid);font-size:12px;font-weight:600;display:inline-flex;align-items:center;cursor:pointer}
+.web .pn{padding:0}
+.web .gr{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.web .gr .im,.web .gr .tx{border-radius:10px}
+.web .gr .tx{font-size:13px;padding:12px}
+.web .cl{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:14px 0}
+.web .lst{padding:6px 0}
+.web .nt{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.side{position:static}.nav{gap:16px;padding:0 16px}.nav .ln,.srch{display:none}.wb{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px 24px}.wcov{height:120px}.web .gr,.web .cl{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.web .nt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cmp{grid-template-columns:minmax(0,1fr)}.mini{display:none}.web .gr,.web .cl{grid-template-columns:repeat(2,minmax(0,1fr))}.url{width:70%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap" data-view="owner" id="root">
+<div class="wrap" data-view="owner" data-screen="mobile" id="root">
 
 <header>
 <div>
-<h1>Profile, three roles</h1>
-<p>Same profile for everyone, different private layer. Hatched, dashed parts are only for the owner. Switch to Visitor and they disappear.</p>
+<h1>Profile, three roles, two screens</h1>
+<p>Same profile for everyone, different private layer. Hatched, dashed parts are only for the owner. Switch to Visitor and they disappear. Switch to Website for the desktop layout of the same page.</p>
 </div>
 <span class="grow"></span>
+<div class="sws"><div class="sw" role="group" aria-label="Screen" id="screen">
+<button type="button" data-s="mobile" aria-pressed="true">Mobile app</button>
+<button type="button" data-s="web" aria-pressed="false">Website</button>
+</div>
 <div class="sw" role="group" aria-label="View as" id="view">
 <button type="button" data-v="owner" aria-pressed="true">Owner</button>
 <button type="button" data-v="visitor" aria-pressed="false">Visitor</button>
 </div>
-<div class="key"><span><i></i>Public</span><span><i style="border-style:dashed;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 4px)"></i>Only the owner</span><span>Tap + on any phone to post</span></div>
+</div>
+<div class="key"><span><i></i>Public</span><span><i style="border-style:dashed;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 4px)"></i>Only the owner</span><span>Tap + on a phone, or use the website's post box</span></div>
 </header>
 
 <div class="board" id="board"></div>
+<section class="web" id="web" data-role="buyer" aria-label="Website">
+<div class="wtop"><div class="sw" role="group" aria-label="Role" id="who">
+<button type="button" data-r="buyer" aria-pressed="true">Buyer</button>
+<button type="button" data-r="designer" aria-pressed="false">Designer</button>
+<button type="button" data-r="maker" aria-pressed="false">Maker</button>
+</div><p>Wide screen: who you are stays in a sidebar, what you make fills the page. Tabs and posts are shared with the phone.</p></div>
+<div id="pages"></div>
+</section>
 </div>
 
 <script>
@@ -168,7 +223,7 @@ for(const k in ROLES){S[k]={tab:'Posts',kind:'Piece'};posts[k]=posts[k]||[]}
 
 function panel(k){
 const r=ROLES[k],tab=S[k].tab,v=$('root').dataset.view;
-if(tab==='Posts'){const mine=posts[k].filter(p=>v==='owner'||p.vis!=='me');return `<div class="gr">${mine.map(p=>`<div class="tx${p.vis==='me'?' pv':''}">${esc(p.t)}</div>`).join('')}${Array.from({length:12},()=>im()).join('')}</div>`}
+if(tab==='Posts'){const mine=posts[k].filter(p=>v==='owner'||p.vis!=='me');return `<div class="gr">${mine.map(p=>`<div class="tx${p.vis==='me'?' pv':''}">${esc(p.t)}</div>`).join('')}${Array.from({length:12-mine.length%12},()=>im()).join('')}</div>`}
 if(tab==='Designs'||tab==='Shop')return `<div class="cl">${[1,2,3,4].map(i=>`<div>${im()}${tab==='Shop'?'Listing '+i:'Design '+i}<small>${tab==='Shop'?'₹ price · in stock':'Bought 12 times'}</small></div>`).join('')}</div>`;
 if(tab==='Collections')return `<div class="cl">${[['Everyday gold',1],['Wedding',1],['Ideas',0]].filter(c=>c[1]||v==='owner').map(([n,p])=>`<div class="${p?'':'pv'}" style="${p?'':'padding:6px;position:relative'}">${p?'':'<span class="lk">Private</span>'}${im()}${n}<small>${p?'Public':'Only you'} · 8 pieces</small></div>`).join('')}</div>`;
 if(tab==='Store')return `<div class="lst">${[0,1,2].map(i=>`<div class="row">${im()}<div>${ln(80,1)}<small>${esc(r.store)}</small></div><small>Open</small></div>`).join('')}</div>`;
@@ -190,14 +245,14 @@ ${ln(55)}${ln(85)}${ln(60)}
 <div class="bt vis"><button class="b k" type="button">Follow</button><button class="b" type="button">Message</button></div>
 </div>
 ${r.priv}
-<div class="tb" role="tablist">${r.tabs.map(([n,o])=>`<button type="button" role="tab" data-tab="${n}" class="${o?'own':''}" aria-selected="${S[k].tab===n}">${n}</button>`).join('')}</div>
+${tabsHtml(k)}
 <div class="pn" data-p="${k}">${panel(k)}</div>
 </div>
 <button class="fab own" type="button" data-open="${k}" aria-label="New post">+</button>
 <div class="sh" data-sh="${k}"><form class="sp" data-f="${k}" autocomplete="off">
 <div class="grab"></div>
 <h4>New post <button type="button" data-close="${k}">Cancel</button></h4>
-<div class="ty">${['Piece','Idea','Sketch',k==='designer'?'Design':k==='maker'?'Workshop':null].filter(Boolean).map(t=>`<button type="button" data-ty="${t}" aria-pressed="${S[k].kind===t}">${t}</button>`).join('')}</div>
+<div class="ty">${kinds(k).map(t=>`<button type="button" data-ty="${t}" aria-pressed="${S[k].kind===t}">${t}</button>`).join('')}</div>
 <label class="sr" for="t-${k}">Write a post</label>
 <textarea id="t-${k}" placeholder="Tell the story…" maxlength="600"></textarea>
 <div class="att"><label class="im" title="Add photo">+<input type="file" accept="image/*" hidden id="f-${k}"></label><div class="im" style="border-style:dashed"></div></div>
@@ -208,36 +263,80 @@ ${r.priv}
 </div>`;
 }
 
-const board=$('board');
-board.innerHTML=Object.keys(ROLES).map(phone).join('');
-const save=()=>{try{localStorage.setItem('tk-wf2-posts',JSON.stringify(posts))}catch(e){}};
-const repaint=k=>{board.querySelector(`[data-p="${k}"]`).innerHTML=panel(k)};
+const kinds=k=>['Piece','Idea','Sketch',k==='designer'?'Design':k==='maker'?'Workshop':null].filter(Boolean);
+const tabsHtml=k=>`<div class="tb" role="tablist">${ROLES[k].tabs.map(([n,o])=>`<button type="button" role="tab" data-tab="${n}" class="${o?'own':''}" aria-selected="${S[k].tab===n}">${n}</button>`).join('')}</div>`;
+const WNOTES=[['Sidebar','Who you are stays in view while the posts scroll. Same header, stats and buttons as the phone.'],['Post box','On a wide screen posting sits on the page itself, no sheet needed. Owner only.'],['Private card','Under the buttons, in the same dashed language. Gone for visitors, with Store and Wishlist.']];
+function web(k){
+const r=ROLES[k];
+return `<div class="page" data-role="${k}" data-k="${k}">
+<div class="brw">
+<div class="bar"><i></i><i></i><i></i><span class="url">takshila.com/@${k}</span></div>
+<div class="nav"><div class="logo"></div><div class="ln" style="width:64px"></div><div class="ln" style="width:72px"></div><div class="ln" style="width:60px"></div><div class="ln" style="width:80px"></div><span class="grow"></span><div class="srch"></div><button class="b k" type="button">Start your design</button></div>
+${im('wcov')}
+<div class="wb">
+<aside class="side">${im('av')}
+<div class="nm">${r.t} name <span class="rc">${r.t}</span></div>
+<div class="hn">@${k} · City</div>
+${ln(95)}${ln(88)}${ln(60)}
+<div class="st">${r.stats.map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}</div>
+<div class="bt own"><button class="b" type="button">Edit profile</button><button class="b" type="button">Share</button></div>
+<div class="bt vis"><button class="b k" type="button">Follow</button><button class="b" type="button">Message</button></div>
+${r.priv}
+</aside>
+<div class="main">
+${tabsHtml(k)}
+<form class="cmp own" data-f="${k}" autocomplete="off">${im('mini')}
+<div><label class="sr" for="wt-${k}">Write a post</label>
+<textarea id="wt-${k}" placeholder="Share a piece, an idea or a sketch…" maxlength="600"></textarea>
+<div class="sf cbar"><div class="ty">${kinds(k).map(t=>`<button type="button" data-ty="${t}" aria-pressed="${S[k].kind===t}">${t}</button>`).join('')}</div>
+<label class="addp">+ Photo<input type="file" accept="image/*" hidden></label>
+<span class="grow"></span>
+<label class="sr" for="wv-${k}">Who can see it</label><select id="wv-${k}"><option value="all">Everyone</option><option value="followers">Followers</option><option value="me">Only me</option></select>
+<span class="c">500</span><button class="b k" type="submit" disabled>Post</button></div>
+</div></form>
+<div class="pn" data-p="${k}">${panel(k)}</div>
+</div>
+</div>
+</div>
+<ol class="nt">${WNOTES.map(([a,b],i)=>`<li><i>${i+1}</i><span><b>${a}.</b> ${b}</span></li>`).join('')}</ol>
+</div>`;
+}
 
-board.addEventListener('click',e=>{
-const b=e.target.closest('button');if(!b)return;
-const scr=b.closest('.scr'),k=scr?.dataset.k;
-if(b.dataset.tab){S[k].tab=b.dataset.tab;scr.querySelectorAll('.tb button').forEach(x=>x.setAttribute('aria-selected',x===b));repaint(k)}
-if(b.dataset.open){scr.querySelector('.sh').classList.add('on');$('t-'+k).focus()}
-if(b.dataset.close){scr.querySelector('.sh').classList.remove('on')}
-if(b.dataset.ty){S[k].kind=b.dataset.ty;scr.querySelectorAll('.ty button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+const root=$('root'),board=$('board');
+board.innerHTML=Object.keys(ROLES).map(phone).join('');
+$('pages').innerHTML=Object.keys(ROLES).map(web).join('');
+const save=()=>{try{localStorage.setItem('tk-wf2-posts',JSON.stringify(posts))}catch(e){}};
+const repaint=k=>root.querySelectorAll(`[data-p="${k}"]`).forEach(p=>{p.innerHTML=panel(k)});
+const syncTabs=k=>root.querySelectorAll(`[data-k="${k}"] .tb button`).forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===S[k].tab));
+const pick=(grp,b)=>$(grp).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+
+root.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b||b.closest('.sw'))return;
+const box=b.closest('[data-k]'),k=box?.dataset.k;if(!k)return;
+if(b.dataset.tab){S[k].tab=b.dataset.tab;syncTabs(k);repaint(k)}
+if(b.dataset.open){box.querySelector('.sh').classList.add('on');box.querySelector('.sh textarea').focus()}
+if(b.dataset.close){box.querySelector('.sh').classList.remove('on')}
+if(b.dataset.ty){S[k].kind=b.dataset.ty;root.querySelectorAll(`[data-k="${k}"] .ty button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.ty===S[k].kind))}
 });
-board.addEventListener('input',e=>{
-const m=e.target.id.match(/^t-(\w+)/);if(!m)return;const k=m[1],n=[...e.target.value].length;
-$('c-'+k).textContent=500-n;$('g-'+k).disabled=!e.target.value.trim()||n>500;
+root.addEventListener('input',e=>{
+const f=e.target.closest('form');if(!f||e.target.tagName!=='TEXTAREA')return;const n=[...e.target.value].length;
+f.querySelector('.c').textContent=500-n;f.querySelector('[type=submit]').disabled=!e.target.value.trim()||n>500;
 });
-board.addEventListener('submit',e=>{
-e.preventDefault();const k=e.target.dataset.f,t=$('t-'+k);if(!t.value.trim())return;
-posts[k].unshift({t:t.value.trim(),kind:S[k].kind,vis:$('v-'+k).value});save();
-t.value='';$('c-'+k).textContent=500;$('g-'+k).disabled=true;
-const scr=board.querySelector(`[data-k="${k}"]`);scr.querySelector('.sh').classList.remove('on');
-S[k].tab='Posts';scr.querySelectorAll('.tb button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='Posts'));repaint(k);
+root.addEventListener('submit',e=>{
+e.preventDefault();const f=e.target,k=f.dataset.f,t=f.querySelector('textarea');if(!t.value.trim())return;
+posts[k].unshift({t:t.value.trim(),kind:S[k].kind,vis:f.querySelector('select').value});save();
+t.value='';f.querySelector('.c').textContent=500;f.querySelector('[type=submit]').disabled=true;
+f.closest('.sh')?.classList.remove('on');
+S[k].tab='Posts';syncTabs(k);repaint(k);
 });
 
 $('view').addEventListener('click',e=>{
-const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;$('root').dataset.view=v;
-document.querySelectorAll('#view button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-for(const k in ROLES){const own=ROLES[k].tabs.find(t=>t[0]===S[k].tab)?.[1];if(v==='visitor'&&own){S[k].tab='Posts';board.querySelectorAll(`[data-k="${k}"] .tb button`).forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='Posts'))}board.querySelector(`[data-k="${k}"] .sh`).classList.remove('on');repaint(k)}
+const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;root.dataset.view=v;pick('view',b);
+for(const k in ROLES){const own=ROLES[k].tabs.find(t=>t[0]===S[k].tab)?.[1];if(v==='visitor'&&own){S[k].tab='Posts';syncTabs(k)}repaint(k)}
+root.querySelectorAll('.sh').forEach(x=>x.classList.remove('on'));
 });
+$('screen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;root.dataset.screen=b.dataset.s;pick('screen',b)});
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('web').dataset.role=b.dataset.r;pick('who',b)});
 }
 </script>
 </body>
