@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takshila Community: research brief and open questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a1015;--wine:#5b1a24;--cream:#f6efe6;--card:#fffaf4;--gold:#b8892f;--mute:#7a6a64;--line:#e6d9cb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 28px 96px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font:500 46px/1.1 "Cormorant Garamond",serif;margin:10px 0 14px}
+  h1 em,h2 em{color:var(--wine)}
+  h2{font:500 30px/1.2 "Cormorant Garamond",serif;margin:56px 0 8px}
+  h3{font-size:15px;margin:0 0 6px}
+  p.lead{font-size:17px;color:var(--mute);max-width:720px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+  .tag{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#efe3d4;color:var(--wine);font-weight:600;margin-bottom:8px}
+  .tag.v{background:#f3e9d2;color:#8a6420}
+  .src{font-size:12.5px;color:var(--mute);margin-top:8px}
+  .src a{color:var(--wine)}
+  table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+  th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:#f9f2e8}
+  tr:last-child td{border-bottom:0}
+  .callout{border-left:3px solid var(--gold);padding:14px 18px;background:#fbf4e8;border-radius:0 12px 12px 0;margin-top:18px}
+  ol.q{padding-left:20px} ol.q li{margin:10px 0}
+  ol.q li b{color:var(--wine)}
+  .muted{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="eyebrow">Takshila · Community page · Discovery brief · 19 Dec 2026</div>
+<h1>What is Community <em>for</em>, if the Shop already sells?</h1>
+<p class="lead">This brief covers how people behave on Explore and For You style feeds, what that means for a made-to-order fine jewelry brand, and the questions we have to answer before we design anything.</p>
+
+<h2>1. Where the current page stands</h2>
+<div class="card">
+  <p>The live <b>/community</b> page in Framer ("Scroll it, love it. Make it yours.") is a 4-column masonry feed. It has For you / Following / Latest tabs, category chips and source chips (Designed in the studio, Behind the bench, Worn by you). <b>Every card shows a price and a gold "Customise" button.</b></p>
+  <p style="margin-bottom:0">Each tile is a product with a creator avatar added, so the page reads as a second Shop. That matches what you described. Several things on it are already right: the source chips, video tiles from the bench, "Worn by you", like counts and the "You're all caught up" end state. Those are the parts to build on.</p>
+</div>
+
+<h2>2. What research says about feeds like this</h2>
+<p class="muted">Most published numbers come from platforms or vendors who sell UGC tools. Read them as directional, not proven. Each finding below is tagged by the strength of its source.</p>
+
+<div class="grid">
+  <div class="card"><span class="tag">Platform docs</span><h3>Explore is about discovery, with low intent</h3>
+    <p>Instagram Explore ranks content by your engagement history and mostly shows accounts you <i>don't</i> follow. People open it to "browse aimlessly" and stumble on things.</p>
+    <p class="src"><a href="https://transparency.meta.com/features/explaining-ranking/ig-explore/">Meta transparency</a> · <a href="https://www.bazaarvoice.com/blog/the-instagram-explore-page/">Bazaarvoice</a></p></div>
+
+  <div class="card"><span class="tag v">Vendor data</span><h3>Seeing UGC barely moves sales. Interacting with it does.</h3>
+    <p>Across 1,200 sites, simply seeing visual UGC lifted conversion about 2.5%. Shoppers who <i>clicked into</i> an image converted about 100% more. This is correlational: engaged people convert anyway.</p>
+    <p class="src"><a href="https://www.powerreviews.com/visual-ugc-interactor-impression-conversion/">PowerReviews</a> · <a href="https://www.powerreviews.com/how-ugc-impacts-conversion-2023/">2023 edition</a></p></div>
+
+  <div class="card"><span class="tag">Research</span><h3>Most visitors will never post</h3>
+    <p>Participation inequality (the "90-9-1" rule) shows up in every community studied. A small core creates most of the content. The exact split varies: one health-network study found 75% of content came from superusers.</p>
+    <p class="src"><a href="https://www.nngroup.com/articles/participation-inequality/">NN/g</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24496109/">PubMed 2014</a></p></div>
+
+  <div class="card"><span class="tag v">Survey</span><h3>Jewelry shoppers plan, save and compare</h3>
+    <p>79% of people who researched engagement rings used Pinterest or social media for "ring-spiration". Pinterest treats saves as its strongest intent signal. 41% of its users start holiday gift planning in October or earlier.</p>
+    <p class="src"><a href="https://www.theknot.com/content/pinterest-engagement-ring-trends">The Knot</a> · <a href="https://business.pinterest.com/pdf/holiday-playbook-2025">Pinterest holiday playbook</a></p></div>
+
+  <div class="card"><span class="tag v">Survey</span><h3>Trust falls when content looks paid</h3>
+    <p>54% of US TikTok users trust content less once they know a brand sponsored it. Impulse buys from TikTok Shop led to buyer's remorse twice as often. For a $300–$3,000 piece, the impulse model is the wrong one.</p>
+    <p class="src"><a href="https://adobe.com/express/learn/blog/discovering-brands-on-tiktok">Adobe survey</a></p></div>
+
+  <div class="card"><span class="tag">Product pattern</span><h3>AI-creation feeds show the recipe</h3>
+    <p>On Midjourney's Explore page you can open any image and see the prompt and settings behind it, then build from it. The feed teaches people <i>how</i> to create, not only <i>what</i> to want.</p>
+    <p class="src"><a href="https://docs.midjourney.com/docs/explore-page">Midjourney docs</a></p></div>
+
+  <div class="card"><span class="tag">Case studies</span><h3>Co-creation runs on credit and votes</h3>
+    <p>LEGO Ideas uses votes to gauge demand before it produces anything. Creators get named credit and 1% of net sales. Threadless is built around big "score designs" and "submit designs" actions.</p>
+    <p class="src"><a href="https://d3.harvard.edu/platform-digit/?p=4506">HBS Digit</a> · <a href="https://sloanreview.mit.edu/article/lego-takes-customers-innovations-further">MIT Sloan</a></p></div>
+</div>
+
+<h2>3. What this means for Takshila</h2>
+<table>
+  <tr><th>Insight</th><th>Implication for Community</th></tr>
+  <tr><td>Explore is low-intent discovery</td><td>A price and a buy button on every tile push a selling frame onto a browsing moment. Lead with the story; show price one tap in.</td></tr>
+  <tr><td>Interaction, not exposure, drives value</td><td>Give each post something to <i>open</i>: the prompt, the 3D render, the wax model, the finished piece. The depth is the product.</td></tr>
+  <tr><td>Very few people will post</td><td>Design for the 90% who only watch first. Build a separate, rewarding path for the few who create: credit, profile and maybe royalties, since the footer calls Takshila "peer-to-peer".</td></tr>
+  <tr><td>Jewelry is planned, saved and shared</td><td>Save to boards, "send to my partner" and hint-dropping for gifts matter more than likes.</td></tr>
+  <tr><td>Paid content erodes trust</td><td>Clearly label who made a post: owner, designer, Takshila studio or artisan. You already started this with the source chips.</td></tr>
+  <tr><td>Showing the recipe sparks creation</td><td>The Shop's verb is "Customise". Community's could be <b>"Start from this"</b>: open the original prompt in Design Studio and make it your own.</td></tr>
+</table>
+
+<div class="callout"><b>Working hypothesis (to test, not decided):</b> The Shop answers "what can I buy?" Community answers <i>"what could I make, and who made something like it?"</i> Every Takshila piece starts as words and ends as gold. That journey is the content no other jeweler has, and it is what a buyer needs to trust a piece that doesn't exist yet.</div>
+
+<h2>4. Content types we could support</h2>
+<div class="grid">
+  <div class="card"><h3>Words → Gold</h3><p>The original prompt or sketch, the AI render, the jeweler's refinement and the finished piece, as one swipeable post.</p></div>
+  <div class="card"><h3>Worn by you</h3><p>Owner photos and videos: proposals, unboxings, "six months in".</p></div>
+  <div class="card"><h3>Behind the bench</h3><p>Artisan process clips: casting, setting, polishing. These are short and hypnotic.</p></div>
+  <div class="card"><h3>Designer drops</h3><p>Independent designers publishing concepts that others can start from or buy.</p></div>
+  <div class="card"><h3>Prompts &amp; themes</h3><p>Seasonal challenges, like "Halloween ear cuffs", with community voting on which concept gets made.</p></div>
+  <div class="card"><h3>Ask the community</h3><p>"Oval or pear?" polls on a draft design before you approve it.</p></div>
+</div>
+
+<h2>5. Questions for you</h2>
+<p class="muted">These are the same questions as in chat, kept here for reference.</p>
+<ol class="q">
+  <li><b>Primary job.</b> What is the single goal of this page: inspiring new designs, building trust before purchase, making creators feel seen, or SEO and social traffic?</li>
+  <li><b>Who posts?</b> Buyers, independent designers, Takshila artisans, the in-house studio, or all of them? Can a buyer post an AI design they never ordered?</li>
+  <li><b>Peer-to-peer economics.</b> Do designers earn when someone buys or "starts from" their design? Is that live, or planned?</li>
+  <li><b>Unpurchased designs.</b> Every Design Studio session creates renders. Should those be publishable, private by default, or opt-in?</li>
+  <li><b>Media pipeline.</b> Do you already capture process photos and videos per order? The home page promises "Be there while it's made".</li>
+  <li><b>Personalisation.</b> Is "For you" meant to be truly algorithmic, or is curated or editorial ranking fine for launch?</li>
+  <li><b>Interactions.</b> Likes, saves and boards, comments, sharing, following creators, voting? Are comments wanted, given moderation cost?</li>
+  <li><b>Commerce on the page.</b> Should prices show on tiles at all? Should every post be buyable, or only some?</li>
+  <li><b>Privacy.</b> Engagement rings and gifts are often secret. How do we handle "don't show this to my partner"?</li>
+  <li><b>Scale at launch.</b> How much real content exists today, and how many active creators?</li>
+  <li><b>Platform.</b> Web only for now, or a mobile app later? A vertical feed works differently from a desktop grid.</li>
+  <li><b>Success metric.</b> What number tells us it's working: Design Studio starts from Community, saves, posts per week, conversion?</li>
+</ol>
+
+<p class="muted" style="margin-top:40px;font-size:12.5px">Notes: the Explore usage counts quoted on marketing blogs (for example "200M daily") could not be verified against Meta and are left out on purpose. The vendor statistics above come from companies that sell UGC or ad products.</p>
+</div>
+</body>
+</html>
