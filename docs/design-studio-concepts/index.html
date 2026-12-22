@@ -1,5 +1,5 @@
 <title>Design Studio concepts</title>
-<meta name="claude:search" content="Three interactive concepts for a jewellery AI design studio, built with real design photos: Atelier, where the conversation sits beside a piece sized to its own photo; Journal, where the chat is a timeline of version cards; and Vitrine, a gallery stage with a floating ask bar and a materials tray. Switch piece, step, laptop or phone and screen height, type a change, pick a metal, tap to zoom.">
+<meta name="claude:search" content="Three interactive concepts for a jewellery AI design studio, built with real design photos, where the chat with the designer is always visible and labelled: Atelier, with the piece, materials and chat side by side; Journal, where the page is the conversation; and Vitrine, a gallery stage with a chat window and a materials tray. Switch piece, step, laptop or phone and screen height, highlight the chat, type a message, pick a metal, tap to zoom.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@ p{margin:.5em 0;max-width:70ch}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--wine);color:#f6ece4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
-.hero p{color:#e7cfd3}
+.hero>.wrap>p{color:#e7cfd3}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:16px}
 .opt{all:unset;cursor:pointer;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;color:#f6ece4}
 .opt b{display:block;font:600 22px "Cormorant Garamond",serif}.opt span{font-size:13px;color:#e7cfd3}
@@ -23,70 +23,60 @@ p{margin:.5em 0;max-width:70ch}
 .seg{display:inline-flex;flex-wrap:wrap;background:rgba(255,255,255,.1);border-radius:22px;padding:4px}
 .seg button{all:unset;cursor:pointer;padding:10px 15px;border-radius:999px;font:500 14px Inter,sans-serif;color:#f6ece4}
 .seg button[aria-pressed=true]{background:#f6ece4;color:var(--wine)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
 .hgt{display:flex;align-items:center;gap:10px;font-size:14px;color:#e7cfd3}
 .hgt input{accent-color:var(--goldl);width:150px;height:44px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#f6ece4;min-height:44px;font-weight:500}
+.chk input{width:18px;height:18px;accent-color:var(--goldl)}
 #stage{position:relative;overflow:hidden;border-radius:14px}
-#dev p{color:inherit}
 #dev{position:absolute;left:0;top:0;transform-origin:0 0;background:#fbf7f2;color:#2b1016;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);font:14px/1.45 Inter,sans-serif}
+#dev p{color:inherit;margin:0}
+.where{margin-top:12px;font-size:15px;color:#f6ece4;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px}
+.where b{color:#e2b867}
 .note{font-size:13px;color:#e7cfd3;margin-top:8px}
-.read{margin-top:12px;font-size:14px;color:#f3e3bf}
 /* studio */
 .a{position:absolute}
 .tb{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;border-bottom:1px solid #eadfd3;background:#f6ece4;z-index:6}
 .logo{font:600 24px "Cormorant Garamond",serif}
 .steps{display:flex;gap:2px;font-size:13px;color:#7a5d63}.steps span{padding:5px 10px;border-radius:999px}.steps .on{background:#2b1016;color:#fff}
-.pri{all:unset;cursor:pointer;background:#c09435;color:#fff;font-weight:600;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:0 16px;height:40px;display:inline-flex;align-items:center;border-radius:5px;white-space:nowrap}
-.ghost{all:unset;cursor:pointer;border:1px solid #d9c6c0;border-radius:999px;padding:0 14px;height:36px;display:inline-flex;align-items:center;font-size:13px;background:#fff;white-space:nowrap}
+.pri{all:unset;cursor:pointer;background:#c09435;color:#fff;font-weight:600;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:0 16px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;white-space:nowrap}
+.ghost{all:unset;cursor:pointer;border:1px solid #d9c6c0;border-radius:999px;padding:0 13px;height:34px;display:inline-flex;align-items:center;font-size:13px;background:#fff;white-space:nowrap;color:#2b1016}
 .pic{position:absolute;overflow:hidden;border-radius:12px;background:#efe6dc;cursor:zoom-in}
 .pic img{display:block;width:100%;height:100%;object-fit:contain}
 .zh{position:absolute;top:10px;right:10px;background:rgba(43,16,22,.72);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;pointer-events:none}
-.tag{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;right:110px}
-.tag span{background:rgba(255,255,255,.92);border-radius:4px;padding:4px 8px;font-size:12px;font-weight:500}
 .th{all:unset;cursor:pointer;display:block;border-radius:8px;overflow:hidden;background:#efe6dc;border:2px solid transparent;flex:none}
-.th img{display:block;width:100%;height:100%;object-fit:cover}
-.th.on{border-color:#c09435}
-.card{background:#fff;border:1px solid #eadfd3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid #eadfd3;flex:none}
-.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;height:36px;line-height:36px;border-radius:8px;font-size:13px;font-weight:500;color:#7a5d63}
-.tabs button[aria-pressed=true]{background:#2b1016;color:#fff}
-.scroll{flex:1;min-height:0;overflow:auto;padding:16px 18px}
-.msg{display:flex;gap:10px;margin-bottom:14px}
-.msg .av{width:28px;height:28px;border-radius:28px;background:#2b1016;color:#e2b867;display:grid;place-items:center;font:600 12px Inter;flex:none}
-.msg p{margin:0;font-size:14px}
-.msg small{display:block;color:#a8792a;font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
-.msg.me{justify-content:flex-end}.msg.me p{background:#f3ebe3;border-radius:14px 14px 4px 14px;padding:9px 12px;max-width:80%}
-.vthumb{width:52px;height:52px;border-radius:8px;overflow:hidden;flex:none;cursor:pointer;border:2px solid transparent}.vthumb.on{border-color:#c09435}.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.th img{display:block;width:100%;height:100%;object-fit:cover}.th.on{border-color:#c09435}
+.panel{position:absolute;background:#fff;border:1px solid #eadfd3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{flex:none;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eadfd3}
+.ph b{font-size:15px}.ph small{display:block;font-size:12px;color:#7a5d63}
+.av{width:34px;height:34px;border-radius:34px;background:#2b1016;color:#e2b867;display:grid;place-items:center;font:600 14px "Cormorant Garamond",serif;flex:none}
+.av.s{width:26px;height:26px;font-size:12px}
+.list{flex:1;min-height:0;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
+.m{display:flex;gap:8px;align-items:flex-end}
+.m .b{background:#f3ebe3;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;max-width:86%}
+.m.me{justify-content:flex-end}.m.me .b{background:#5b1f33;color:#fff;border-radius:14px 14px 4px 14px}
+.vb{display:flex;gap:10px;align-items:center}
+.vb .vt{width:56px;height:56px;border-radius:8px;overflow:hidden;flex:none;cursor:pointer;border:2px solid transparent}.vb .vt.on{border-color:#c09435}.vb .vt img{width:100%;height:100%;object-fit:cover;display:block}
+.vb small,.lbl{display:block;color:#a8792a;font-weight:600;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.sys{align-self:center;font-size:12px;color:#7a5d63;background:#fbf7f2;border:1px solid #eadfd3;border-radius:999px;padding:3px 10px}
+.sugg{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;padding:4px 12px 8px;flex:none}
 .comp{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #eadfd3;flex:none;background:#fff}
 .comp input{flex:1;height:44px;border:1px solid #d9c6c0;border-radius:999px;padding:0 16px;font:16px Inter;background:#fbf7f2;color:#2b1016}
-.send{all:unset;cursor:pointer;width:44px;height:44px;border-radius:44px;background:#2b1016;color:#fff;display:grid;place-items:center;flex:none}
+.send{all:unset;cursor:pointer;height:44px;padding:0 16px;border-radius:44px;background:#2b1016;color:#fff;display:grid;place-items:center;flex:none;font-size:13px;font-weight:600}
 .mat h4{margin:0 0 8px;font:600 11px Inter;letter-spacing:1.6px;text-transform:uppercase}
-.mat>div{margin-bottom:18px}
+.mat>div{margin-bottom:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{all:unset;cursor:pointer;padding:0 12px;height:38px;display:inline-flex;align-items:center;border:1px solid #d9c6c0;border-radius:8px;font-size:13px;background:#fff}
 .chips button[aria-pressed=true]{border-color:#2b1016;box-shadow:inset 0 0 0 1px #2b1016;font-weight:600}
 .buyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid #eadfd3;flex:none;background:#fff}
-.buyrow b{font-size:19px}.buyrow small{display:block;font-size:12px;color:#7a5d63}
-/* journal */
-.jcard{display:flex;background:#fff;border:1px solid #eadfd3;border-radius:18px;overflow:hidden;margin:0 auto 18px}
-.jtext{flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
-.jtext h3{font-size:30px}
-.jmini{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #eadfd3;border-radius:14px;padding:8px;margin:0 auto 12px;cursor:pointer}
-.jmini img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block}
-.me-line{display:flex;justify-content:flex-end;margin:0 auto 14px}.me-line p{margin:0;background:#2b1016;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14px;max-width:70%}
-/* vitrine */
-.vit{background:radial-gradient(120% 90% at 50% 40%,#2a1218 0%,#140a0d 70%)}
-.wb{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.96);border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
-.wb input{flex:1;height:44px;border:0;background:transparent;font:16px Inter;padding:0 12px;color:#2b1016}
-.cap{color:#f6ece4;font-size:14px;text-align:center}
-.cap b{color:#e2b867;font-weight:600}
-.dchip{all:unset;cursor:pointer;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.12);color:#f6ece4;font-size:13px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.2)}
-.tray{background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.35);transition:height .3s;display:flex;flex-direction:column;overflow:hidden}
-.tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 260px;gap:14px;padding:16px 20px;flex:1}
-.tcard{border:1px solid #eadfd3;border-radius:12px;padding:12px}
-.handle{all:unset;cursor:pointer;display:block;height:26px;position:relative;flex:none}
-.handle::after{content:"";position:absolute;left:50%;top:9px;width:42px;height:5px;border-radius:5px;background:#d9c6c0;transform:translateX(-50%)}
+.price b{font-size:19px}.price small{display:block;font-size:12px;color:#7a5d63}
+.scroll{flex:1;min-height:0;overflow:auto;padding:16px}
+.strip{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fbf7f2;border-top:1px solid #eadfd3;font-size:13px;box-sizing:border-box}
+.strip span.t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip span.o{color:#a8792a;font-weight:600;white-space:nowrap}
+.vit{background:radial-gradient(120% 90% at 40% 40%,#2a1218 0%,#140a0d 70%)}
+.hl [data-chat]{outline:3px solid #e2b867;outline-offset:-3px}
+.hl [data-chat]::after{content:"Chat";position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#e2b867;color:#2b1016;font:700 11px Inter;letter-spacing:1px;text-transform:uppercase;padding:2px 10px;border-radius:0 0 6px 6px;z-index:9}
 /* zoom */
 #zoom{position:fixed;inset:0;background:rgba(20,8,12,.95);z-index:20;display:flex;flex-direction:column}
 #zoom[hidden]{display:none}
@@ -103,7 +93,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-
 .c ul{padding-left:18px;margin:8px 0}
 .sub{font-size:13px;font-weight:600;color:var(--ink);margin-top:12px}
 .pill{display:inline-block;font:600 12px Inter;padding:3px 9px;border-radius:999px;background:#f3e3bf;color:#5a3d0c;margin-left:6px;vertical-align:middle}
-.rec{background:var(--wine);color:#f6ece4;border-radius:16px;padding:26px}.rec p,.rec li{color:#e7cfd3}
+.rec{background:var(--wine);color:#f6ece4;border-radius:16px;padding:26px}.rec p{color:#e7cfd3}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
 .rule{border-top:2px solid var(--gold);padding-top:10px}
 .rule b{display:block;font-size:15px}.rule span{font-size:14px;color:var(--soft)}
@@ -111,30 +101,30 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-
 </style>
 
 <header class="band hero"><div class="wrap">
-<h1>Three studios built around the piece</h1>
-<p>Each concept treats the conversation as part of the design, not a side panel, and lets the piece take its own photo’s shape so nothing is cropped and no empty box is left beside it. The photos are real Takshila design images. Type a change, pick a metal, switch versions, or tap the piece to zoom.</p>
+<h1>Three studios where the chat never hides</h1>
+<p>In all three, the conversation with your designer is on screen in every step, in the same place, under a “Your designer” heading, with its message box always open. Materials have their own labelled area and never share a tab with the chat. The photos are real Takshila design images.</p>
 <div class="opts" id="opts"></div>
 <div class="ctl">
  <div class="seg" role="group" aria-label="Piece" id="pieces"></div>
  <div class="seg" role="group" aria-label="Step"><button data-step="ref" aria-pressed="false">Refine</button><button data-step="fin" aria-pressed="true">Finalize</button></div>
  <div class="seg" role="group" aria-label="Device"><button data-dev="lap" aria-pressed="true">Laptop</button><button data-dev="ph" aria-pressed="false">Phone</button></div>
  <label class="hgt" for="h">Screen height <input id="h" type="range" min="560" max="900" step="10" value="700"> <b id="hv">700px</b></label>
+ <label class="chk" for="hl"><input id="hl" type="checkbox" checked> Highlight the chat</label>
 </div>
 <div id="stage"><div id="dev"></div></div>
-<div class="read" id="read"></div>
-<p class="note">A working mock-up at real layout sizes, not the live studio. The design notes, replies and price are sample content.</p>
+<div class="where" id="where"></div>
+<p class="note">A working mock-up at real layout sizes, not the live studio. The designer’s replies and the price are sample content. Try sending a message, tapping a suggestion, or choosing a metal: each choice is noted in the chat.</p>
 </div></header>
 
 <section class="band"><div class="wrap">
-<h2>What shaped these concepts</h2>
-<p>Rules from the UI/UX guidelines, applied to how the studio is used: the buyer talks to a designer, judges a picture, then commits to materials and a price.</p>
+<h2>The rules all three follow</h2>
 <div class="rules">
- <div class="rule"><b>One primary action per screen</b><span>Refine leads to Finalize materials. Finalize leads to Buy. Everything else is secondary.</span></div>
- <div class="rule"><b>Progressive disclosure</b><span>Materials appear when the design is chosen, not alongside the first brief.</span></div>
- <div class="rule"><b>Reserve the media’s space</b><span>The piece’s box comes from its photo’s shape, so nothing jumps when a new version loads.</span></div>
- <div class="rule"><b>Spatial continuity</b><span>The piece stays in the same place between Refine and Finalize. Only what sits around it changes.</span></div>
- <div class="rule"><b>Nothing sticky hides the focus</b><span>The ask bar and Buy bar never cover the piece or the control you’re using.</span></div>
- <div class="rule"><b>44px targets, visible controls</b><span>Every gesture, like pinch to zoom or dragging the tray, also has a button.</span></div>
+ <div class="rule"><b>The chat is always on screen</b><span>Every step, laptop and phone, with the message box open. Never behind a tab or a button.</span></div>
+ <div class="rule"><b>It looks like a chat</b><span>A “Your designer” heading, an avatar, the designer’s replies on the left and yours on the right.</span></div>
+ <div class="rule"><b>Materials stand apart</b><span>Their own labelled area with the price and Buy. They never share a tab with the chat.</span></div>
+ <div class="rule"><b>Choices show up in the chat</b><span>Picking rose gold posts “You chose Rose gold” in the conversation, so you can ask about it right there.</span></div>
+ <div class="rule"><b>The piece keeps its shape</b><span>Shown whole, at the shape of its photo. The space it doesn’t need goes to the chat, not to empty margins.</span></div>
+ <div class="rule"><b>One main action per step</b><span>Refine leads to Choose materials, and Finalize leads to Buy now.</span></div>
 </div>
 </div></section>
 
@@ -146,8 +136,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-
 <section class="band" style="padding-top:0"><div class="wrap">
 <div class="rec">
 <h3 style="color:#f6ece4">My recommendation: Atelier</h3>
-<p>Atelier is the most efficient. The piece is always the largest thing on screen, the conversation and the materials are one tap apart in the same card, and there’s no space left over, because the card takes whatever width the photo doesn’t need. It works the same way on laptop and phone, and it stays close to what the studio already does, so it’s the least rework.</p>
-<p>Two ideas from the others are worth keeping. From Journal: the designer’s replies carry their version as a thumbnail, so the conversation doubles as the version history. From Vitrine: suggestion chips above the ask box, so a buyer who doesn’t know what to type can still ask for “a thinner band” in one tap.</p>
+<p>Atelier has the easiest answer to “where’s the chat?”: it’s always the column on the right, on every step. The piece stays on the left, and in Finalize the materials open between the two, so nothing moves out from under the buyer. On phone the chat box and the designer’s latest reply sit at the bottom of every screen, and a tap opens the whole conversation.</p>
+<p>Journal reads most like talking to a person, but on a laptop the materials sit far from the piece. Vitrine is the most striking, but on a phone the piece, chat and materials all compete for one screen.</p>
 </div>
 </div></section>
 
@@ -161,156 +151,173 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-
 const $=id=>document.getElementById(id);
 const IMG={ring1:1.78,ring2:1.19,ring3:1.19,neck1:.75,neck2:1,neck3:.8,ear1:.56,ear2:.67,ear3:.56,brace1:1,brace2:1,brace3:.67};
 const PIECES={
- ring:{label:'Ring',vers:['ring1','ring2','ring3'],brief:'An oval solitaire for my mother. Warm gold, nothing too tall.',notes:['An oval on a split shank, set low.','A slimmer band with side stones, kept the oval.','Added pavé along the shoulders.'],sugg:['Thinner band','Try rose gold','Smaller stone'],tags:['1.5 ct oval']},
- neck:{label:'Necklace',vers:['neck1','neck2','neck3'],brief:'A fine Y-necklace she can wear every day.',notes:['A lariat drop on a fine cable chain.','A ribbon motif with a pear drop.','A heart drop on a longer chain.'],sugg:['Shorter chain','Smaller drop','Try white gold'],tags:['45 cm chain']},
- ear:{label:'Earrings',vers:['ear1','ear2','ear3'],brief:'Sculpted gold hoops with a little twist.',notes:['Twisted sculpted hoops.','Smooth classic hoops, a touch larger.','Leaf drops with garnets.'],sugg:['Smaller hoops','More twist','Add a stone'],tags:['28 mm hoops']},
- brace:{label:'Bracelet',vers:['brace1','brace2','brace3'],brief:'A delicate bracelet for our anniversary.',notes:['A leaf vine with pear diamonds.','A fine chain with diamond drops.','A classic tennis line.'],sugg:['More delicate','Add a clasp charm','Try platinum'],tags:['17 cm']}
+ ring:{label:'Ring',vers:['ring1','ring2','ring3'],brief:'An oval solitaire for my mother. Warm gold, nothing too tall.',notes:['An oval on a split shank, set low.','A slimmer band with side stones, kept the oval.','Added pavé along the shoulders.'],sugg:['Thinner band','Try rose gold','Smaller stone'],size:['Ring size','US 6']},
+ neck:{label:'Necklace',vers:['neck1','neck2','neck3'],brief:'A fine Y-necklace she can wear every day.',notes:['A lariat drop on a fine cable chain.','A ribbon motif with a pear drop.','A heart drop on a longer chain.'],sugg:['Shorter chain','Smaller drop','Try white gold'],size:['Chain length','45 cm']},
+ ear:{label:'Earrings',vers:['ear1','ear2','ear3'],brief:'Sculpted gold hoops with a little twist.',notes:['Twisted sculpted hoops.','Smooth classic hoops, a touch larger.','Leaf drops with garnets.'],sugg:['Smaller hoops','More twist','Add a stone'],size:['Back','Push back']},
+ brace:{label:'Bracelet',vers:['brace1','brace2','brace3'],brief:'A delicate bracelet for our anniversary.',notes:['A leaf vine with pear diamonds.','A fine chain with diamond drops.','A classic tennis line.'],sugg:['More delicate','Add a charm','Try platinum'],size:['Wrist size','17 cm']}
 };
-const METAL={yellow:'Yellow gold',rose:'Rose gold',white:'White gold'};
-const KARAT={k10:'10K',k14:'14K',k18:'18K'};
-const STONE={dia:'Diamond',lab:'Lab diamond',moi:'Moissanite'};
-const OPTS={
- '1':{t:'Atelier',s:'The piece in its own shape, the conversation and materials in one card beside it.'},
- '2':{t:'Journal',s:'The chat is the story: each reply is a version card, and the last one becomes the spec sheet.'},
- '3':{t:'Vitrine',s:'A gallery wall for the piece, a floating ask bar, and a materials tray that rises in Finalize.'}
-};
-const st={c:'1',p:'neck',step:'fin',dev:'lap',h:700,v:2,metal:'yellow',karat:'k18',stone:'dia',tab:null,extra:[],snap:1};
-const P=()=>PIECES[st.p],cur=()=>P().vers[st.v],R=()=>IMG[cur()];
-const src=n=>'img/'+n+'.webp';
-const fit=(w,h,r)=>{const pw=Math.min(w,h*r);return [Math.round(pw),Math.round(pw/r)]};
-let last={};
-const pic=(x,y,w,h,{tags=true}={})=>{last={w,h};return `<div class="pic" data-zoom style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="${src(cur())}" alt="${P().label}, version ${st.v+1}">${tags?`<div class="tag"><span>${METAL[st.metal]}</span><span>${P().tags[0]}</span></div>`:''}<span class="zh">Tap to zoom</span></div>`};
-const steps=()=>`<div class="steps"><span>Describe</span><span>Direct</span><span class="${st.step==='ref'?'on':''}">Refine</span><span class="${st.step==='fin'?'on':''}">Finalize</span><span>Buy</span></div>`;
-const tb=(ph)=>`<div class="tb" style="${ph?'height:52px;padding:0 14px':''}"><span class="logo">Takshila</span>${ph?`<span style="font-size:13px;font-weight:600">${st.step==='ref'?'Refine · 3/5':'Finalize · 4/5'}</span>`:steps()}${ph?'':(st.step==='ref'?'<button class="pri" data-go="fin">Finalize materials</button>':'<span style="font-size:13px;color:#7a5d63">Saved</span>')}</div>`;
-const chips=(k,obj)=>`<div class="chips">${Object.entries(obj).map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${l}</button>`).join('')}</div>`;
-const mats=()=>`<div class="mat"><div><h4>Metal</h4>${chips('metal',METAL)}</div><div><h4>Karat</h4>${chips('karat',KARAT)}</div><div><h4>Centre stone</h4>${chips('stone',STONE)}</div><div><h4>${st.p==='ring'?'Ring size':st.p==='neck'?'Chain length':st.p==='brace'?'Wrist size':'Back'}</h4><div class="chips"><button aria-pressed="true">${st.p==='ring'?'US 6':st.p==='neck'?'45 cm':st.p==='brace'?'17 cm':'Push back'}</button><button>Help me choose</button></div></div><div><h4>Made for you</h4><p style="margin:0;font-size:13px;color:#7a5d63">Cast and finished by a verified maker. You approve the CAD before anything is made.</p></div></div>`;
-const price=`<div><b>$3,803</b><small style="display:block;font-size:12px;color:#7a5d63">or $158.46/mo</small></div>`;
-const thread=()=>{
- const p=P();let h=`<div class="msg me"><p>${p.brief}</p></div>`;
- for(let i=0;i<=2;i++){h+=`<div class="msg"><span class="av">T</span><div style="display:flex;gap:10px"><span class="vthumb${i===st.v?' on':''}" data-ver="${i}" role="button" tabindex="0" aria-label="Show version ${i+1}"><img src="${src(p.vers[i])}" alt=""></span><div><small>v${i+1}</small><p>${p.notes[i]}</p></div></div></div>`;
-  if(i<2)h+=`<div class="msg me"><p>${['Lovely. Can it feel lighter?','Closer. One more detail?'][i]}</p></div>`;}
- st.extra.forEach(t=>{h+=`<div class="msg me"><p>${esc(t)}</p></div><div class="msg"><span class="av">T</span><p>Noted. I’ll make that change as v4 and keep v3 so you can compare.</p></div>`});
- return h;
-};
+const METAL={yellow:'Yellow gold',rose:'Rose gold',white:'White gold'},KARAT={k10:'10K',k14:'14K',k18:'18K'},STONE={dia:'Diamond',lab:'Lab diamond',moi:'Moissanite'};
+const OPTS={'1':{t:'Atelier',s:'Piece on the left, chat always on the right. Materials open between them in Finalize.'},
+ '2':{t:'Journal',s:'The page is the conversation. The latest version is a card in the chat.'},
+ '3':{t:'Vitrine',s:'The piece on a gallery wall, a chat window beside it, and a materials tray below.'}};
+const st={c:'1',p:'neck',step:'fin',dev:'lap',h:700,v:2,metal:'yellow',karat:'k18',stone:'dia',log:[],hl:true,full:false,sheet:false};
+const P=()=>PIECES[st.p],cur=()=>P().vers[st.v],R=()=>IMG[cur()],src=n=>'img/'+n+'.webp';
+const fit=(w,h,r)=>{const pw=Math.min(w,h*r);return [Math.round(Math.max(0,pw)),Math.round(Math.max(0,pw)/r)]};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sugg=(dark)=>P().sugg.map(s=>`<button class="${dark?'dchip':'ghost'}" data-say="${s}">${s}</button>`).join('');
-const composer=(ph)=>`<form class="comp" data-form><input id="ask-${st.c}" aria-label="Describe a change" placeholder="Describe a change…" autocomplete="off"><button class="send" aria-label="Send">↑</button></form>`;
+let last={w:0,h:0};
+const pic=(x,y,w,h,extra='')=>{last={w,h};return `<div class="pic" data-zoom style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}"><img src="${src(cur())}" alt="${P().label}, version ${st.v+1}"><span class="zh">Tap to zoom</span></div>`};
+const steps=()=>`<div class="steps"><span>Describe</span><span>Direct</span><span class="${st.step==='ref'?'on':''}">Refine</span><span class="${st.step==='fin'?'on':''}">Finalize</span><span>Buy</span></div>`;
+const tb=ph=>`<div class="tb" style="${ph?'height:52px;padding:0 14px':''}"><span class="logo">Takshila</span>${ph?`<span style="font-size:13px;font-weight:600">${st.step==='ref'?'Refine · 3/5':'Finalize · 4/5'}</span>`:steps()}${ph?'':(st.step==='ref'?'<button class="pri" data-go="fin">Choose materials</button>':'<span style="font-size:13px;color:#7a5d63">Saved</span>')}</div>`;
+const chips=(k,obj)=>`<div class="chips">${Object.entries(obj).map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${l}</button>`).join('')}</div>`;
+const matsBody=()=>`<div class="mat"><div><h4>Metal</h4>${chips('metal',METAL)}</div><div><h4>Karat</h4>${chips('karat',KARAT)}</div><div><h4>Centre stone</h4>${chips('stone',STONE)}</div><div><h4>${P().size[0]}</h4><div class="chips"><button aria-pressed="true">${P().size[1]}</button><button>Help me choose</button></div></div></div>`;
+const price=`<div class="price"><b>$3,803</b><small>or $158.46/mo</small></div>`;
+const summary=()=>`${METAL[st.metal]} · ${KARAT[st.karat]} · ${STONE[st.stone]}`;
+const matsPanel=(x,y,w,h)=>`<div class="panel" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="ph"><div><b>Materials</b><small>Your choices update the price</small></div></div><div class="scroll">${matsBody()}</div><div class="buyrow">${price}<button class="pri">Buy now</button></div></div>`;
+/* chat */
+function msgs(){
+ const p=P(),out=[{me:p.brief}];
+ [0,1,2].forEach(i=>{out.push({v:i});if(i<2)out.push({me:['Lovely. Can it feel lighter?','Closer. One more detail?'][i]})});
+ if(st.step==='fin')out.push({d:`Lovely choice. Pick the materials and I’ll answer any question here, like how ${st.p==='ring'?'the band':'it'} wears day to day.`});
+ return out.concat(st.log);
+}
+function msgHtml(m){
+ if(m.sys)return `<div class="sys">${esc(m.sys)}</div>`;
+ if(m.me)return `<div class="m me"><div class="b">${esc(m.me)}</div></div>`;
+ if(m.v!==undefined){const i=m.v;return `<div class="m"><span class="av s">T</span><div class="b"><div class="vb"><span class="vt${i===st.v?' on':''}" data-ver="${i}" role="button" tabindex="0" aria-label="Show version ${i+1}"><img src="${src(P().vers[i])}" alt=""></span><div><small>Version ${i+1}${i===st.v?' · showing':''}</small>${P().notes[i]}</div></div></div></div>`}
+ return `<div class="m"><span class="av s">T</span><div class="b">${esc(m.d)}</div></div>`;
+}
+const header=(close)=>`<div class="ph"><span class="av">T</span><div style="flex:1"><b>Your designer</b><small>Takshila AI designer · ask for any change</small></div>${close?'<button class="ghost" data-full="0" aria-label="Close the chat">Close</button>':''}</div>`;
+const sugg=()=>`<div class="sugg">${P().sugg.map(s=>`<button class="ghost" data-say="${s}">${s}</button>`).join('')}</div>`;
+const composer=()=>`<form class="comp" data-form><input aria-label="Message your designer" placeholder="Message your designer…" autocomplete="off"><button class="send">Send</button></form>`;
+const chatPanel=(x,y,w,h,opts={})=>`<div class="panel" data-chat style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${opts.style||''}">${header(opts.close)}<div class="list" data-list>${msgs().map(msgHtml).join('')}</div>${sugg()}${composer()}</div>`;
+// phone: the chat is docked at the bottom of every screen: the latest reply plus the message box
+function lastReply(){const m=msgs().filter(x=>!x.me&&!x.sys).pop();return m.v!==undefined?`Version ${m.v+1}: ${P().notes[m.v]}`:m.d}
+const dock=(y,W)=>`<div class="a" data-chat style="left:0;top:${y}px;width:${W}px;background:#fff;box-shadow:0 -8px 18px -10px rgba(43,16,22,.3);z-index:5"><button class="strip" data-full="1" style="width:${W}px"><span class="av s">T</span><span class="t"><b>Your designer:</b> ${esc(lastReply())}</span><span class="o">Open chat</span></button>${composer()}</div>`;
+const DOCK=44+65;
+const fullChat=(W,H)=>st.full?chatPanel(0,52,W,H-52,{close:1,style:'border-radius:0;border:0;z-index:8'}):'';
 
-/* ── 1 · Atelier */
+/* ── 1 · Atelier: piece | (materials) | chat */
 function c1lap(W,H){
- const top=56,pad=20,gap=20,aH=H-top-pad*2,maxW=Math.round((W-pad*2-gap)*0.6);
- let ih=aH,iw=Math.round(ih*R());if(iw>maxW){iw=maxW;ih=Math.round(iw/R())}
- const x2=pad+iw+gap,w2=W-x2-pad,tab=st.tab||(st.step==='fin'?'mat':'chat');
- let left=pic(pad,top+pad,iw,ih);
- const below=aH-ih;
- if(below>=90)left+=`<div class="a" style="left:${pad}px;top:${top+pad+ih+14}px;width:${iw}px;display:flex;gap:8px;align-items:center">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:64px;height:64px"><img src="${src(n)}" alt=""></button>`).join('')}<span style="font-size:13px;color:#7a5d63;margin-left:6px">v${st.v+1} · ${P().notes[st.v]}</span></div>`;
- const body=tab==='chat'?`<div class="scroll" data-sc>${thread()}</div><div class="sugg">${sugg()}</div>${composer()}`:`<div class="scroll" data-sc>${mats()}</div><div class="buyrow">${price}<button class="pri">Buy now</button></div>`;
- return tb()+left+`<div class="card a" style="left:${x2}px;top:${top+pad}px;width:${w2}px;height:${aH}px"><div class="tabs" role="group" aria-label="Panel"><button data-tab="chat" aria-pressed="${tab==='chat'}">Conversation</button><button data-tab="mat" aria-pressed="${tab==='mat'}">Materials${st.step==='ref'?' · next':''}</button></div>${body}</div>`;
+ const top=56,pad=20,gap=16,fin=st.step==='fin',matW=fin?340:0,chatMin=fin?330:400;
+ const aH=H-top-pad*2,availW=W-pad*2-chatMin-gap-(fin?matW+gap:0);
+ let [iw,ih]=fit(availW,aH,R());
+ const xm=pad+iw+gap,xc=xm+(fin?matW+gap:0),cw=W-pad-xc;
+ let h=tb()+pic(pad,top+pad,iw,ih);
+ if(aH-ih>=86)h+=`<div class="a" style="left:${pad}px;top:${top+pad+ih+12}px;display:flex;gap:8px">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:64px;height:64px"><img src="${src(n)}" alt=""></button>`).join('')}</div>`;
+ if(fin)h+=matsPanel(xm,top+pad,matW,aH);
+ return h+chatPanel(xc,top+pad,cw,aH);
 }
-function c1start(H){const avail=H-52-72;return Math.min(Math.round(390/R())+16,Math.round(avail*0.66))}
-function c1stage(s){
- const W=390,[iw,ih]=fit(W-16,s-16,R()),gut=(W-iw)/2;
- let h=pic(Math.round(gut),8,iw,ih,{tags:s>240});
- if(gut>=62&&s>=260)h+=`<div class="a" style="right:8px;top:8px;display:flex;flex-direction:column;gap:6px">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:${Math.min(56,gut-14)}px;height:${Math.min(56,gut-14)}px"><img src="${src(n)}" alt=""></button>`).join('')}</div>`;
- return h;
-}
+function c1phStart(H){const avail=H-52-DOCK-(st.step==='fin'?64:0);return Math.min(Math.round(390/R())+16,Math.round(avail*0.62))}
+function c1stage(s){const [iw,ih]=fit(374,s-16,R());return pic(Math.round((390-iw)/2),8,iw,ih)}
 function c1ph(W,H){
- const s=c1start(H),tab=st.tab||(st.step==='fin'?'mat':'chat');
- const bottom=st.step==='fin'&&tab==='mat'?`<div class="buyrow a" style="left:0;top:${H-72}px;width:${W}px;height:72px">${price}<button class="pri">Buy now</button></div>`:`<div class="a" style="left:0;top:${H-72}px;width:${W}px;height:72px">${composer(1)}</div>`;
- return tb(1)+`<div class="a" data-ph style="left:0;top:52px;width:${W}px;height:${H-52-72}px;overflow:auto;background:#fff"><div style="height:${s}px"></div>
- <div class="tabs" style="position:sticky;top:0;background:#fff;z-index:2"><button data-tab="chat" aria-pressed="${tab==='chat'}">Conversation</button><button data-tab="mat" aria-pressed="${tab==='mat'}">Materials</button></div>
- <div style="padding:14px 16px 20px">${tab==='chat'?thread()+`<div style="display:flex;gap:6px;flex-wrap:wrap">${sugg()}</div>`:mats()}</div></div>
- <div class="a" data-pin style="left:0;top:52px;width:${W}px;height:${s}px;background:#fbf7f2;z-index:3;box-shadow:0 10px 16px -12px rgba(43,16,22,.35)">${c1stage(s)}</div>`+bottom;
+ const fin=st.step==='fin',buyH=fin?64:0,s=c1phStart(H),body=H-52-DOCK-buyH;
+ const content=fin?`<div style="padding:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><b style="font:600 22px 'Cormorant Garamond',serif">Materials</b><span style="font-size:12px;color:#7a5d63">Updates the price</span></div>${matsBody()}</div>`
+  :`<div style="padding:16px"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="lbl">Versions</span></div><div style="display:flex;gap:8px;margin-bottom:16px">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:72px;height:72px"><img src="${src(n)}" alt=""></button>`).join('')}</div><p style="font-size:15px"><b>Version ${st.v+1}.</b> ${P().notes[st.v]}</p><p style="font-size:14px;color:#7a5d63;margin-top:8px">Ask your designer below for any change, or choose the materials when it feels right.</p><div style="margin-top:14px"><button class="pri" data-go="fin" style="width:100%">Choose materials</button></div></div>`;
+ return tb(1)+`<div class="a" data-ph style="left:0;top:52px;width:${W}px;height:${body}px;overflow:auto;background:#fff;overflow-anchor:none"><div style="height:${s}px"></div>${content}</div>
+ <div class="a" data-pin style="left:0;top:52px;width:${W}px;height:${s}px;background:#fbf7f2;z-index:3;box-shadow:0 10px 16px -12px rgba(43,16,22,.35)">${c1stage(s)}</div>`
+ +(fin?`<div class="buyrow a" style="left:0;top:${H-DOCK-buyH}px;width:${W}px;height:${buyH}px;z-index:4">${price}<button class="pri">Buy now</button></div>`:'')
+ +dock(H-DOCK,W)+fullChat(W,H);
 }
-/* ── 2 · Journal */
+/* ── 2 · Journal: the page is the chat */
 function c2lap(W,H){
- const top=56,compH=0,colW=Math.min(1000,W-80),cx=(W-colW)/2;
- const maxH=H-top-compH-72,maxW=Math.round(colW*0.6);let [iw,ih]=fit(maxW,maxH,R());
- const p=P();let h='';
- h+=`<div class="me-line" style="width:${colW}px"><p>${p.brief}</p></div>`;
- for(let i=0;i<st.v;i++){h+=`<div class="jmini" data-ver="${i}" role="button" tabindex="0" style="width:${colW}px"><img src="${src(p.vers[i])}" alt=""><div><b style="font-size:13px">v${i+1}</b><div style="font-size:14px;color:#6e5359">${p.notes[i]}</div></div><span class="ghost" style="margin-left:auto">View</span></div><div class="me-line" style="width:${colW}px"><p>${['Lovely. Can it feel lighter?','Closer. One more detail?'][i]}</p></div>`}
- const txt=st.step==='fin'?`<small style="color:#a8792a;font-weight:600;letter-spacing:1.4px;font-size:11px;text-transform:uppercase">v${st.v+1} · your design</small><h3>${p.notes[st.v]}</h3>${mats()}<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eadfd3;padding-top:14px">${price}<button class="pri">Buy now</button></div>`
-  :`<small style="color:#a8792a;font-weight:600;letter-spacing:1.4px;font-size:11px;text-transform:uppercase">v${st.v+1} · from your designer</small><h3>${p.notes[st.v]}</h3><p style="margin:0;color:#6e5359">Tell me what to change, or choose the materials when it feels right.</p>${st.v>0?`<div style="display:flex;gap:12px;align-items:center;background:#fbf7f2;border-radius:12px;padding:10px"><span class="vthumb" data-ver="${st.v-1}" role="button" tabindex="0" aria-label="Show version ${st.v}" style="width:72px;height:72px"><img src="${src(p.vers[st.v-1])}" alt=""></span><div><small style="color:#a8792a;font-weight:600;letter-spacing:1.2px;font-size:11px;text-transform:uppercase">What changed since v${st.v}</small><div style="font-size:14px">${p.notes[st.v-1]} <span style="color:#a8792a">→</span> ${p.notes[st.v]}</div></div></div>`:''}${st.extra.length?`<p style="margin:0;font-size:14px"><b>You asked:</b> ${esc(st.extra[st.extra.length-1])}. v4 is on its way.</p>`:''}<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:6px;flex-wrap:wrap">${sugg()}</div><div style="border:1px solid #eadfd3;border-radius:999px;overflow:hidden">${composer().replace('border-top:1px solid #eadfd3','')}</div><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span style="font-size:13px;color:#7a5d63">Happy with v${st.v+1}?</span><button class="pri" data-go="fin">Choose materials</button></div></div>`;
- h+=`<div class="jcard" data-focus style="width:${colW}px;height:${ih}px"><div style="position:relative;width:${iw}px;height:${ih}px;flex:none">${pic(0,0,iw,ih).replace('border-radius:12px','')}</div><div class="jtext" style="overflow:auto">${txt}</div></div>`;
- st.extra.forEach(t=>{h+=`<div class="me-line" style="width:${colW}px"><p>${esc(t)}</p></div><div style="width:${colW}px;margin:0 auto 14px;color:#6e5359;font-size:14px">Noted. v4 is on its way, and v3 stays here to compare.</div>`});
- return tb()+`<div class="a" data-sc data-bottom style="left:0;top:${top}px;width:${W}px;height:${H-top-compH}px;overflow:auto;padding:24px 0">${h}</div>`
- +(compH?`<div class="a" style="left:${cx}px;top:${H-compH}px;width:${colW}px;height:${compH}px;padding-top:10px"><div style="display:flex;gap:6px;margin-bottom:8px">${sugg()}</div><div style="border:1px solid #eadfd3;border-radius:999px;overflow:hidden;background:#fff">${composer().replace('border-top:1px solid #eadfd3','')}</div></div>`:'');
+ const top=56,fin=st.step==='fin',matW=fin?360:0,gap=fin?20:0;
+ const colW=Math.min(fin?760:900,W-60-matW-gap),cx=fin?30:(W-colW)/2;
+ const listH=H-top;
+ const [iw,ih]=fit(Math.round(colW*0.62),H-top-260,R());
+ const p=P();
+ let items=msgs().map(m=>{
+  if(m.v===st.v&&m.v!==undefined)return `<div class="m"><span class="av s">T</span><div style="background:#fff;border:1px solid #eadfd3;border-radius:16px 16px 16px 4px;overflow:hidden;display:flex;max-width:100%"><div style="position:relative;width:${iw}px;height:${ih}px;flex:none">${pic(0,0,iw,ih,'border-radius:0')}</div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:220px"><small class="lbl">Version ${m.v+1} · showing</small><div style="font:600 24px/1.1 'Cormorant Garamond',serif">${p.notes[m.v]}</div>${m.v>0?`<p style="font-size:13px;color:#7a5d63">Changed from version ${m.v}: ${p.notes[m.v-1].toLowerCase()}</p>`:''}${fin?'':`<div style="margin-top:auto"><button class="pri" data-go="fin">Choose materials</button></div>`}</div></div></div>`;
+  return msgHtml(m);}).join('');
+ let h=tb()+`<div class="a" data-chat style="left:${cx}px;top:${top+12}px;width:${colW}px;height:${listH-24}px;display:flex;flex-direction:column;background:#fff;border:1px solid #eadfd3;border-radius:16px;overflow:hidden">${header()}<div class="list" data-list>${items}</div>${sugg()}${composer()}</div>`;
+ if(fin)h+=matsPanel(cx+colW+gap,top+12,W-cx-colW-gap-30,listH-24);
+ return h;
 }
 function c2ph(W,H){
- const top=52,botH=72,p=P(),avail=H-top-botH;
- let [iw,ih]=fit(W,Math.round(avail*0.7),R());
- let h=`<div class="me-line" style="width:${W-32}px"><p>${p.brief}</p></div>`;
- for(let i=0;i<st.v;i++)h+=`<div class="jmini" data-ver="${i}" role="button" tabindex="0" style="width:${W-32}px"><img src="${src(p.vers[i])}" alt=""><div><b style="font-size:13px">v${i+1}</b><div style="font-size:13px;color:#6e5359">${p.notes[i]}</div></div></div>`;
- h+=`<div data-focus style="background:#fff;border-top:1px solid #eadfd3;border-bottom:1px solid #eadfd3;margin-bottom:14px"><div style="position:relative;height:${ih}px;background:#efe6dc">${pic(Math.round((W-iw)/2),0,iw,ih).replace('border-radius:12px','border-radius:0')}</div><div style="padding:16px"><small style="color:#a8792a;font-weight:600;letter-spacing:1.4px;font-size:11px;text-transform:uppercase">v${st.v+1}</small><h3 style="margin:4px 0 10px">${p.notes[st.v]}</h3>${st.step==='fin'?mats():`<div style="display:flex;gap:6px;flex-wrap:wrap">${sugg()}</div>`}</div></div>`;
- st.extra.forEach(t=>{h+=`<div class="me-line" style="width:${W-32}px"><p>${esc(t)}</p></div>`});
- return tb(1)+`<div class="a" data-sc data-bottom style="left:0;top:${top}px;width:${W}px;height:${avail}px;overflow:auto;padding-top:14px">${h}</div>`
- +(st.step==='fin'?`<div class="buyrow a" style="left:0;top:${H-botH}px;width:${W}px;height:${botH}px">${price}<button class="pri">Buy now</button></div>`:`<div class="a" style="left:0;top:${H-botH}px;width:${W}px;height:${botH}px">${composer(1)}</div>`);
-}
-/* ── 3 · Vitrine */
-function c3lap(W,H){
- const top=56,fin=st.step==='fin',trayH=fin?250:0,ask=fin?0:150;
- const x0=104,areaW=W-x0-32,areaH=H-top-trayH-ask-32,[iw,ih]=fit(areaW,areaH,R());
- const px=x0+Math.round((areaW-iw)/2),py=top+16+Math.round((areaH-ih)/2);
- let h=tb()+`<div class="a vit" style="left:0;top:${top}px;width:${W}px;height:${H-top}px"></div>`+pic(px,py,iw,ih).replace('background:#efe6dc','background:#1d0e13');
- h+=`<div class="a" style="left:20px;top:${top+16}px;display:flex;flex-direction:column;gap:8px">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:64px;height:64px"><img src="${src(n)}" alt=""></button>`).join('')}</div>`;
- const reply=st.extra.length?`Noted: “${esc(st.extra[st.extra.length-1])}”. v4 is on its way.`:P().notes[st.v];
- if(!fin)h+=`<div class="a" style="left:${(W-680)/2}px;top:${H-ask-8}px;width:680px;display:flex;flex-direction:column;gap:10px;align-items:center"><div class="cap"><b>v${st.v+1}</b> · ${reply}</div><div style="display:flex;gap:6px">${sugg(1)}</div><form class="wb" data-form style="width:100%"><input id="ask-3" aria-label="Ask for a change" placeholder="Ask your designer for a change…" autocomplete="off"><button class="send" aria-label="Send">↑</button></form></div>`
-  +`<button class="pri a" data-go="fin" style="right:24px;top:${top+16}px">Choose materials</button>`;
- else h+=`<div class="tray a" style="left:0;top:${H-trayH}px;width:${W}px;height:${trayH}px"><div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0"><b style="font:600 22px 'Cormorant Garamond',serif">Make it yours</b><button class="ghost" data-go="ref">Ask the designer</button></div><div class="tcards">
-  <div class="tcard mat"><h4>Metal</h4>${chips('metal',METAL)}</div><div class="tcard mat"><h4>Karat</h4>${chips('karat',KARAT)}</div><div class="tcard mat"><h4>Centre stone</h4>${chips('stone',STONE)}</div><div class="tcard mat"><h4>${st.p==='ring'?'Ring size':'Size'}</h4><div class="chips"><button aria-pressed="true">${st.p==='ring'?'US 6':st.p==='neck'?'45 cm':st.p==='brace'?'17 cm':'Push back'}</button><button>Help me</button></div></div>
-  <div class="tcard" style="display:flex;flex-direction:column;justify-content:space-between;background:#fbf7f2">${price.replace('<b>','<b style="font-size:26px">')}<button class="pri" style="justify-content:center">Buy now</button></div></div></div>`;
+ const fin=st.step==='fin',p=P(),peek=fin?(st.sheet?Math.round((H-52)*0.62):118):0;
+ const [iw,ih]=fit(W-70,Math.round((H-52-peek-170)*0.8),R());
+ let items=msgs().map(m=>{
+  if(m.v===st.v&&m.v!==undefined)return `<div class="m"><span class="av s">T</span><div style="background:#fff;border:1px solid #eadfd3;border-radius:16px 16px 16px 4px;overflow:hidden"><div style="position:relative;width:${iw}px;height:${ih}px">${pic(0,0,iw,ih,'border-radius:0')}</div><div style="padding:10px 12px"><small class="lbl">Version ${m.v+1} · showing</small><div style="font-size:14px">${p.notes[m.v]}</div>${fin?'':`<button class="pri" data-go="fin" style="margin-top:10px;width:100%">Choose materials</button>`}</div></div></div>`;
+  return msgHtml(m);}).join('');
+ let h=tb(1)+`<div class="a" data-chat style="left:0;top:52px;width:${W}px;height:${H-52-peek}px;display:flex;flex-direction:column;background:#fff">${header()}<div class="list" data-list>${items}</div>${composer()}</div>`;
+ if(fin)h+=`<div class="a" style="left:0;top:${H-peek}px;width:${W}px;height:${peek}px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -10px 24px rgba(43,16,22,.22);display:flex;flex-direction:column;z-index:6;transition:height .3s,top .3s">
+  <button class="strip" data-sheet style="width:${W}px;background:#fff;border:0;padding:12px 16px"><span class="t"><b style="font:600 18px 'Cormorant Garamond',serif">Materials</b> · ${summary()}</span><span class="o">${st.sheet?'Done':'Change'}</span></button>
+  ${st.sheet?`<div class="scroll" style="padding-top:4px">${matsBody()}</div>`:''}<div class="buyrow">${price}<button class="pri">Buy now</button></div></div>`;
  return h;
+}
+/* ── 3 · Vitrine: stage + chat window + materials tray */
+function c3lap(W,H){
+ const top=56,fin=st.step==='fin',trayH=fin?220:0,chatW=360,m=16;
+ const chatX=W-chatW-m,x0=104,areaW=chatX-x0-24,areaH=H-top-trayH-32;
+ const [iw,ih]=fit(areaW,areaH,R());
+ let h=tb()+`<div class="a vit" style="left:0;top:${top}px;width:${W}px;height:${H-top}px"></div>`+pic(x0+Math.round((areaW-iw)/2),top+16+Math.round((areaH-ih)/2),iw,ih,'background:#1d0e13');
+ h+=`<div class="a" style="left:20px;top:${top+16}px;display:flex;flex-direction:column;gap:8px">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:64px;height:64px"><img src="${src(n)}" alt=""></button>`).join('')}</div>`;
+ if(fin)h+=`<div class="a" style="left:0;top:${H-trayH}px;width:${chatX-m}px;height:${trayH}px;background:#fff;border-radius:0 18px 0 0;display:flex;flex-direction:column">
+  <div style="display:flex;align-items:baseline;gap:10px;padding:14px 20px 0"><b style="font:600 22px 'Cormorant Garamond',serif">Materials</b><span style="font-size:12px;color:#7a5d63">Your choices update the price</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 210px;gap:14px;padding:12px 20px 16px;flex:1" class="mat">
+  <div><h4>Metal</h4>${chips('metal',METAL)}</div><div><h4>Karat</h4>${chips('karat',KARAT)}</div><div><h4>Centre stone</h4>${chips('stone',STONE)}</div>
+  <div style="display:flex;flex-direction:column;justify-content:space-between;background:#fbf7f2;border-radius:12px;padding:12px;margin:0">${price}<button class="pri">Buy now</button></div></div></div>`;
+ else h+=`<button class="pri a" data-go="fin" style="left:${x0}px;top:${H-58}px">Choose materials</button>`;
+ return h+chatPanel(chatX,top+m,chatW,H-top-m*2);
 }
 function c3ph(W,H){
- const top=52,fin=st.step==='fin',snaps=[150,Math.round((H-top)*0.5),Math.round((H-top)*0.82)],sh=fin?snaps[st.snap]:136;
- const areaH=H-top-sh-24,[iw,ih]=fit(W-24,areaH,R());
- let h=tb(1)+`<div class="a vit" style="left:0;top:${top}px;width:${W}px;height:${H-top}px"></div>`+pic(Math.round((W-iw)/2),top+12+Math.round((areaH-ih)/2),iw,ih,{tags:false}).replace('background:#efe6dc','background:#1d0e13');
- h+=`<div class="a" style="left:12px;top:${top+12}px;display:flex;gap:6px;z-index:2">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:44px;height:44px"><img src="${src(n)}" alt=""></button>`).join('')}</div>`;
- if(!fin)h+=`<div class="a" style="left:12px;top:${H-sh+8}px;width:${W-24}px;display:flex;flex-direction:column;gap:8px"><div class="cap" style="text-align:left"><b>v${st.v+1}</b> · ${st.extra.length?'Noted. v4 is on its way.':P().notes[st.v]}</div><div style="display:flex;gap:6px;overflow:hidden">${sugg(1)}</div><form class="wb" data-form><input id="ask-3" aria-label="Ask for a change" placeholder="Ask for a change…" autocomplete="off"><button class="send" aria-label="Send">↑</button></form></div>`;
- else h+=`<div class="tray a" style="left:0;top:${H-sh}px;width:${W}px;height:${sh}px"><button class="handle" data-snap aria-label="Resize the materials tray"></button><div class="buyrow" style="border-top:0;padding-top:0">${price}<button class="pri">Buy now</button></div><div class="scroll" data-sc style="padding-top:4px">${mats()}</div></div>`;
- return h;
+ const fin=st.step==='fin',chatH=fin?DOCK:250,trayH=fin?(st.sheet?Math.round((H-52)*0.55):118):0;
+ const areaH=H-52-chatH-trayH-20,[iw,ih]=fit(W-24,areaH,R());
+ let h=tb(1)+`<div class="a vit" style="left:0;top:52px;width:${W}px;height:${H-52}px"></div>`+pic(Math.round((W-iw)/2),52+10+Math.round((areaH-ih)/2),iw,ih,'background:#1d0e13');
+ h+=`<div class="a" style="left:10px;top:62px;display:flex;flex-direction:column;gap:6px;z-index:2">${P().vers.map((n,i)=>`<button class="th${i===st.v?' on':''}" data-ver="${i}" aria-label="Version ${i+1}" style="width:40px;height:40px"><img src="${src(n)}" alt=""></button>`).join('')}</div>`;
+ if(fin){
+  h+=`<div class="a" style="left:0;top:${H-chatH-trayH}px;width:${W}px;height:${trayH}px;background:#fff;border-radius:16px 16px 0 0;display:flex;flex-direction:column;z-index:4"><button class="strip" data-sheet style="width:${W}px;background:#fff;border:0;padding:12px 16px"><span class="t"><b style="font:600 18px 'Cormorant Garamond',serif">Materials</b> · ${summary()}</span><span class="o">${st.sheet?'Done':'Change'}</span></button>${st.sheet?`<div class="scroll" style="padding-top:4px">${matsBody()}</div>`:''}<div class="buyrow">${price}<button class="pri">Buy now</button></div></div>`;
+  h+=dock(H-DOCK,W);
+ } else h+=chatPanel(0,H-chatH,W,chatH,{style:'border-radius:16px 16px 0 0;border:0'});
+ return h+fullChat(W,H);
 }
 /* ── engine */
 const dev=$('dev'),stg=$('stage');
 function build(keep){
  const lap=st.dev==='lap',W=lap?1280:390,H=st.h;
- const old=dev.querySelector('[data-sc],[data-ph]'),t=old?old.scrollTop:0;
+ const old=dev.querySelector('[data-ph]'),t=old?old.scrollTop:0;
  dev.style.width=W+'px';dev.style.height=H+'px';
+ dev.className=st.hl?'hl':'';
  dev.innerHTML=({'1':[c1lap,c1ph],'2':[c2lap,c2ph],'3':[c3lap,c3ph]})[st.c][lap?0:1](W,H);
- const ph=dev.querySelector('[data-ph]');if(ph){ph.addEventListener('scroll',onPh,{passive:true});if(keep)ph.scrollTop=t}
- const sc=dev.querySelector('[data-sc]');if(sc){const f=sc.querySelector('[data-focus]');if(keep)sc.scrollTop=t;else if(f)sc.scrollTop=f.offsetTop-16}
- fitStage();read();
+ const ph=dev.querySelector('[data-ph]');if(ph){ph.addEventListener('scroll',onPh,{passive:true});if(keep){ph.scrollTop=t;onPh({currentTarget:ph})}}
+ dev.querySelectorAll('[data-list]').forEach(l=>{const f=l.querySelector('.pic');l.scrollTop=f&&st.c==='2'&&!keep?Math.max(0,f.closest('.m').offsetTop-80):l.scrollHeight});
+ fitStage();where();
 }
-function onPh(e){const s=c1start(st.h),h=Math.max(170,s-e.currentTarget.scrollTop),pin=dev.querySelector('[data-pin]');pin.style.height=h+'px';pin.innerHTML=c1stage(h);read()}
-function read(){
- const p=P(),r=R(),shape=r<0.9?'tall':r>1.1?'wide':'square';
- $('read').textContent=`${p.label}, v${st.v+1}: a ${shape} photo (${r.toFixed(2)}:1) shown whole at ${last.w} × ${last.h}px.`;
-}
+function onPh(e){const s=c1phStart(st.h),h=Math.max(150,s-e.currentTarget.scrollTop),pin=dev.querySelector('[data-pin]');pin.style.height=h+'px';pin.innerHTML=c1stage(h)}
+const WHERE={
+ '1':{lap:{ref:'the column on the right, beside the piece.',fin:'still the column on the right. The materials opened between the piece and the chat.'},ph:{ref:'docked at the bottom: your designer’s latest reply and the message box. Tap “Open chat” for the whole conversation.',fin:'docked at the bottom, under Buy now: the latest reply and the message box.'}},
+ '2':{lap:{ref:'the whole centre column is the chat. The latest version is a card inside it.',fin:'the chat moved left to make room for the materials on the right, and the message box is still open.'},ph:{ref:'the whole screen is the chat, with the message box at the bottom.',fin:'the whole screen is still the chat. The materials sit in a sheet at the bottom: tap Change to open it.'}},
+ '3':{lap:{ref:'the window on the right of the gallery wall.',fin:'still the window on the right. The materials tray rose under the piece.'},ph:{ref:'the panel under the piece, with the conversation and the message box.',fin:'docked at the very bottom, under the materials sheet.'}}
+};
+function where(){$('where').innerHTML=`<b>Where’s the chat?</b> ${WHERE[st.c][st.dev][st.step]} The ${P().label.toLowerCase()} is shown whole at ${last.w} × ${last.h}px.`}
 function fitStage(){const W=parseFloat(dev.style.width),H=parseFloat(dev.style.height),s=Math.min(1,stg.clientWidth/W);dev.style.transform=`scale(${s})`;stg.style.height=H*s+'px';dev.style.left=Math.max(0,(stg.clientWidth-W*s)/2)+'px'}
 const ro=new ResizeObserver(fitStage);ro.observe(stg);
 $('opts').innerHTML=Object.entries(OPTS).map(([k,o])=>`<button class="opt" data-c="${k}" aria-pressed="${st.c===k}"><b>${k} · ${o.t}</b><span>${o.s}</span></button>`).join('');
 $('pieces').innerHTML=Object.entries(PIECES).map(([k,p])=>`<button data-p="${k}" aria-pressed="${st.p===k}">${p.label}</button>`).join('');
-const press=(attr,val)=>document.querySelectorAll(`.hero [data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));
+const press=(attr,val)=>document.querySelectorAll(`.hero [data-${attr}]`).forEach(b=>{if(!b.closest('#dev'))b.setAttribute('aria-pressed',b.dataset[attr]===val)});
 document.querySelector('.hero').addEventListener('click',e=>{
- const b=e.target.closest('[data-c],[data-p],[data-step],[data-dev]');if(!b||b.closest('#dev'))return;
+ if(e.target.closest('#dev'))return;
+ const b=e.target.closest('[data-c],[data-p],[data-step],[data-dev]');if(!b)return;
  if(b.dataset.c){st.c=b.dataset.c;press('c',st.c)}
- if(b.dataset.p){st.p=b.dataset.p;st.v=2;st.extra=[];press('p',st.p)}
+ if(b.dataset.p){st.p=b.dataset.p;st.v=2;st.log=[];press('p',st.p)}
  if(b.dataset.step){st.step=b.dataset.step;press('step',st.step)}
  if(b.dataset.dev){st.dev=b.dataset.dev;press('dev',st.dev)}
- st.tab=null;build();
+ st.full=false;st.sheet=false;build();
 });
 $('h').oninput=e=>{st.h=+e.target.value;$('hv').textContent=st.h+'px';build()};
+$('hl').onchange=e=>{st.hl=e.target.checked;build(1)};
+const LABEL={metal:METAL,karat:KARAT,stone:STONE};
 dev.addEventListener('click',e=>{
- const k=e.target.closest('[data-k]');if(k){st[k.dataset.k]=k.dataset.v;build(1);return}
+ const k=e.target.closest('[data-k]');if(k){if(st[k.dataset.k]!==k.dataset.v){st[k.dataset.k]=k.dataset.v;st.log.push({sys:`You chose ${LABEL[k.dataset.k][k.dataset.v]} · price updated`})}build(1);return}
  const v=e.target.closest('[data-ver]');if(v){st.v=+v.dataset.ver;build(1);return}
- const tab=e.target.closest('[data-tab]');if(tab){st.tab=tab.dataset.tab;build();return}
- const go=e.target.closest('[data-go]');if(go){st.step=go.dataset.go;st.tab=null;press('step',st.step);build();return}
- const say=e.target.closest('[data-say]');if(say){st.extra.push(say.dataset.say);if(st.c==='1')st.tab='chat';build();return}
- if(e.target.closest('[data-snap]')){st.snap=(st.snap+1)%3;build(1);return}
+ const go=e.target.closest('[data-go]');if(go){st.step=go.dataset.go;press('step',st.step);build();return}
+ const say=e.target.closest('[data-say]');if(say){send(say.dataset.say);return}
+ const f=e.target.closest('[data-full]');if(f){st.full=f.dataset.full==='1';build(1);return}
+ if(e.target.closest('[data-sheet]')){st.sheet=!st.sheet;build(1);return}
  if(e.target.closest('[data-zoom]'))openZ();
 });
 dev.addEventListener('keydown',e=>{const v=e.target.closest('[data-ver]');if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();v.click()}});
-dev.addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input');const t=i.value.trim();if(!t)return;st.extra.push(t);if(st.c==='1')st.tab='chat';build();const n=dev.querySelector('[data-form] input');if(n)n.focus()});
+function send(t){st.log.push({me:t},{d:`Noted: ${t.toLowerCase()}. I’ll make it as version 4 and keep version 3 so you can compare.`});build(1);const n=dev.querySelector('[data-form] input');if(n)n.focus({preventScroll:true})}
+dev.addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),t=i.value.trim();if(t)send(t)});
 /* zoom */
 const z=$('zoom'),zi=$('zi');let k=1,x=0,y=0,drag=null;
 const ap=()=>{zi.style.transform=`translate(${x}px,${y}px) scale(${k})`;$('zl').textContent=Math.round(k*100)+'%'};
@@ -325,18 +332,18 @@ za.addEventListener('pointermove',e=>{if(drag&&k>1){x=e.clientX-drag[0];y=e.clie
 za.addEventListener('pointerup',()=>{drag=null});
 /* cards */
 const CARDS=[
- ['1','Atelier','Recommended','The piece sits at full height in its photo’s own shape. Beside it, one card holds the conversation and the materials as two tabs. The card takes whatever width the photo leaves, so there is no gap. In Refine the card opens on the conversation, in Finalize on the materials, with Buy pinned at its foot.',
-  'The piece is pinned at the top, sized to its shape, and shrinks as you scroll. Versions sit in the space beside a tall photo. The conversation and materials are tabs underneath, and the bottom bar is the ask box or Buy, depending on the step.',
-  ['The piece is always the largest thing on screen','Conversation and materials one tap apart, never both crowding the piece','Every designer reply carries its version, so the chat is the history'],
-  ['Two tabs: a buyer in Finalize has to switch to ask for a change']],
- ['2','Journal','','The conversation is the page. Each designer reply is a version card: the photo in its own shape beside the designer’s note. Earlier versions fold into slim rows. In Finalize the latest card becomes the spec sheet, with the materials, price and Buy inside the card.',
-  'Cards stack: the photo full width, the note and choices underneath. The ask box or Buy sits at the bottom.',
-  ['Feels like working with a person: a story from brief to piece','The materials sit right next to the design they belong to'],
-  ['On a short laptop screen, a tall piece and its spec compete for the same card','Long conversations mean more scrolling to reach earlier versions']],
- ['3','Vitrine','','A gallery wall: the piece is lit on a deep wine stage, with versions in a filmstrip. The chat is a floating ask bar with one-tap suggestions, and the designer’s reply appears as a caption. In Finalize a materials tray rises from the bottom, and the piece re-fits above it.',
-  'The stage fills the screen. In Finalize the tray has three heights (peek, half and full), and the piece re-fits each time.',
-  ['The most dramatic: it shows the piece like a boutique window','Chat in one line, so there’s no clutter around the piece'],
-  ['Only the latest reply is visible, so longer conversations need a history view','The tray takes height from the piece while you choose materials']]
+ ['1','Atelier','Recommended','Three zones that never swap places: the piece on the left in its own shape, and the chat with your designer always on the right. In Finalize a Materials panel opens between them with the price and Buy. The piece gets the width it needs, and the chat takes the rest.',
+  'The piece is pinned at the top and shrinks as you scroll. The chat is docked at the bottom of every screen: the designer’s latest reply and the message box. Tap “Open chat” for the whole conversation. In Finalize, Materials fill the middle with Buy above the chat.',
+  ['“Where’s the chat?” always has the same answer: on the right, or at the bottom on phone','Chat, piece and materials are all visible together in Finalize'],
+  ['On a laptop, Finalize has three columns, so the piece is a little smaller there']],
+ ['2','Journal','','The page is the conversation, under a “Your designer” heading. The version you’re looking at is a large card inside the designer’s reply, and older versions are small cards you can tap back to. In Finalize the chat slides left and a Materials panel opens on the right.',
+  'The whole screen is the chat with the message box at the bottom. In Finalize a Materials sheet sits at the bottom with your choices, the price and Buy. Tap Change to open it.',
+  ['Reads exactly like messaging a designer, so it needs no explanation','Version history lives in the conversation'],
+  ['The piece scrolls with the chat, so a long conversation can push it off screen','On a laptop the materials sit far from the piece']],
+ ['3','Vitrine','','The piece on a deep gallery wall with a filmstrip of versions, and the chat as a labelled window on the right that is always open. In Finalize a Materials tray rises under the piece, and the piece re-fits above it.',
+  'The piece on top. In Refine the chat panel fills the lower part of the screen. In Finalize a Materials sheet appears, and the chat shrinks to the docked latest reply and message box at the bottom.',
+  ['The most striking presentation of the piece','Chat and materials each have one fixed place on laptop'],
+  ['On phone in Finalize the piece, materials and chat share one screen, so the piece gets smaller']]
 ];
 $('cards').innerHTML=CARDS.map(([k,n,tag,d,ph,pro,con])=>`<div class="c"><div class="k">Concept ${k}</div><h3>${n}${tag?`<span class="pill">${tag}</span>`:''}</h3><p>${d}</p><div class="sub">On phone</div><p>${ph}</p><div class="sub">Good</div><ul>${pro.map(x=>`<li>${x}</li>`).join('')}</ul><div class="sub">Watch out</div><ul>${con.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 build();
